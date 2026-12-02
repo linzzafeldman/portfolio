@@ -1,3 +1,5 @@
+@import './responsive.css';
+
 @custom-variant dark (&:is(.dark *));
 
 img, canvas {
@@ -208,9 +210,11 @@ img, canvas {
 }
 
 html {
-  font-size: var(--font-size);
+  font-size: 100%;
   scrollbar-gutter: stable;
 }
+
+body { font-size: var(--text-base); }
 
 body, a {
   font-family: var(--font-sans);
@@ -296,8 +300,9 @@ nav a, button a {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  overflow-y: auto;
   background-color: rgba(255, 255, 255, 0.95) !important; /* Плотный белый, чтобы не каша */
   backdrop-filter: blur(6px) !important;
   -webkit-backdrop-filter: blur(6px) !important;
@@ -311,7 +316,7 @@ nav a, button a {
   font-weight: normal;
   line-height: 0.1 !important;     /* Убираем лишние отступы сверху и снизу символа */
   width: 150px !important;       /* Задаем ширину области кнопки */
-  height: 150px !important;      /* Задаем высоту области кнопки */
+  height: min(12dvh, 5rem) !important;      /* Задаем высоту области кнопки */
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -323,7 +328,8 @@ nav a, button a {
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 2.5rem !important;
+  gap: min(5dvh, 2.5rem) !important;
+  padding-bottom: 2rem;
   flex-grow: 1 !important;
 }
 
@@ -355,7 +361,7 @@ html:has(.home-slideshow) {
 
 .home-slideshow {
   position: fixed;
-  inset: 78px 0 0;
+  inset: var(--header-height) 0 0;
   z-index: 1;
   overflow: hidden;
   background: black;
@@ -393,3 +399,15 @@ html:has(.home-slideshow) {
 }
 .nav-glass li a.opacity-40 { opacity: .85; }
 .nav-glass li a:is(:hover, :focus-visible) { opacity: 1 !important; }
+
+.site-nav-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: calc(var(--header-height) - 1px); }
+.site-nav-links { display: flex; align-items: center; gap: clamp(1.25rem, 2.5vw, 3rem); }
+.site-nav-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; width: 44px; height: 44px; }
+.site-nav-toggle span { width: 24px; height: 2px; background: currentColor; }
+.mobile-menu-stack a { font-size: var(--text-xl); }
+@media (width < 64em) {
+  .site-nav-links { display: none; }
+}
+@media (min-width: 64em) {
+  .site-nav-toggle { display: none; }
+}

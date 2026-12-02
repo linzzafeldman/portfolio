@@ -1,6 +1,6 @@
 export function About() {
   return (
-    <div className="max-w-7xl mx-auto px-8">
+    <div className="site-frame">
       <h1 className="mb-12 tracking-wider">ARTIST BIO</h1>
       <div className="space-y-6 max-w-2xl">
         <p>
@@ -50,7 +50,7 @@ export function About() {
         </p>
       </div>
 
-      <div className="mt-16 pt-16 border-t border-black max-w-2xl">
+      <div className="mt-16 pt-16 border-t border-black art-bio-section">
         <h2 className="mb-8 tracking-wider">
           ARTIST STATEMENT
         </h2>
@@ -85,7 +85,7 @@ export function About() {
         </div>
       </div>
 
-      <div className="mt-16 pt-16 border-t border-black max-w-2xl">
+      <div className="mt-16 pt-16 border-t border-black art-bio-section">
         <h2 className="mb-8 tracking-wider">EDUCATION</h2>
         <div className="space-y-4">
           <div>
@@ -116,7 +116,7 @@ export function About() {
         </div>
       </div>
 
-      <div className="mt-16 pt-16 border-t border-black max-w-2xl">
+      <div className="mt-16 pt-16 border-t border-black art-bio-section">
         <h2 className="mb-8 tracking-wider">
           SELECTED EXHIBITIONS
         </h2>
@@ -148,7 +148,7 @@ export function About() {
         </div>
       </div>
 
-      <div className="mt-16 pt-16 border-t border-black max-w-2xl">
+      <div className="mt-16 pt-16 border-t border-black art-bio-section">
         <h2 className="mb-8 tracking-wider">PUBLICATIONS</h2>
         <div className="space-y-4">
           <div>
@@ -183,7 +183,7 @@ export function About() {
         </div>
       </div>
 
-      <div className="mt-16 pt-16 border-t border-black max-w-2xl">
+      <div className="mt-16 pt-16 border-t border-black art-bio-section">
         <h2 className="mb-8 tracking-wider">AWARDS</h2>
         <div className="space-y-4">
           <div>

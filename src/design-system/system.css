@@ -1,44 +1,40 @@
 .ds { background: #fff; color: #141414; }
-.ds-width { width: min(calc(100% - 4rem), 76rem); margin-inline: auto; }
 .ds-bar { border-bottom: 1px solid #222; }
 .ds-bar > div, .ds-brand { display: flex; align-items: center; }
-.ds-bar > div { min-height: 78px; justify-content: space-between; gap: 1rem; }
+.ds-bar > div { min-height: var(--header-height); justify-content: space-between; gap: 1rem; }
 .ds-brand { gap: .75rem; letter-spacing: .05em; }
 .ds-brand img { width: 30px; height: 30px; }
 .ds-bar > div > a:last-child, .ds footer a { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
 .ds-intro { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 2rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
-.ds-intro h1 { font-weight: 400; font-size: clamp(3.3rem, 7vw, 7rem); letter-spacing: -.065em; line-height: .98; }
-.ds-intro p { max-width: 30rem; margin-top: 1.2rem; font-size: clamp(1.1rem, 1.7vw, 1.5rem); }
+.ds-intro h1 { font-weight: 400; font-size: var(--display-size); letter-spacing: -.065em; line-height: .98; }
+.ds-intro p { max-width: 30rem; margin-top: 1.2rem; font-size: var(--text-xl); }
 .ds-intro img { width: 100%; height: clamp(9rem, 17vw, 14rem); object-fit: cover; }
 .ds-layout { display: grid; grid-template-columns: minmax(10rem, .31fr) 1fr; gap: clamp(2rem, 5vw, 5rem); border-top: 1px solid; }
 .ds-index { position: sticky; top: 1rem; align-self: start; display: grid; gap: .65rem; padding-block: 2.5rem; }
 .ds-index a { width: fit-content; text-transform: uppercase; font-size: .8rem; letter-spacing: .05em; color: #555 !important; }
 .ds-index a[aria-current] { color: #111 !important; border-bottom: 1px solid; }
 .ds-chapters { min-width: 0; }
-.ds-chapters > section { padding-block: clamp(2.5rem,5vw,4.5rem); border-bottom: 1px solid #bbb; scroll-margin-top: 1.25rem; }
-.ds-chapters > section > h2 { font-size: clamp(2.1rem, 4.4vw, 4.25rem); line-height: 1.05; letter-spacing: -.052em; font-weight: 400; }
+.ds-chapters > section { padding-block: var(--section-space); border-bottom: 1px solid #bbb; scroll-margin-top: 1.25rem; }
+.ds-chapters > section > h2 { font-size: var(--section-title); line-height: 1.05; letter-spacing: -.052em; font-weight: 400; }
 .ds-chapters p { max-width: 42rem; margin-top: 1rem; }
 .ds-swatches { display: grid; grid-template-columns: repeat(4, 1fr); }
-.ds-swatches, .ds-pair, .ds-rows, .ds-specimen, .ds-diagrams, .ds-lab { margin-top: 1.5rem; }
-.ds-swatches, .ds-diagrams { gap: 1.2rem .8rem; }
+.ds-swatches, .ds-pair, .ds-rows, .ds-specimen, .ds-lab { margin-top: 1.5rem; }
+.ds-swatches { gap: 1.2rem .8rem; }
 .ds-swatches i { display: block; height: 4.25rem; border: 1px solid #d1d1d1; }
 .ds figcaption { margin-top: .5rem; font-size: .875rem; }
 .ds small { display: block; color: #666; }
-.ds-pair, .ds-diagrams { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
-.ds-diagrams { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.ds-diagrams figure > div { display: grid; gap: 4px; min-height: 5rem; }
-.ds-diagrams i { background: #dadad7; border-top: 1px solid #333; }
+.ds-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
 .ds-sample, .ds-specimen { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #c5c5c5; }
 .ds .portfolio-page { color: var(--foreground); border-color: var(--background); }
 .ds-sample h3 { margin: 0 0 1.5rem; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
 .ds-specimen .portfolio-intro { display: block; padding: 0; }
-.ds-display-sample { font: 400 clamp(3.25rem,6.6vw,6.25rem)/1.05 Geologica,sans-serif; letter-spacing: -.055em; }
+.ds-display-sample { font: 400 var(--display-size)/1.05 Geologica,sans-serif; letter-spacing: -.055em; }
 .ds-caption, .ds-stage-copy span { display: block; margin-bottom: .9rem; font-size: .73rem; letter-spacing: .11em; text-transform: uppercase; }
 .ds-rows, .ds-rows > div { display: grid; grid-template-columns: minmax(8rem,1fr) 2fr; }
 .ds-rows > div { display: contents; }
 .ds-rows dt, .ds-rows dd { padding: .9rem .6rem .9rem 0; border-top: 1px solid #ccc; }
 .ds-rows dt { font-weight: 500; }
-.ds-artwork .mb-32, .ds-artwork .pt-16 { margin: 0; padding: 0; }
+.ds-artwork .art-gallery-item { margin: 0; padding: 0; }
 .ds-artwork .artwork-info-container { padding-bottom: 0; }
 .ds-lab button { cursor: pointer; font-family: Geologica,sans-serif; font-weight: 300; }
 .ds-family, .ds-choices, .ds-playback { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
@@ -56,12 +52,30 @@
 .ds-playback label { display: flex; align-items: center; gap: .55rem; }
 .ds-playback input { accent-color: #111; }
 .ds footer { display: flex; justify-content: end; padding-block: 2.5rem; }
-@media(max-width: 750px) {
-  .ds-width { width: calc(100% - 3rem); }
-  .ds-intro { grid-template-columns: 1fr; }
+@media (width < 64em) {
   .ds-layout { display: block; }
   .ds-index { position: static; display: flex; flex-wrap: wrap; gap: .65rem 1.1rem; padding-block: 1.25rem; border-bottom: 1px solid #ccc; }
-  .ds-pair { grid-template-columns: 1fr; }
+}
+@media (width < 48em) {
+  .ds-intro, .ds-pair { grid-template-columns: 1fr; }
   .ds-swatches { grid-template-columns: repeat(2,1fr); }
   .ds-rows { grid-template-columns: minmax(6rem,.7fr) 1.4fr; }
 }
+
+.ds-current-mode::after { content: var(--layout-mode); font-weight: 500; }
+.ds-modes { display: grid; gap: var(--grid-gap); margin-top: 1.5rem; }
+.ds-modes > div { padding-block: 1rem; border-top: 1px solid #aaa; }
+.ds-modes h3 { font-weight: 500; }
+.ds-modes p { margin-top: .5rem; }
+.ds-modes h3 + p { color: #555; font-size: var(--caption-size); }
+@media (min-width: 48em) {
+  .ds-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 120em) {
+  .ds-modes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.ds-diagrams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); margin-block: 1rem; }
+.ds-intro-grid { display: grid; grid-template-columns: var(--intro-columns); }
+.ds-diagrams figure > div { gap: 4px; }
+.ds-diagrams i { height: 1rem; background: #dadad7; border-top: 1px solid #333; }

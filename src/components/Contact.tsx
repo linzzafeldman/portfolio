@@ -1,8 +1,8 @@
 export function Contact() {
   return (
-    <div className="max-w-7xl mx-auto px-8">
+    <div className="site-frame">
       <h1 className="mb-12 tracking-wider">CONTACT</h1>
-      <div className="max-w-2xl space-y-12">
+      <div className="art-contact">
         <div>
           <p className="mb-6">
             For inquiries about exhibitions, commissions, or purchases, please get in touch

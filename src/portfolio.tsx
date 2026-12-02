@@ -28,7 +28,6 @@ function Portfolio() {
       <Navigation
         links={sectionLinks}
         homeHref="#intro"
-        mobileBreakpoint={1040}
         endLink={
           <a className="portfolio-art-link" href="/">
             <span aria-hidden="true">←</span> BACK TO ART
@@ -38,7 +37,7 @@ function Portfolio() {
       <main className="portfolio">
         <section id="intro" className="portfolio-hero" aria-labelledby="portfolio-title">
           <DotGrid mode="Cloud" copy={bio} />
-          <div className="portfolio-intro portfolio-content max-w-7xl mx-auto px-8">
+          <div className="portfolio-intro site-frame">
             <div ref={bio} className="portfolio-bio">
               <p className="portfolio-label">Design portfolio</p>
               <h1 id="portfolio-title">Olga Feldman</h1>
@@ -59,12 +58,12 @@ function Portfolio() {
             <img className="portfolio-portrait" src="/portfolio/olga-feldman.webp" alt="Olga Feldman" width={1024} height={1024} />
           </div>
         </section>
-        <div className="portfolio-content max-w-7xl mx-auto px-8">
+        <div className="site-frame">
           {sections.map(({ id, title, slots }) => (
             <section id={id} key={id} className="portfolio-section" aria-labelledby={id + '-title'}>
               <h2 id={id + '-title'}>{title}</h2>
               {slots ? (
-                <div className="portfolio-gallery" style={{ gridTemplateColumns: `repeat(${slots.length}, minmax(0, 1fr))` }}>
+                <div className={id === 'ai-workflow' ? 'portfolio-gallery portfolio-workflow' : 'portfolio-gallery'}>
                   {slots.map(slot => <div key={slot} className="portfolio-placeholder"><span>{slot}</span></div>)}
                 </div>
               ) : <PortfolioLogos />}

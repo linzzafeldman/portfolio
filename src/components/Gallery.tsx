@@ -44,8 +44,8 @@ export function Gallery({ artworks }: GalleryProps) {
         const isGrid = allImages.length > 1;
 
         return (
-          <div key={artwork.id} className="block w-full mb-32">
-            <div className="w-full pt-16">
+          <div key={artwork.id} className="art-gallery-item block w-full">
+            <div className="w-full">
               {!isGrid ? (
                 <div 
                   className="w-full max-w-3xl mx-auto aspect-square overflow-hidden bg-neutral-100 cursor-zoom-in"
@@ -64,7 +64,7 @@ export function Gallery({ artworks }: GalleryProps) {
                   )}
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-1 w-full"> 
+                <div className="art-gallery-pair">
                   <div 
                     className="w-full aspect-square overflow-hidden bg-neutral-100 cursor-zoom-in group"
                     onClick={() => setSelectedImage(allImages[0])}

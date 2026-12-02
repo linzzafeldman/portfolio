@@ -114,7 +114,7 @@ export function Twisters() {
 
   return (
     <div className="bg-black text-white min-h-screen -mt-24 -mb-16 pt-24 pb-16">
-      <div className="max-w-4xl mx-auto px-8">
+      <div className="site-frame art-detail">
         <a
           href="/projects"
           className="inline-block mb-12 tracking-wider hover:opacity-50 transition-opacity text-white"

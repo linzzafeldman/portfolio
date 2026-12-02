@@ -43,7 +43,7 @@ export default function App({ page }: { page: Page }) {
   return (
     <div className="min-h-screen bg-white text-black">
       <Navigation currentPage={page} />
-      <main className="pt-24 pb-16">
+      <main className="art-page pt-24 pb-16">
         <Content />
       </main>
     </div>

@@ -62,9 +62,9 @@ export function Projects() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-8">
+    <div className="site-frame">
       <h1 className="mb-12 tracking-wider text-xl">PROJECTS</h1>
-      <div className="space-y-12">
+      <div className="art-index">
         {projects.map((project) => (
           <a
             key={project.id}

@@ -19,7 +19,7 @@ export function MasonryGallery({ artworks }: MasonryGalleryProps) {
 
   return (
     <>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 items-start">
+      <div className="art-masonry items-start">
         {artworks.map((artwork) => (
           <div
             key={artwork.id}

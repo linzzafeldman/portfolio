@@ -76,7 +76,7 @@ export function Home() {
           <div key={slide.id} className={`home-slide ${layer}`} data-fade={step > 0}>
             {slide.mobile ? (
               <picture>
-                <source media="(max-width: 699px)" srcSet={slide.mobile} />
+                <source media="(width < 48em)" srcSet={slide.mobile} />
                 <img src={slide.src} alt="" className="w-full h-full object-cover" />
               </picture>
             ) : (

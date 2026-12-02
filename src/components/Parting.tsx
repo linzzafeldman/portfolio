@@ -14,7 +14,7 @@ export function Parting() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-8">
+    <div className="site-frame art-detail">
       <a
         href="/exhibitions"
         className="inline-block mb-12 tracking-wider hover:opacity-50 transition-opacity text-black"

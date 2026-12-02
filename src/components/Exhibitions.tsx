@@ -37,9 +37,9 @@ export function Exhibitions() {
 
 
   return (
-    <div className="max-w-7xl mx-auto px-8">
+    <div className="site-frame">
       <h1 className="mb-12 tracking-wider text-xl">EXHIBITIONS</h1>
-      <div className="space-y-12">
+      <div className="art-index">
         {exhibitions.map((exhibition) => (
           // Теперь это ссылка <a>, которая меняет адрес страницы
           <a
