@@ -6,11 +6,10 @@ interface DotGridProps {
   dim?: boolean;
   playing?: boolean;
   preview?: boolean;
-  hoverRadiusScale?: number;
 }
 
 // A stationary base grid. Only the displacement and highlight are attenuated under copy.
-export function DotGrid({ mode, copy, dim = true, playing = true, preview = false, hoverRadiusScale = 1 }: DotGridProps) {
+export function DotGrid({ mode, copy, dim = true, playing = true, preview = false }: DotGridProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const point = useRef({ x: 0, y: 0, amount: 0 });
   const clock = useRef(1.4);
@@ -27,17 +26,27 @@ export function DotGrid({ mode, copy, dim = true, playing = true, preview = fals
     const cloud = mode === 'Cloud';
     const pitch = cloud ? 22 : 36;
     let visible = false;
+    function motionStrengthAt(x: number, y: number) {
+      if (!dim) return 1;
+      const edgeX = Math.max(left - x, x - right);
+      const edgeY = Math.max(top - y, y - bottom);
+      const outside = Math.hypot(Math.max(0, edgeX), Math.max(0, edgeY));
+      if (!cloud) return .2 + .8 * Math.min(1, outside / 48);
+
+      // Negative inside the text bounds, positive outside, including around corners.
+      const distance = outside + Math.min(0, Math.max(edgeX, edgeY));
+      const t = Math.max(0, Math.min(1, (distance + 80) / 200));
+      return .5 + .5 * t * t * (3 - 2 * t);
+    }
     function draw() {
-      const reach = (cloud ? Math.min(200, width * .46) : 260) * hoverRadiusScale;
+      const reach = cloud ? Math.min(260, width * .598) : 260;
       ctx!.clearRect(0, 0, width, height);
       for (let y = pitch / 2; y < height; y += pitch) {
         for (let x = pitch / 2; x < width; x += pitch) {
           const dx = x - pos.x, dy = y - pos.y;
           const distance = Math.hypot(dx,dy);
           const influence = Math.max(0, 1 - distance / reach);
-          const outside = Math.hypot(Math.max(left-x, 0, x-right), Math.max(top-y, 0, y-bottom));
-          const clearance = dim ? .2 + .8 * Math.min(1, outside / 48) : 1;
-          const amount = pos.amount * clearance;
+          const amount = pos.amount * motionStrengthAt(x, y);
           let px = x, py = y;
           const light = (cloud ? influence : influence ** .6) * amount;
           if (cloud) {
@@ -122,6 +131,6 @@ export function DotGrid({ mode, copy, dim = true, playing = true, preview = fals
       host.removeEventListener('pointerleave',leave);
       motion.removeEventListener('change',reset);
     };
-  }, [mode, copy, dim, playing, preview, hoverRadiusScale]);
+  }, [mode, copy, dim, playing, preview]);
   return <canvas className="dot-grid-canvas" data-pattern={mode} ref={canvas} aria-hidden="true"/>;
 }

@@ -37,7 +37,7 @@ function Portfolio() {
       />
       <main className="portfolio">
         <section id="intro" className="portfolio-hero" aria-labelledby="portfolio-title">
-          <DotGrid mode="Cloud" copy={bio} hoverRadiusScale={1.3} />
+          <DotGrid mode="Cloud" copy={bio} />
           <div className="portfolio-intro portfolio-content max-w-7xl mx-auto px-8">
             <div ref={bio} className="portfolio-bio">
               <p className="portfolio-label">Design portfolio</p>

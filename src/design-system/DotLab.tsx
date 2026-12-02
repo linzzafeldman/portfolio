@@ -100,7 +100,11 @@ export function DotLab() {
       <button onClick={() => setPlaying(!playing)}>{playing ? 'Pause motion' : 'Play motion'}</button>
     </div>
     <p aria-live="polite">{choices.find(([name]) => name === mode)?.[1]}</p>
-    <p>The text mask keeps the moving layer at 20% beneath the copy. It reaches full strength 48 px beyond the text block. The portfolio uses Cloud. Its resting dots keep their original brightness.</p>
+    {mode === 'Cloud' ? (
+      <p>The portfolio hero uses Cloud. Its hover radius is 59.8% of the field width, up to 260 px. With dimming enabled, motion and highlights ease from 50% strength at 80 px inside the text block to full strength at 120 px outside. Resting dots keep their brightness.</p>
+    ) : (
+      <p>The text mask keeps the moving layer at 20% beneath the copy. It reaches full strength 48 px beyond the text block.</p>
+    )}
     <p>Monochrome studies adapted from the <a href="https://flora-quetzal.cloudvent.net/design-system/components/">Panda Hero component catalogue</a>.</p>
   </div>;
 }
