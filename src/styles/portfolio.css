@@ -71,10 +71,6 @@
   mask-image: linear-gradient(black 80%, transparent);
 }
 
-.portfolio section {
-  scroll-margin-top: calc(var(--header-height) + 1rem);
-}
-
 .portfolio-intro {
   display: grid;
   grid-template-columns: var(--intro-columns);
@@ -179,6 +175,7 @@
 }
 
 .portfolio-section {
+  scroll-margin-top: calc(var(--header-height) - 2px);
   border-top: 1px solid var(--portfolio-rule);
   padding: calc(var(--section-space) / 2) 0 var(--section-space);
 }
@@ -283,7 +280,7 @@ html:has(.logo-dialog[open]) { overflow: hidden; }
   overscroll-behavior: contain;
   border: 0;
   border-radius: 0;
-  background: #ebebeb;
+  background: transparent;
   color: #181818;
   color-scheme: light;
 }
@@ -299,6 +296,15 @@ html:has(.logo-dialog[open]) { overflow: hidden; }
   gap: var(--dialog-inset);
   column-gap: calc(var(--dialog-inset) + var(--extra-width));
   padding: var(--dialog-inset);
+  background: #ebebeb;
+}
+
+@media (hover: hover) {
+  .logo-dialog-panel:has(.logo-close:hover) { border-top-right-radius: 1.5rem; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .logo-dialog-panel { transition: border-top-right-radius 200ms ease; }
 }
 
 .logo-dialog-copy {
