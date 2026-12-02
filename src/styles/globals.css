@@ -1,6 +1,23 @@
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: 'Geologica';
+  src: url('/fonts/geologica-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
+  --font-sans: 'Inter', system-ui, sans-serif;
   --font-size: 16px;
   --background: #ffffff;
   --foreground: oklch(0.145 0 0);
@@ -188,6 +205,14 @@ html {
   scrollbar-gutter: stable;
 }
 
+body, a {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Geologica', var(--font-sans);
+}
+
 .artwork-info-container {
   margin-top: 12px !important; /* Тот самый отступ от картинки вниз */
   padding-bottom: 80px;
@@ -348,3 +373,16 @@ html:has(.home-slideshow) {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Menu labels share the heading family on both sides of the site. */
+.nav-glass a, .nav-glass button, .menu-label {
+  font-family: 'Geologica', var(--font-sans);
+  font-weight: 300;
+}
+
+.nav-glass li a {
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.nav-glass li a.opacity-40 { opacity: .85; }
+.nav-glass li a:is(:hover, :focus-visible) { opacity: 1 !important; }

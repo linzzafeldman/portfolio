@@ -1,36 +1,40 @@
-import { useState, useEffect } from 'react'; 
+import { useState, useEffect, type ReactNode } from 'react';
 import logo from '../../favicon.svg';
 
+const artLinks = [
+  { id: 'about', label: 'About', href: '/about' },
+  { id: 'projects', label: 'Projects', href: '/projects' },
+  { id: 'exhibitions', label: 'Exhibitions', href: '/exhibitions' },
+  { id: 'contact', label: 'Contact', href: '/contact' },
+];
+
 interface NavigationProps {
-  currentPage: string;
+  currentPage?: string;
+  links?: typeof artLinks;
+  homeHref?: string;
+  endLink?: ReactNode;
+  mobileBreakpoint?: number;
 }
 
 // БРЕЙКПОИНТ
 const BREAKPOINT = 700; 
 
-export function Navigation({ currentPage }: NavigationProps) {
+export function Navigation({ currentPage, links = artLinks, homeHref = "/", endLink, mobileBreakpoint = BREAKPOINT }: NavigationProps) {
   
   const [isOpen, setIsOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < BREAKPOINT); 
+  const [isMobile, setIsMobile] = useState(window.innerWidth < mobileBreakpoint);
 
   // --- ЛОГИКА РЕАКТИВНОСТИ ---
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth < BREAKPOINT);
+      setIsMobile(window.innerWidth < mobileBreakpoint);
     };
     window.addEventListener('resize', handleResize);
     return () => {
       window.removeEventListener('resize', handleResize);
     };
-  }, []); 
+  }, [mobileBreakpoint]);
   // -------------------------
-
-  const pages = [
-    { id: 'about', label: 'About' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'exhibitions', label: 'Exhibitions' },
-    { id: 'contact', label: 'Contact' },
-  ];
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -91,7 +95,7 @@ export function Navigation({ currentPage }: NavigationProps) {
           {/* ЛОГОТИП (СЛЕВА) — Скрываем, если меню открыто */}
           <div className={`flex-shrink-0 transition-opacity duration-300 ${isOpen && isMobile ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}> 
             <a
-              href="/"
+              href={homeHref}
               className="tracking-wider text-black hover:opacity-50 transition-opacity flex items-center gap-3"
             >
               <img src={logo} alt="Logo" className="w-[30px] h-[30px] logo-svg" />
@@ -103,10 +107,10 @@ export function Navigation({ currentPage }: NavigationProps) {
         <div style={menuContainerStyle}> 
             {/* ДЕСКТОПНОЕ МЕНЮ (без изменений) */}
             <ul style={isMobile ? hiddenStyle : desktopMenuStyle} className="gap-12 items-center"> 
-                {pages.map((page) => (
+                {links.map((page) => (
                   <li key={page.id}>
                     <a
-                      href={`/${page.id}`}
+                      href={page.href}
                       onClick={closeMenu}
                       aria-current={currentPage === page.id ? 'page' : undefined}
                       className={`text-black tracking-wider hover:opacity-50 transition-opacity ${
@@ -117,6 +121,7 @@ export function Navigation({ currentPage }: NavigationProps) {
                     </a>
                   </li>
                 ))}
+                {endLink && <li>{endLink}</li>}
             </ul>
 
             {/* ГАМБУРГЕР — Скрываем, если меню открыто (так как внутри меню есть свой крестик) */}
@@ -125,7 +130,7 @@ export function Navigation({ currentPage }: NavigationProps) {
                 style={isMobile ? hamburgerStyle : hiddenStyle} 
                 className="z-[10000]" 
                 onClick={toggleMenu}
-                aria-label="Toggle menu"
+                aria-label="Open menu"
               >
                 <div style={{ width: '24px', height: '2px', backgroundColor: 'black' }}></div>
                 <div style={{ width: '24px', height: '2px', backgroundColor: 'black', marginTop: '4px' }}></div>
@@ -141,6 +146,7 @@ export function Navigation({ currentPage }: NavigationProps) {
       {/* Кнопка закрытия сверху */}
       <div className="flex justify-center p-8">
           <button 
+            aria-label="Close menu"
             onClick={closeMenu} 
             className="text-black font-size: 80px font-light"
           >
@@ -150,10 +156,10 @@ export function Navigation({ currentPage }: NavigationProps) {
 
       {/* Кнопки в столбик */}
       <ul className="mobile-menu-stack">
-          {pages.map((page) => (
+          {links.map((page) => (
               <li key={page.id}>
                   <a
-                      href={`/${page.id}`}
+                      href={page.href}
                       onClick={closeMenu}
                       aria-current={currentPage === page.id ? 'page' : undefined}
                       className={`tracking-wider text-2xl text-black ${
@@ -164,6 +170,7 @@ export function Navigation({ currentPage }: NavigationProps) {
                   </a>
               </li>
           ))}
+          {endLink && <li>{endLink}</li>}
       </ul>
   </div>
 )}

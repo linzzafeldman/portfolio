@@ -10,6 +10,16 @@
       {
         name: 'portfolio-page-entries',
         enforce: 'post',
+        configureServer(server) {
+          // Match the directory index served by GitHub Pages on the clean URL.
+          server.middlewares.use((req, _res, next) => {
+            const pathname = req.url?.split('?')[0];
+            if (pathname === '/portfolio' || pathname === '/design-system') {
+              req.url = req.url!.replace(pathname, pathname + '/index.html');
+            }
+            next();
+          });
+        },
         generateBundle(_, bundle) {
           // GitHub Pages serves directory indexes for direct visits and refreshes.
           const index = bundle['index.html'];
@@ -74,6 +84,9 @@
     build: {
       target: 'esnext',
       outDir: 'docs',
+      rollupOptions: {
+        input: ['index.html', 'portfolio/index.html', 'design-system/index.html'],
+      },
     },
     server: {
       port: 5173,
