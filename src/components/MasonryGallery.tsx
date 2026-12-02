@@ -76,8 +76,8 @@ export function MasonryGallery({ artworks }: MasonryGalleryProps) {
               />
             )}
             <div className="mt-6 text-left">
-              <h3 className="tracking-wider mb-2">{selectedArtwork.title}</h3>
-              <p className="opacity-60">{selectedArtwork.description}</p>
+              <h3 className="type-artwork mb-2">{selectedArtwork.title}</h3>
+              <p className="type-metadata">{selectedArtwork.description}</p>
             </div>
           </div>
         </div>

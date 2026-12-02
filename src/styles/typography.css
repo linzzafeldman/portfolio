@@ -1,0 +1,45 @@
+/* Public type roles. The specimens use the same classes as the site. */
+:root {
+  --font-heading: 'Geologica', var(--font-sans);
+  --type-tracking: .05em;
+}
+
+body, .type-body, .type-metadata, .type-lead, .type-cv {
+  font: var(--font-weight-normal) var(--text-base)/1.5 var(--font-sans);
+  letter-spacing: normal;
+}
+
+.type-display {
+  font: var(--font-weight-normal) var(--display-fit, var(--display-size))/1.05 var(--font-heading);
+  letter-spacing: -.055em;
+}
+
+.type-page, .type-subheading, .type-list, .type-artwork {
+  font: var(--font-weight-normal) var(--text-2xl)/1.15 var(--font-heading);
+  letter-spacing: var(--type-tracking);
+}
+
+.type-page { text-transform: uppercase; }
+.type-subheading { font-size: var(--text-xl); line-height: 1.25; }
+.type-list, .type-artwork { font-size: var(--text-lg); line-height: 1.25; }
+.type-artwork { text-transform: uppercase; }
+
+.type-lead { font-size: var(--text-xl); }
+.type-metadata { opacity: .65; }
+.type-cv { line-height: 1.45; }
+.type-cv strong { font-weight: 700; }
+
+.type-menu, .type-menu-small, .type-menu-large {
+  font: var(--font-weight-normal) var(--menu-size, var(--text-base))/1.5 var(--font-heading);
+  letter-spacing: var(--type-tracking);
+  text-transform: uppercase;
+}
+.type-menu-small { font-size: var(--caption-size); }
+.type-menu-large, .mobile-menu-stack { --menu-size: var(--text-xl); }
+
+.type-caption, .type-number, .type-label {
+  font: var(--font-weight-normal) var(--caption-size)/1.5 var(--font-sans);
+  letter-spacing: var(--type-tracking);
+}
+.type-label { font-weight: 500; letter-spacing: .13em; text-transform: uppercase; }
+.type-number { font-variant-numeric: tabular-nums; line-height: 1; }

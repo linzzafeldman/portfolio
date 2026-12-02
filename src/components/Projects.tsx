@@ -63,7 +63,7 @@ export function Projects() {
 
   return (
     <div className="site-frame">
-      <h1 className="mb-12 tracking-wider text-xl">PROJECTS</h1>
+      <h2 className="mb-12 type-page">PROJECTS</h2>
       <div className="art-index">
         {projects.map((project) => (
           <a
@@ -71,8 +71,8 @@ export function Projects() {
             href={pages[project.id].path}
             className="block w-full text-left border-b border-black pb-8 hover:opacity-50 transition-opacity no-underline text-black"
           >
-            <h2 className="mb-4 tracking-wider text-lg">{project.title}</h2>
-            <p className="opacity-60 mb-4">{project.year} | {project.medium}</p>
+            <h2 className="mb-4 type-list">{project.title}</h2>
+            <p className="type-metadata mb-4">{project.year} | {project.medium}</p>
             <p className="max-w-2xl">{project.description}</p>
           </a>
         ))}

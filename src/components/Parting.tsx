@@ -17,13 +17,13 @@ export function Parting() {
     <div className="site-frame art-detail">
       <a
         href="/exhibitions"
-        className="inline-block mb-12 tracking-wider hover:opacity-50 transition-opacity text-black"
+        className="inline-block mb-12 type-menu hover:opacity-50 transition-opacity text-black"
       >
         ← BACK TO EXHIBITIONS
       </a>
       <div className="mb-12">
-        <h1 className="mb-4 tracking-wider">PARTING: stories of grief and letting go</h1>
-        <p className="mb-2 opacity-60">2024 | Israel</p>
+        <h2 className="mb-4 type-page">PARTING: stories of grief and letting go</h2>
+        <p className="mb-2 type-metadata">2024 | Israel</p>
         <p className="max-w-2xl mt-6">
           A powerful group exhibition examining loss, memory, and the process of letting go through stark black and white imagery.
         </p>

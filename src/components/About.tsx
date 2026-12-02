@@ -1,7 +1,7 @@
 export function About() {
   return (
     <div className="site-frame">
-      <h1 className="mb-12 tracking-wider">ARTIST BIO</h1>
+      <h2 className="mb-12 type-page">ARTIST BIO</h2>
       <div className="space-y-6 max-w-2xl">
         <p>
           Olga Feldman is a visual artist whose practice focuses
@@ -51,7 +51,7 @@ export function About() {
       </div>
 
       <div className="mt-16 pt-16 border-t border-black art-bio-section">
-        <h2 className="mb-8 tracking-wider">
+        <h2 className="mb-8 type-subheading">
           ARTIST STATEMENT
         </h2>
         <div className="space-y-6">
@@ -86,7 +86,7 @@ export function About() {
       </div>
 
       <div className="mt-16 pt-16 border-t border-black art-bio-section">
-        <h2 className="mb-8 tracking-wider">EDUCATION</h2>
+        <h2 className="mb-8 type-subheading">EDUCATION</h2>
         <div className="space-y-4">
           <div>
             <p>
@@ -117,7 +117,7 @@ export function About() {
       </div>
 
       <div className="mt-16 pt-16 border-t border-black art-bio-section">
-        <h2 className="mb-8 tracking-wider">
+        <h2 className="mb-8 type-subheading">
           SELECTED EXHIBITIONS
         </h2>
         <div className="space-y-4">
@@ -149,7 +149,7 @@ export function About() {
       </div>
 
       <div className="mt-16 pt-16 border-t border-black art-bio-section">
-        <h2 className="mb-8 tracking-wider">PUBLICATIONS</h2>
+        <h2 className="mb-8 type-subheading">PUBLICATIONS</h2>
         <div className="space-y-4">
           <div>
             <p>
@@ -184,7 +184,7 @@ export function About() {
       </div>
 
       <div className="mt-16 pt-16 border-t border-black art-bio-section">
-        <h2 className="mb-8 tracking-wider">AWARDS</h2>
+        <h2 className="mb-8 type-subheading">AWARDS</h2>
         <div className="space-y-4">
           <div>
             <p>2024 | Golden Time Talent, 2nd place, UK.</p>

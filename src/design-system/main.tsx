@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import logo from '../../favicon.svg';
 import { Gallery } from '../components/Gallery';
 import artwork from '../images/projects/frequencies/004_OlgaFeldman_AsAboveSoBelow.jpg';
+import { TypeSpecimens } from './TypeSpecimens';
 import { DotLab } from './DotLab';
 import '../imageInteractions';
 import '../index.css';
@@ -25,7 +26,7 @@ const blocks = [
   ['Portfolio intro', 'Pair the name, professional line, CV and contact details with a circular portrait. Place the portrait below the text on phones and alongside it from tablet width.'],
   ['Commercial work', 'Order the sections as Branding projects, AI workflow, Packaging and Logos. Keep the tiles at 4:3. Stack them on phones, pair them on tablets, and show the three workflow stages in one row on desktop.'],
   ['Logo cards', 'Use the responsive logo grid below the commercial sections. Round the corners with --logo-card-radius (0.625 rem / 10 px). Place the three-digit position at the lower left. Centre the logo at 85% scale and ease it to 100% on hover over 300 ms.'],
-  ['CV & contact', 'Align dates in a narrow column. Set the role in bold and the company in light Inter, separated by a space. Keep the email and WhatsApp contact together in the commercial intro.'],
+  ['CV & contact', 'Align dates in a narrow column. Set the role in bold and the company in Inter at weight 200, separated by a space. Keep the email and WhatsApp contact together in the commercial intro.'],
 ];
 const work = [{ id: 'as-above', imageUrl: artwork, title: '004. As Above So Below.', description: '50 cm. Acrylic on canvas. 2017.' }];
 
@@ -44,43 +45,35 @@ function DesignSystem() {
   }, []);
   return <div className="ds" id="top">
     <header className="ds-bar"><div className="site-frame">
-      <a className="ds-brand menu-label" href="/"><img src={logo} alt="" /> OLGA FELDMAN</a>
-      <a href="#motion" className="menu-label">Motion studies ↓</a>
+      <a className="ds-brand type-menu" href="/"><img src={logo} alt="" /> OLGA FELDMAN</a>
+      <a href="#motion" className="type-menu-small">Motion studies ↓</a>
     </div></header>
     <main className="site-frame">
       <header className="ds-intro">
-        <div><h1>Design system</h1><p>The visual language of Olga Feldman’s art website and commercial portfolio.</p></div>
+        <div><h1 className="type-display">Design system</h1><p className="type-lead">The visual language of Olga Feldman’s art website and commercial portfolio.</p></div>
         <img src={artwork} alt="Detail from As Above So Below by Olga Feldman" />
       </header>
       <div className="ds-layout">
         <nav className="ds-index" aria-label="Design system sections">{index.map(([id,title]) =>
-          <a key={id} className="menu-label" href={'#'+id} aria-current={active===id ? 'location' : undefined}>{title}</a>)}</nav>
+          <a key={id} className="type-menu-small" href={'#'+id} aria-current={active===id ? 'location' : undefined}>{title}</a>)}</nav>
         <div className="ds-chapters">
-          <section id="palette"><h2>Colour</h2>
+          <section id="palette"><h2 className="type-page">Colour</h2>
             <p>Art pages use black type on white. The commercial portfolio uses light grey on near-black, with brighter links on hover.</p>
-            <div className="ds-swatches">{colours.map(([label,hex]) => <figure key={label}><i style={{background:hex}}/><figcaption>{label}<small>{hex}</small></figcaption></figure>)}</div>
+            <div className="ds-swatches">{colours.map(([label,hex]) => <figure key={label}><i style={{background:hex}}/><figcaption className="type-caption">{label}<small className="type-caption">{hex}</small></figcaption></figure>)}</div>
           </section>
-          <section id="type"><h2>Typography</h2>
-            <p>Geologica carries the headings and navigation. Inter carries paragraphs, captions, dates, contact details and inline links.</p>
-            <div className="ds-specimen portfolio-page"><div className="portfolio-intro"><div><span className="ds-caption">Portfolio · Display</span><div className="ds-display-sample">Olga Feldman</div></div></div>
-              <p>Geologica 400 · 44–128 px · line height 1.05 · tracking −0.055 em</p></div>
-            <dl className="ds-rows">
-              <dt>Section heading</dt><dd>Portfolio headings use Geologica 400 at 32–80 px. Keep the project category in sentence case.</dd>
-              <dt>Art index heading</dt><dd>Set PROJECTS and EXHIBITIONS in uppercase at 1.75 times the body size with 0.05 em tracking. List titles use 1.125 times the body size.</dd>
-              <dt>Menu & wordmark</dt><dd className="menu-label">GEOLOGICA LIGHT · 300 · 0.05 EM</dd>
-              <dt>Body & metadata</dt><dd>Inter steps from 16 to 20 px for running text. Limit long art passages to 65 characters per line. Use lower contrast for dates, media and locations.</dd>
-            </dl>
+          <section id="type"><h2 className="type-page">Typography</h2>
+            <TypeSpecimens />
           </section>
-          <section id="links"><h2>Navigation & links</h2>
+          <section id="links"><h2 className="type-page">Navigation & links</h2>
             <p>The fixed header pairs the circular mark with the wordmark. Art menu items open pages. Commercial menu items jump to sections, followed by a compact return link.</p>
             <div className="ds-pair">
-              <div className="ds-sample"><h3>Art</h3><a className="menu-label" href="/projects">PROJECTS</a><p>Read the <a href="/about">artist bio</a>.</p></div>
-              <div className="ds-sample portfolio-page"><h3>Portfolio</h3><a href="/" className="portfolio-art-link menu-label"><span aria-hidden="true">←</span> BACK TO ART</a></div>
+              <div className="ds-sample"><h3 className="type-label">Art</h3><a className="type-menu" href="/projects">PROJECTS</a><p>Read the <a href="/about">artist bio</a>.</p></div>
+              <div className="ds-sample portfolio-page"><h3 className="type-label">Portfolio</h3><a href="/" className="portfolio-art-link type-menu-small"><span aria-hidden="true">←</span> BACK TO ART</a></div>
             </div>
             <p>Underline links within prose. Art text links fade on hover and menu items reach full opacity. On the dark portfolio, links turn white on hover and keyboard focus. Art and portfolio share a compact menu below 1024 px. From laptop width, section links sit beside the wordmark.</p>
           </section>
-          <section id="layout"><h2>Responsive layout</h2>
-            <p>Use the width of the browser viewport in CSS pixels. Display and section headings scale fluidly, while body type and column counts change at the three thresholds below.</p>
+          <section id="layout"><h2 className="type-page">Responsive layout</h2>
+            <p>Use the width of the browser viewport in CSS pixels. Display type scales fluidly. Page and section titles use 1.75 times the responsive body size.</p>
             <p className="ds-current-mode">Current layout · </p>
             <div className="ds-modes">
               {[
@@ -88,7 +81,7 @@ function DesignSystem() {
                 ['Tablet', '768–1023 px', '17 px body', 'Pair the intro, use two project columns and three logo columns. Place artwork details beside the lead image.'],
                 ['Laptop', '1024–1919 px', '18 px body', 'Allocate 56% of the intro grid to the bio and 44% to the portrait after the gap. Keep the name on one line and align the bio to the top. On short laptop windows, tighten spacing and set CV text to 16 px so the phone stays in view. Use three workflow columns and four logo columns. Align art index titles, dates and descriptions across each row.'],
                 ['Wide desktop', '1920 px and up', '20 px body', 'Expand the site frame from 1280 to 1696 px. Give the intro text more space and show six logo columns.'],
-              ].map(([name, range, body, layout]) => <div key={name}><h3>{name}</h3><p>{range} · {body}</p><p>{layout}</p></div>)}
+              ].map(([name, range, body, layout]) => <div key={name}><h3 className="type-label">{name}</h3><p className="type-caption">{range} · {body}</p><p>{layout}</p></div>)}
             </div>
             <div className="ds-diagrams" aria-label="Section layouts at this viewport">
               {[
@@ -98,23 +91,23 @@ function DesignSystem() {
                 { label: 'Logos', grid: 'portfolio-gallery portfolio-logos', tiles: 6 },
               ].map(({ label, grid, tiles }) => <figure key={label}>
                 <div aria-hidden="true" className={grid}>{Array.from({ length: tiles }, (_, i) => <i key={i} />)}</div>
-                <figcaption>{label}</figcaption>
+                <figcaption className="type-caption">{label}</figcaption>
               </figure>)}
             </div>
             <p>Keep header and content edges aligned. Side gutters grow from 16–24 px on phones to 32 px on tablets, 32–56 px on laptops and 64 px on wide screens. Section spacing scales from 40 to 112 px.</p>
           </section>
-          <section id="blocks"><h2>Content blocks</h2>
+          <section id="blocks"><h2 className="type-page">Content blocks</h2>
             <dl className="ds-rows">{blocks.map(([title, body])=><div key={title}><dt>{title}</dt><dd>{body}</dd></div>)}</dl>
             <div className="ds-pair">
               <div className="ds-artwork"><Gallery artworks={work}/></div>
-              <div className="ds-sample portfolio-page"><h3>Selected CV</h3><dl className="portfolio-cv"><dt>2023–present</dt><dd><strong>Senior Brand Designer</strong> Panda Trading System</dd></dl></div>
+              <div className="ds-sample portfolio-page"><h3 className="type-label">Selected CV</h3><dl className="portfolio-cv type-cv"><dt>2023–present</dt><dd><strong>Senior Brand Designer</strong> Panda Trading System</dd></dl></div>
             </div>
           </section>
-          <section id="motion"><h2>Dot grid & motion</h2><p>Choose a study and move the pointer across the field. On a touch screen, tap to set its centre.</p><DotLab/></section>
+          <section id="motion"><h2 className="type-page">Dot grid & motion</h2><p>Choose a study and move the pointer across the field. On a touch screen, tap to set its centre.</p><DotLab/></section>
         </div>
       </div>
     </main>
-    <footer className="site-frame"><a className="menu-label" href="#top">Back to top ↑</a></footer>
+    <footer className="site-frame"><a className="type-menu-small" href="#top">Back to top ↑</a></footer>
   </div>;
 }
 createRoot(document.getElementById('root')!).render(<DesignSystem/>);

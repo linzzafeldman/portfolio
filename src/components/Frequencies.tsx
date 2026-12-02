@@ -103,19 +103,19 @@ export function Frequencies() {
     <div className="site-frame art-detail">
       <a
         href="/projects"
-        className="inline-block mb-12 tracking-wider hover:opacity-50 transition-opacity text-black"
+        className="inline-block mb-12 type-menu hover:opacity-50 transition-opacity text-black"
       >
         ← BACK TO PROJECTS
       </a>
       <div className="mb-12">
-        <h1 className="mb-4 tracking-wider">FREQUENCIES</h1>
-        <p className="mb-2 opacity-60">∞ | Acrylic on canvas</p>
+        <h2 className="mb-4 type-page">FREQUENCIES</h2>
+        <p className="mb-2 type-metadata">∞ | Acrylic on canvas</p>
         <p className="max-w-3xl mt-6">
           This series is an example of algorithmic, generative perception of reality.
 Monochrome paintings "Frequencies" was created in attempts to display simple concepts and sensations using traditional graphic techniques and materials: high contrast match of white acrylic and black canvas.
 Minimizing the number of expressive methods helped to build a surface as an optical illusion, referring in this series to the principles of the wave theory of light and electromagnetic oscillations.
         </p>
-        <p className="mt-6">ARTIST STATEMENT</p>
+        <h2 className="mt-6 type-subheading">ARTIST STATEMENT</h2>
         <p className="mt-4">I see waves.</p>
 <p>I see waves everywhere.</p>
 <p>I'm fascinated by the fact that all this reality can be described mathematically by wave equations.</p>

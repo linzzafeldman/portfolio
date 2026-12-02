@@ -27,13 +27,13 @@ export function Talkingmouse() {
       <div className="site-frame art-detail">
         <a
           href="/projects"
-          className="inline-block mb-12 tracking-wider hover:opacity-50 transition-opacity text-white"
+          className="inline-block mb-12 type-menu hover:opacity-50 transition-opacity text-white"
         >
           ← BACK TO PROJECTS
         </a>
         <div className="mb-12">
-          <h1 className="mb-4 tracking-wider">DECONSTRUCTION OF THE TALKING MOUSE</h1>
-          <p className="mb-2 opacity-60">
+          <h2 className="mb-4 type-page">DECONSTRUCTION OF THE TALKING MOUSE</h2>
+          <p className="mb-2 type-metadata">
             2009-2013 | Digital Art
           </p>
           <div className="max-w-2xl">

@@ -30,7 +30,7 @@
     --text-lg: 1.125rem;
     --text-xl: 1.25rem;
     --text-2xl: 1.5rem;
-    --font-weight-normal: 400;
+    --font-weight-normal: 200;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
@@ -790,7 +790,7 @@
   --input-background: #f3f3f5;
   --switch-background: #cbced4;
   --font-weight-medium: 500;
-  --font-weight-normal: 400;
+  --font-weight-normal: 200;
   --ring: oklch(.708 0 0);
   --chart-1: oklch(.646 .222 41.116);
   --chart-2: oklch(.6 .118 184.704);
@@ -829,7 +829,7 @@
   --input: oklch(.269 0 0);
   --ring: oklch(.439 0 0);
   --font-weight-medium: 500;
-  --font-weight-normal: 400;
+  --font-weight-normal: 200;
   --chart-1: oklch(.488 .243 264.376);
   --chart-2: oklch(.696 .17 162.48);
   --chart-3: oklch(.769 .188 70.08);

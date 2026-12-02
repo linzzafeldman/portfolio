@@ -70,13 +70,13 @@ export function VariousArt() {
     <div className="site-frame art-detail">
       <a
         href="/projects"
-        className="inline-block mb-12 tracking-wider hover:opacity-50 transition-opacity text-black"
+        className="inline-block mb-12 type-menu hover:opacity-50 transition-opacity text-black"
       >
         ← BACK TO PROJECTS
       </a>
       <div className="mb-12">
-        <h1 className="mb-4 tracking-wider">VARIOUS ART</h1>
-        <p className="mb-2 opacity-60">∞ | Digital Art, Vector Art, 3D Art, Video Art</p>
+        <h2 className="mb-4 type-page">VARIOUS ART</h2>
+        <p className="mb-2 type-metadata">∞ | Digital Art, Vector Art, 3D Art, Video Art</p>
         <p className="max-w-2xl mt-6">
           A collection of various artworks exploring different techniques, mediums, and conceptual approaches. This diverse body of work represents experimental pieces, and explorations outside of the main series.
         </p>

@@ -29,7 +29,7 @@ function Portfolio() {
         links={sectionLinks}
         homeHref="#intro"
         endLink={
-          <a className="portfolio-art-link" href="/">
+          <a className="portfolio-art-link type-menu-small" href="/">
             <span aria-hidden="true">←</span> BACK TO ART
           </a>
         }
@@ -39,11 +39,11 @@ function Portfolio() {
           <DotGrid mode="Cloud" copy={bio} />
           <div className="portfolio-intro site-frame">
             <div ref={bio} className="portfolio-bio">
-              <p className="portfolio-label">Design portfolio</p>
-              <h1 id="portfolio-title">Olga Feldman</h1>
-              <p className="portfolio-summary">brand designer, art director, AI workflow</p>
-              <h2 className="portfolio-label portfolio-cv-heading">Selected CV</h2>
-              <dl className="portfolio-cv">
+              <p className="portfolio-label type-label">Design portfolio</p>
+              <h1 className="type-display" id="portfolio-title">Olga Feldman</h1>
+              <p className="portfolio-summary type-lead">brand designer, art director, AI workflow</p>
+              <h2 className="portfolio-label type-label">Selected CV</h2>
+              <dl className="portfolio-cv type-cv">
                 <dt>2023–present</dt><dd><strong>Senior Brand Designer</strong> Panda Trading System</dd>
                 <dt>2022–2023</dt><dd><strong>Senior Brand Designer</strong> GET IT Business Consulting</dd>
                 <dt>2019–2022</dt><dd><strong>Independent Art Director and Graphic Designer</strong></dd>
@@ -51,7 +51,7 @@ function Portfolio() {
                 <dt>2016–2018</dt><dd><strong>Art Director</strong> Jekyll&amp;Hyde</dd>
                 <dt>2013–2016</dt><dd><strong>Graphic Designer</strong> Studio Dezzza</dd>
               </dl>
-              <h2 className="portfolio-label">Contact</h2>
+              <h2 className="portfolio-label type-label">Contact</h2>
               <a className="portfolio-email" href="mailto:linzza.feldman@gmail.com">linzza.feldman@gmail.com</a>
               <p className="portfolio-phone"><a href="https://wa.me/972534819449">+972 53 481 9449</a> <span>WhatsApp only</span></p>
             </div>
@@ -61,10 +61,10 @@ function Portfolio() {
         <div className="site-frame">
           {sections.map(({ id, title, slots }) => (
             <section id={id} key={id} className="portfolio-section" aria-labelledby={id + '-title'}>
-              <h2 id={id + '-title'}>{title}</h2>
+              <h2 className="type-page" id={id + '-title'}>{title}</h2>
               {slots ? (
                 <div className={id === 'ai-workflow' ? 'portfolio-gallery portfolio-workflow' : 'portfolio-gallery'}>
-                  {slots.map(slot => <div key={slot} className="portfolio-placeholder"><span>{slot}</span></div>)}
+                  {slots.map(slot => <div key={slot} className="portfolio-placeholder type-caption"><span>{slot}</span></div>)}
                 </div>
               ) : <PortfolioLogos />}
             </section>

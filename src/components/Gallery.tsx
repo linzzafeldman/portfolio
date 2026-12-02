@@ -119,11 +119,11 @@ export function Gallery({ artworks }: GalleryProps) {
             </div>
 
             <div className="artwork-info-container block max-w-2xl text-left">
-              <h3 className="artwork-title text-lg uppercase tracking-widest font-bold text-black">
+              <h3 className="artwork-title type-artwork">
                 {artwork.title}
               </h3>
               <div 
-                className="artwork-description text-sm opacity-60 leading-relaxed font-light"
+                className="type-metadata"
                 dangerouslySetInnerHTML={{ __html: artwork.description }}
               />
             </div>
@@ -137,7 +137,7 @@ export function Gallery({ artworks }: GalleryProps) {
           style={{ backgroundColor: 'rgba(255, 255, 255, 0.9)' }}
           onClick={() => setSelectedImage(null)}
         >
-          <button className="fixed top-8 right-8 text-3xl font-light z-[1010] p-1">✕</button>
+          <button className="fixed top-8 right-8 text-3xl z-[1010] p-1">✕</button>
           
           {checkVideo(selectedImage) ? (
             <video 

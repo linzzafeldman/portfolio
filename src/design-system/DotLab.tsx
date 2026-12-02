@@ -68,7 +68,7 @@ function Preview({ mode, playing, dim }: { mode: Pattern; playing: boolean; dim:
   }}>
     {mode === 'Lens' || mode === 'Cloud' ? <DotGrid mode={mode} copy={copy} preview playing={playing} dim={dim} /> :
       <canvas className="dot-reading-mask" ref={canvas} aria-hidden="true" />}
-    <div className="ds-stage-copy" ref={copy}><span>Motion study</span><h3>{mode}</h3></div>
+    <div className="ds-stage-copy" ref={copy}><span className="type-label">Motion study</span><h3 className="type-subheading">{mode}</h3></div>
   </div>;
 }
 
@@ -86,18 +86,18 @@ export function DotLab() {
   const choices = Object.entries(patternGroups[family]) as [Pattern, string][];
   return <div className="ds-lab">
     <div className="ds-family">
-      {Object.keys(patternGroups).map(key => <button key={key} aria-pressed={family === key} onClick={() => {
+      {Object.keys(patternGroups).map(key => <button className="type-menu" key={key} aria-pressed={family === key} onClick={() => {
         setFamily(key as Family);
         setMode(key === 'Radar studies' ? 'Lens' : 'Cloud');
       }}>{key}</button>)}
     </div>
     <div className="ds-choices" role="group" aria-label="Dot pattern">
-      {choices.map(([name]) => <button key={name} aria-pressed={name === mode} onClick={() => setMode(name)}>{name}</button>)}
+      {choices.map(([name]) => <button className="type-menu-small" key={name} aria-pressed={name === mode} onClick={() => setMode(name)}>{name}</button>)}
     </div>
     <Preview mode={mode} dim={dim} playing={playing} />
     <div className="ds-playback">
       <label><input type="checkbox" checked={dim} onChange={e => setDim(e.target.checked)} /> Dim beneath text</label>
-      <button onClick={() => setPlaying(!playing)}>{playing ? 'Pause motion' : 'Play motion'}</button>
+      <button className="type-menu-small" onClick={() => setPlaying(!playing)}>{playing ? 'Pause motion' : 'Play motion'}</button>
     </div>
     <p aria-live="polite">{choices.find(([name]) => name === mode)?.[1]}</p>
     {mode === 'Cloud' ? (

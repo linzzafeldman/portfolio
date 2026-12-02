@@ -1,4 +1,5 @@
 @import './responsive.css';
+@import './typography.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -48,8 +49,8 @@ img, canvas {
   --input: transparent;
   --input-background: #f3f3f5;
   --switch-background: #cbced4;
-  --font-weight-medium: 400;
-  --font-weight-normal: 300;
+  --font-weight-medium: 200;
+  --font-weight-normal: 200;
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -88,7 +89,7 @@ img, canvas {
   --input: oklch(0.269 0 0);
   --ring: oklch(0.439 0 0);
   --font-weight-medium: 500;
-  --font-weight-normal: 300;
+  --font-weight-normal: 200;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -214,47 +215,15 @@ html {
   scrollbar-gutter: stable;
 }
 
-body { font-size: var(--text-base); }
-
-body, a {
-  font-family: var(--font-sans);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Geologica', var(--font-sans);
-}
+/* Ordinary paragraphs use the body role inherited from their container. */
+:where(p) { font: inherit; }
 
 .artwork-info-container {
-  margin-top: 12px !important; /* Тот самый отступ от картинки вниз */
-  padding-bottom: 80px;
-}
-
-.artwork-title {
-  font-weight: 300 !important; /* Жирный шрифт */
-  margin-bottom: 12px !important;
-}
-
-
-.artwork-info-container {
-  margin-top: 12px !important; 
+  margin-top: 12px;
   padding-bottom: 40px;
 }
 
-h3.artwork-title {
-  font-weight: 300 !important;
-  margin-bottom: 12px !important;
-  color: inherit !important; 
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.artwork-description {
-  color: inherit !important;
-  opacity: 0.7 !important;
-  font-weight: 300;
-}
-
-
+.artwork-title { margin-bottom: 12px; }
 
 a {
   text-decoration: none !important;
@@ -313,7 +282,7 @@ nav a, button a {
 
 .mobile-menu-overlay .flex.justify-center button {
   font-size: 35px !important;    /* Прямое указание размера в пикселях */
-  font-weight: normal;
+  font-weight: var(--font-weight-normal);
   line-height: 0.1 !important;     /* Убираем лишние отступы сверху и снизу символа */
   width: 150px !important;       /* Задаем ширину области кнопки */
   height: min(12dvh, 5rem) !important;      /* Задаем высоту области кнопки */
@@ -387,16 +356,6 @@ html:has(.home-slideshow) {
   to { opacity: 1; }
 }
 
-/* Menu labels share the heading family on both sides of the site. */
-.nav-glass a, .nav-glass button, .menu-label {
-  font-family: 'Geologica', var(--font-sans);
-  font-weight: 300;
-}
-
-.nav-glass li a {
-  text-transform: uppercase;
-  letter-spacing: .05em;
-}
 .nav-glass li a.opacity-40 { opacity: .85; }
 .nav-glass li a:is(:hover, :focus-visible) { opacity: 1 !important; }
 
@@ -404,7 +363,6 @@ html:has(.home-slideshow) {
 .site-nav-links { display: flex; align-items: center; gap: clamp(1.25rem, 2.5vw, 3rem); }
 .site-nav-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; width: 44px; height: 44px; }
 .site-nav-toggle span { width: 24px; height: 2px; background: currentColor; }
-.mobile-menu-stack a { font-size: var(--text-xl); }
 @media (width < 64em) {
   .site-nav-links { display: none; }
 }

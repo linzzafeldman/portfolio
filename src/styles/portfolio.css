@@ -23,10 +23,8 @@
   align-items: center;
   gap: .4em;
   padding: .38em .8em;
-  font-size: var(--caption-size);
   border: 1px solid currentColor;
   border-radius: 999px;
-  letter-spacing: .05em;
   white-space: nowrap;
 }
 
@@ -87,30 +85,10 @@
 
 .portfolio .portfolio-label {
   margin-bottom: .7rem;
-  font-size: var(--caption-size);
-  font-weight: 500;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-
-.portfolio-intro h1,
-.portfolio-section h2 {
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -.055em;
-}
-
-.portfolio-intro h1 {
-  font-size: var(--display-size);
 }
 
 .portfolio .portfolio-summary {
   margin: 1rem 0 clamp(2rem, 4vw, 3.5rem);
-  font-size: var(--text-xl);
-}
-
-.portfolio .portfolio-cv-heading {
-  font-size: .875rem;
 }
 
 .portfolio-cv {
@@ -118,13 +96,9 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: .55rem var(--grid-gap);
   margin-bottom: 2rem;
-  font-size: var(--text-base);
-  line-height: 1.45;
 }
 
 .portfolio-cv dt { color: var(--portfolio-muted); }
-.portfolio-cv dd { font-weight: 300; }
-.portfolio-cv strong { font-weight: 700; }
 .portfolio-email { border-bottom: 1px solid; }
 .portfolio-phone { margin-top: .6rem; }
 .portfolio-phone span { margin-left: .4rem; color: var(--portfolio-muted); }
@@ -138,11 +112,7 @@
     --bio-section-gap: clamp(1.5rem, 14svh - 4.75rem, 3rem);
     align-self: start;
     container-type: inline-size;
-  }
-
-  /* Keep the name on one line as its column narrows beside the portrait. */
-  .portfolio-intro h1 {
-    font-size: min(var(--display-size), 15.5cqi);
+    --display-fit: min(var(--display-size), 15.5cqi);
   }
 
   .portfolio .portfolio-summary {
@@ -156,8 +126,10 @@
 }
 
 @media (64em <= width < 120em) and (max-height: 44em) {
-  .portfolio-bio { --text-base: 1rem; }
-  .portfolio-intro h1 { font-size: min(var(--display-size), 15.5cqi, 11svh); }
+  .portfolio-bio {
+    --text-base: 1rem;
+    --display-fit: min(var(--display-size), 15.5cqi, 11svh);
+  }
   .portfolio .portfolio-label { margin-bottom: .375rem; }
   .portfolio-phone { margin-top: .25rem; }
 }
@@ -168,8 +140,6 @@
   aspect-ratio: 4 / 3;
   background: #151515;
   color: var(--portfolio-muted);
-  font-size: var(--caption-size);
-  letter-spacing: .04em;
 }
 
 .portfolio-portrait {
@@ -190,7 +160,6 @@
 
 .portfolio-section h2 {
   margin-bottom: 1.75rem;
-  font-size: var(--section-title);
 }
 
 .portfolio-gallery {
@@ -237,10 +206,6 @@
   bottom: 1rem;
   left: 1rem;
   color: var(--portfolio-muted);
-  font-size: var(--caption-size);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .05em;
-  line-height: 1;
 }
 
 @media (hover: hover) {

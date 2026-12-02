@@ -38,7 +38,7 @@ export function Exhibitions() {
 
   return (
     <div className="site-frame">
-      <h1 className="mb-12 tracking-wider text-xl">EXHIBITIONS</h1>
+      <h2 className="mb-12 type-page">EXHIBITIONS</h2>
       <div className="art-index">
         {exhibitions.map((exhibition) => (
           // Теперь это ссылка <a>, которая меняет адрес страницы
@@ -47,8 +47,8 @@ export function Exhibitions() {
             href={pages[exhibition.id].path}
             className="block w-full text-left border-b border-black pb-8 hover:opacity-50 transition-opacity no-underline text-black"
           >
-            <h2 className="mb-4 tracking-wider text-lg">{exhibition.title}</h2>
-            <p className="opacity-60 mb-4">{exhibition.dates} | {exhibition.location}</p>
+            <h2 className="mb-4 type-list">{exhibition.title}</h2>
+            <p className="type-metadata mb-4">{exhibition.dates} | {exhibition.location}</p>
             {exhibition.description && <p className="max-w-2xl">{exhibition.description}</p>}
           </a>
         ))}

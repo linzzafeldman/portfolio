@@ -68,14 +68,14 @@ export function Women() {
     <div className="site-frame art-detail">
       <a
         href="/projects"
-        className="inline-block mb-12 tracking-wider hover:opacity-50 transition-opacity text-black"
+        className="inline-block mb-12 type-menu hover:opacity-50 transition-opacity text-black"
       >
         ← BACK TO PROJECTS
       </a>
 
       <div className="mb-12">
-        <h1 className="mb-4 tracking-wider text-xl">WOMEN</h1>
-        <p className="mb-2 opacity-60">2010-2014 | Digital Art, Vector Art</p>
+        <h2 className="mb-4 type-page">WOMEN</h2>
+        <p className="mb-2 type-metadata">2010-2014 | Digital Art, Vector Art</p>
         <p className="max-w-2xl mt-6">
           Research on emotional instability, fragility, loss and growth.
         </p>

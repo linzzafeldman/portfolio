@@ -37,7 +37,7 @@ export function Navigation({ currentPage, links = artLinks, homeHref = '/', endL
     {links.map(page => (
       <li key={page.id}>
         <a href={page.href} onClick={close} aria-current={currentPage === page.id ? 'page' : undefined}
-          className={currentPage === page.id ? 'opacity-100' : 'opacity-40'}>{page.label}</a>
+          className={currentPage === page.id ? 'type-menu opacity-100' : 'type-menu opacity-40'}>{page.label}</a>
       </li>
     ))}
     {endLink && <li>{endLink}</li>}
@@ -46,7 +46,7 @@ export function Navigation({ currentPage, links = artLinks, homeHref = '/', endL
   return (
     <nav className="fixed top-0 left-0 right-0 border-b border-black/10 nav-glass" style={{ zIndex: 9999 }}>
       <div className="site-frame site-nav-row">
-        <a href={homeHref} className="tracking-wider flex items-center gap-3">
+        <a href={homeHref} className="type-menu flex items-center gap-3">
           <img src={logo} alt="" className="w-[30px] h-[30px] logo-svg" /> OLGA FELDMAN
         </a>
         <ul className="site-nav-links">{items}</ul>

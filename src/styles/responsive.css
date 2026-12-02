@@ -9,7 +9,6 @@
   --grid-gap: clamp(.75rem, 1.6vw, 2rem);
   --header-height: 4rem;
   --display-size: clamp(2.75rem, 1.55rem + 4.6vw, 8rem);
-  --section-title: clamp(2rem, 1.25rem + 2.7vw, 5rem);
   --text-base: 1rem;
   --text-lg: calc(var(--text-base) * 1.125);
   --text-xl: calc(var(--text-base) * 1.375);
@@ -70,8 +69,6 @@
 
 .art-detail { max-width: var(--detail-width); }
 .art-detail p, .art-page .max-w-2xl { max-width: var(--reading-width); }
-.art-page h1 { font-size: var(--text-2xl); line-height: 1.15; }
-.art-page h2 { font-size: var(--text-xl); line-height: 1.25; }
 .art-page { overflow-wrap: break-word; padding-top: calc(var(--header-height) + 2rem); }
 .art-page > .bg-black { margin-top: calc(-1 * (var(--header-height) + 2rem)); padding-top: calc(var(--header-height) + 2rem); }
 .art-bio-section > div { max-width: var(--reading-width); }
@@ -82,7 +79,6 @@
 .art-index { display: grid; gap: calc(var(--section-space) / 2); }
 .art-index > a { display: grid; align-items: baseline; gap: .6rem var(--grid-gap); padding-bottom: calc(var(--section-space) / 2); }
 .art-index > a > * { margin-block: 0; }
-.art-index > a > h2 { font-size: var(--text-lg); }
 
 @media (min-width: 48em) {
   .art-gallery-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }

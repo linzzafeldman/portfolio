@@ -94,7 +94,7 @@ export function PortfolioLogos() {
       {visibleLogos.map(([id, description, tone], index) => (
         <li key={id} data-tone={tone}>
           <img src={`/portfolio/logos/${id}.webp`} alt={description} width={960} height={720} loading="lazy" />
-          <span className="portfolio-logo-number">{String(index + 1).padStart(3, '0')}</span>
+          <span className="portfolio-logo-number type-number">{String(index + 1).padStart(3, '0')}</span>
         </li>
       ))}
     </ol>
