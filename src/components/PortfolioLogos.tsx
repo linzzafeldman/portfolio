@@ -52,13 +52,46 @@ const logos = [
   ['051', 'Folded star with a curved cutout'],
   ['052', 'Ring framed by four inward-curving stars'],
   ['053', 'Faceted geometric C monogram'],
+  ['behance-i-01', 'Korsa compass monogram'],
+  ['behance-i-02', 'Flaming skull in profile'],
+  ['behance-i-03', 'Gridded geometric wordmark'],
+  ['behance-i-04', 'Yuta machinery emblem'],
+  ['behance-i-05', 'Orlandina ornamental wordmark'],
+  ['behance-i-06', 'Yuta electrical supplies wordmark'],
+  ['behance-i-07', 'Cat & Dog'],
+  ['behance-i-09', 'Gektar Landshaft'],
+  ['behance-i-10', 'Millab'],
+  ['behance-ii-01', 'Blue tower monogram'],
+  ['behance-ii-02', 'Sibiryak bear emblem'],
+  ['behance-ii-03', 'Kap Kan Records'],
+  ['behance-ii-04', 'Ace Target Consulting Group'],
+  ['behance-ii-05', 'Reunity'],
+  ['behance-iii-01', 'Greatiful.com'],
+  ['behance-iii-02', 'Enviro Technoschool'],
+  ['behance-iii-03', 'Demark'],
+  ['behance-iii-06', 'Karelia 100% Natural'],
+  ['behance-iii-07', 'Sentatic'],
+  ['behance-iii-08', 'Pearlkid'],
+  ['behance-iv-02', 'Dehtochema', 'light'],
+  ['behance-iv-04', 'NevaMetallPosuda cookware', 'light'],
+  ['behance-iv-06', 'SGB paper mill', 'light'],
+  ['behance-iv-07', 'MicMak', 'light'],
+  ['behance-iv-08', 'The Hub TLV', 'light'],
+  ['behance-iv-09', 'Acorn', 'light'],
+  ['behance-iv-10', 'StroyFort', 'light'],
 ];
+
+const hiddenLogoIds = new Set([
+  '003', '009', '012', '013', '014', '017', '032',
+  '033', '035', '037', '038', '039', '042', '051',
+]);
+const visibleLogos = logos.filter(([id]) => !hiddenLogoIds.has(id));
 
 export function PortfolioLogos() {
   return (
     <ol className="portfolio-gallery portfolio-logos">
-      {logos.map(([id, description], index) => (
-        <li key={id}>
+      {visibleLogos.map(([id, description, tone], index) => (
+        <li key={id} data-tone={tone}>
           <img src={`/portfolio/logos/${id}.webp`} alt={description} width={960} height={720} loading="lazy" />
           <span className="portfolio-logo-number">{String(index + 1).padStart(3, '0')}</span>
         </li>

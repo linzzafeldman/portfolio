@@ -190,6 +190,11 @@
   transition: transform 300ms ease-in-out;
 }
 
+.portfolio-logos > li[data-tone="light"] {
+  background: #ebebeb;
+  --portfolio-muted: #555;
+}
+
 .portfolio-logo-number {
   position: absolute;
   bottom: 1rem;
