@@ -1,102 +1,36 @@
-const logos = [
-  ['001', 'Food wordmark with an illustrated takeaway carton'],
-  ['002', 'Three interlocking loops inside a circle'],
-  ['003', 'Nairobi wordmark with a leaf'],
-  ['004', 'Flame cut into an angular monogram'],
-  ['005', 'Indivo wordmark on a tilted label'],
-  ['006', 'Folded M monogram'],
-  ['007', 'Skull with a fan of pins'],
-  ['008', 'Flowing calligraphic wordmark'],
-  ['009', 'Affiliate Leaders Online speech bubble'],
-  ['010', 'Linked rectangular outlines'],
-  ['011', 'Four-pointed knot of curved lines'],
-  ['012', 'Square of radiating curved lines'],
-  ['013', 'Circle of radiating curved lines'],
-  ['014', 'Symmetrical angular ribbon emblem'],
-  ['015', 'Three notched lines in a square'],
-  ['016', 'Lowercase n with an outlined shadow'],
-  ['017', 'Affiliate Leaders Online triangular monogram'],
-  ['018', 'Notix wordmark'],
-  ['019', 'Alo. conference wordmark inside an arrow'],
-  ['020', 'Rounded square with folded horizontal lines'],
-  ['021', 'Geometric N drawn in a square'],
-  ['022', 'Five-pointed star made of crossing bars'],
-  ['023', 'Four-armed globe made of rounded tiles'],
-  ['024', 'Rippled diamond lattice'],
-  ['025', 'Triangle of graduated dots'],
-  ['026', 'Triangle made of smaller triangles'],
-  ['027', 'Stepped silhouette made of rounded bars'],
-  ['028', 'Mountain of diagonal strokes and dots'],
-  ['029', 'Square of branching forms and dots'],
-  ['030', 'Circular cluster of branching forms and dots'],
-  ['031', 'Four layered petals in shades of grey'],
-  ['032', 'D monogram with a perforated centre'],
-  ['033', 'D monogram drawn with fine concentric lines'],
-  ['034', 'Rounded cluster of irregular branches and dots'],
-  ['035', 'Spiral ring of graduated dots'],
-  ['036', 'Three overlapping semicircular fins'],
-  ['037', 'Circular fan of shaded petals'],
-  ['038', 'Spiral P monogram with curved branches'],
-  ['039', 'D monogram filled with wavy stripes'],
-  ['040', 'Concentric circular spiral'],
-  ['041', 'Three-bladed propeller inside a circle'],
-  ['042', 'Fan of petals on a semicircle'],
-  ['043', 'Diamond enclosing a geometric flower'],
-  ['044', 'Three intersecting geometric stemmed glasses'],
-  ['045', 'Stemmed glass drawn with overlapping curves'],
-  ['046', 'Starburst inside a double octagon'],
-  ['047', 'Circular emblem with twelve forked rays'],
-  ['048', 'Layered S-shaped stripes'],
-  ['049', 'Two linked rounded loops'],
-  ['050', 'Continuous angular monogram with rounded corners'],
-  ['051', 'Folded star with a curved cutout'],
-  ['052', 'Ring framed by four inward-curving stars'],
-  ['053', 'Faceted geometric C monogram'],
-  ['behance-i-01', 'Korsa compass monogram'],
-  ['behance-i-02', 'Flaming skull in profile'],
-  ['behance-i-03', 'Gridded geometric wordmark'],
-  ['behance-i-04', 'Yuta machinery emblem'],
-  ['behance-i-05', 'Orlandina ornamental wordmark'],
-  ['behance-i-06', 'Yuta electrical supplies wordmark'],
-  ['behance-i-07', 'Cat & Dog'],
-  ['behance-i-09', 'Gektar Landshaft'],
-  ['behance-i-10', 'Millab'],
-  ['behance-ii-01', 'Blue tower monogram'],
-  ['behance-ii-02', 'Sibiryak bear emblem'],
-  ['behance-ii-03', 'Kap Kan Records'],
-  ['behance-ii-04', 'Ace Target Consulting Group'],
-  ['behance-ii-05', 'Reunity'],
-  ['behance-iii-01', 'Greatiful.com'],
-  ['behance-iii-02', 'Enviro Technoschool'],
-  ['behance-iii-03', 'Demark'],
-  ['behance-iii-06', 'Karelia 100% Natural'],
-  ['behance-iii-07', 'Sentatic'],
-  ['behance-iii-08', 'Pearlkid'],
-  ['behance-iv-02', 'Dehtochema', 'light'],
-  ['behance-iv-04', 'NevaMetallPosuda cookware', 'light'],
-  ['behance-iv-06', 'SGB paper mill', 'light'],
-  ['behance-iv-07', 'MicMak', 'light'],
-  ['behance-iv-08', 'The Hub TLV', 'light'],
-  ['behance-iv-09', 'Acorn', 'light'],
-  ['behance-iv-10', 'StroyFort', 'light'],
-];
+import { useState } from 'react';
+import { visibleLogos } from '../portfolioLogos';
+import { LogoDialog } from './LogoDialog';
 
-const hiddenLogoIds = new Set([
-  '003', '009', '011', '012', '013', '014', '017', '019', '031', '032',
-  '033', '035', '036', '037', '038', '039', '042', '051',
-  'behance-i-07', 'behance-iii-07',
-]);
-const visibleLogos = logos.filter(([id]) => !hiddenLogoIds.has(id));
+const cards = visibleLogos.map((logo, index) => ({
+  logo,
+  number: String(index + 1).padStart(3, '0'),
+}));
 
 export function PortfolioLogos() {
+  const [selected, setSelected] = useState<(typeof cards)[number] | null>(null);
   return (
-    <ol className="portfolio-gallery portfolio-logos">
-      {visibleLogos.map(([id, description, tone], index) => (
-        <li key={id} data-tone={tone}>
-          <img src={`/portfolio/logos/${id}.webp`} alt={description} width={960} height={720} loading="lazy" />
-          <span className="portfolio-logo-number type-number">{String(index + 1).padStart(3, '0')}</span>
-        </li>
-      ))}
-    </ol>
+    <>
+      <ol className="portfolio-gallery portfolio-logos">
+        {cards.map(card => (
+          <li key={card.logo.id} data-tone={card.logo.tone}>
+            <button
+              className="portfolio-logo-trigger"
+              type="button"
+              aria-haspopup="dialog"
+              aria-label={`Open logo ${card.number} — ${card.logo.description}`}
+              onClick={event => {
+                event.currentTarget.focus({ preventScroll: true });
+                setSelected(card);
+              }}
+            >
+              <img src={`/portfolio/logos/${card.logo.id}.webp`} alt={card.logo.description} width={960} height={720} loading="lazy" />
+              <span className="portfolio-logo-number type-number">{card.number}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      {selected && <LogoDialog {...selected} onDismiss={() => setSelected(null)} />}
+    </>
   );
 }
