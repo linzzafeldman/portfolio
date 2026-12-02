@@ -22,7 +22,8 @@ const blocks = [
   ['Project & exhibition lists', 'Make each row a single link. Set the title in uppercase, then show the year and medium for projects, or dates and place for exhibitions. Follow with a short description and a hairline divider.'],
   ['Artwork gallery', 'Show one work in a square frame, or pair a lead image with detail tiles. Place the title and medium beneath. Selecting a work opens a lightbox with the full image or video.'],
   ['Portfolio intro', 'Pair the name, professional line, CV and contact details with a 4:5 portrait. The desktop columns use a 1.5:1 ratio. Below 700 px, place the portrait after the text.'],
-  ['Commercial work', 'Order the sections as Branding projects, AI workflow, Packaging and Logos. Use two columns for branding and packaging, three for workflow and logos. On phones the 4:3 tiles stack.'],
+  ['Commercial work', 'Order the sections as Branding projects, AI workflow, Packaging and Logos. Use two columns for branding and packaging and three for workflow. On phones these 4:3 tiles stack.'],
+  ['Logo cards', 'Use four columns of square cards, switching to two below 700 px. Round the corners with --logo-card-radius (0.625 rem / 10 px). Place the three-digit position at the lower left. Centre the logo at 85% scale and ease it to 100% on hover over 300 ms.'],
   ['CV & contact', 'Align dates in a narrow column. Set the role in bold and the company in light Inter, separated by a space. Keep the email and WhatsApp contact together in the commercial intro.'],
 ];
 const work = [{ id: 'as-above', imageUrl: artwork, title: '004. As Above So Below.', description: '50 cm. Acrylic on canvas. 2017.' }];
@@ -78,7 +79,7 @@ function DesignSystem() {
             <p>Underline links within prose. Art text links fade on hover and menu items reach full opacity. On the dark portfolio, links turn white on hover and keyboard focus. The mobile menu opens below 700 px on art pages and 1040 px on the portfolio.</p>
           </section>
           <section id="layout"><h2>Sections</h2><p>Use a centred, 80 rem maximum frame with 2 rem side gutters for the art indexes and commercial work. In the portfolio the phone gutter reduces to 1.5 rem.</p>
-            <div className="ds-diagrams">{[['Split intro', '3fr 2fr'],['Branding & packaging','1fr 1fr'],['Workflow & logos','1fr 1fr 1fr']].map(([title, cols])=>
+            <div className="ds-diagrams">{[['Split intro', '3fr 2fr'],['Branding & packaging','1fr 1fr'],['AI workflow','1fr 1fr 1fr'],['Logos','1fr 1fr 1fr 1fr']].map(([title, cols])=>
               <figure key={title}><div style={{gridTemplateColumns:cols}}>{cols.split(' ').map((_,i)=><i key={i}/>)}</div><figcaption>{title}</figcaption></figure>)}</div>
             <p>Introduce each commercial category with a 1 px rule and 2 rem of top padding. On narrow screens, read the tiles from top to bottom in source order.</p>
           </section>

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { DotGrid } from './components/DotGrid';
 import { Navigation } from './components/Navigation';
+import { PortfolioLogos } from './components/PortfolioLogos';
 import './index.css';
 import './styles/globals.css';
 import './styles/portfolio.css';
@@ -10,7 +11,7 @@ const sections = [
   { id: 'branding', label: 'Branding', title: 'Branding projects', slots: ['GET IT', 'NOTIX'] },
   { id: 'ai-workflow', label: 'AI workflow', title: 'AI workflow', slots: ['Exploration', 'Development', 'Output'] },
   { id: 'packaging', label: 'Packaging', title: 'Packaging', slots: ['NMP cookware', 'Russian Bread'] },
-  { id: 'logos', label: 'Logos', title: 'Logos', slots: ['Dehtochema', 'Yuta', 'Open Mic Mak'] },
+  { id: 'logos', label: 'Logos', title: 'Logos' },
 ];
 
 const sectionLinks = sections.map(({ id, label }) => ({ id, label: label.toUpperCase(), href: '#' + id }));
@@ -61,9 +62,11 @@ function Portfolio() {
           {sections.map(({ id, title, slots }) => (
             <section id={id} key={id} className="portfolio-section" aria-labelledby={id + '-title'}>
               <h2 id={id + '-title'}>{title}</h2>
-              <div className="portfolio-gallery" style={{ gridTemplateColumns: `repeat(${slots.length}, minmax(0, 1fr))` }}>
-                {slots.map(slot => <div key={slot} className="portfolio-placeholder"><span>{slot}</span></div>)}
-              </div>
+              {slots ? (
+                <div className="portfolio-gallery" style={{ gridTemplateColumns: `repeat(${slots.length}, minmax(0, 1fr))` }}>
+                  {slots.map(slot => <div key={slot} className="portfolio-placeholder"><span>{slot}</span></div>)}
+                </div>
+              ) : <PortfolioLogos />}
             </section>
           ))}
         </div>
