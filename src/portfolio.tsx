@@ -43,7 +43,7 @@ function Portfolio() {
               <p className="portfolio-label">Design portfolio</p>
               <h1 id="portfolio-title">Olga Feldman</h1>
               <p className="portfolio-summary">brand designer, art director, AI workflow</p>
-              <h2 className="portfolio-label">Selected CV</h2>
+              <h2 className="portfolio-label portfolio-cv-heading">Selected CV</h2>
               <dl className="portfolio-cv">
                 <dt>2023–present</dt><dd><strong>Senior Brand Designer</strong> Panda Trading System</dd>
                 <dt>2022–2023</dt><dd><strong>Senior Brand Designer</strong> GET IT Business Consulting</dd>

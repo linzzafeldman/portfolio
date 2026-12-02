@@ -109,11 +109,16 @@
   font-size: clamp(1.125rem, 1.8vw, 1.5rem);
 }
 
+.portfolio .portfolio-cv-heading {
+  font-size: .875rem;
+}
+
 .portfolio-cv {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: .55rem 1.5rem;
   margin-bottom: 2rem;
+  font-size: 1.125rem;
   line-height: 1.45;
 }
 
