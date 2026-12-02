@@ -65,7 +65,7 @@ function DesignSystem() {
             <TypeSpecimens />
           </section>
           <section id="links"><h2 className="type-page">Navigation & links</h2>
-            <p>The fixed header pairs the circular mark with the wordmark. Art menu items open pages. Commercial menu items jump to sections, followed by a compact return link.</p>
+            <p>The fixed header pairs the circular mark with OLGA FELDMAN on art pages and DESIGN PORTFOLIO on the commercial portfolio. Art menu items open pages. Commercial menu items jump to sections, followed by a compact return link.</p>
             <div className="ds-pair">
               <div className="ds-sample"><h3 className="type-label">Art</h3><a className="type-menu" href="/projects">PROJECTS</a><p>Read the <a href="/about">artist bio</a>.</p></div>
               <div className="ds-sample portfolio-page"><h3 className="type-label">Portfolio</h3><a href="/" className="portfolio-art-link type-menu-small"><span aria-hidden="true">←</span> BACK TO ART</a></div>

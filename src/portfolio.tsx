@@ -28,6 +28,7 @@ function Portfolio() {
       <Navigation
         links={sectionLinks}
         homeHref="#intro"
+        brandLabel="DESIGN PORTFOLIO"
         endLink={
           <a className="portfolio-art-link type-menu-small" href="/">
             <span aria-hidden="true">←</span> BACK TO ART
@@ -39,7 +40,6 @@ function Portfolio() {
           <DotGrid mode="Cloud" copy={bio} />
           <div className="portfolio-intro site-frame">
             <div ref={bio} className="portfolio-bio">
-              <p className="portfolio-label type-label">Design portfolio</p>
               <h1 className="type-display" id="portfolio-title">Olga Feldman</h1>
               <p className="portfolio-summary type-lead">brand designer, art director, AI workflow</p>
               <h2 className="portfolio-label type-label">Selected CV</h2>

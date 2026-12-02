@@ -12,10 +12,11 @@ interface NavigationProps {
   currentPage?: string;
   links?: typeof artLinks;
   homeHref?: string;
+  brandLabel?: string;
   endLink?: ReactNode;
 }
 
-export function Navigation({ currentPage, links = artLinks, homeHref = '/', endLink }: NavigationProps) {
+export function Navigation({ currentPage, links = artLinks, homeHref = '/', brandLabel = 'OLGA FELDMAN', endLink }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -47,7 +48,7 @@ export function Navigation({ currentPage, links = artLinks, homeHref = '/', endL
     <nav className="fixed top-0 left-0 right-0 border-b border-black/10 nav-glass" style={{ zIndex: 9999 }}>
       <div className="site-frame site-nav-row">
         <a href={homeHref} className="type-menu flex items-center gap-3">
-          <img src={logo} alt="" className="w-[30px] h-[30px] logo-svg" /> OLGA FELDMAN
+          <img src={logo} alt="" className="w-[30px] h-[30px] logo-svg" /> {brandLabel}
         </a>
         <ul className="site-nav-links">{items}</ul>
         <button className="site-nav-toggle" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>

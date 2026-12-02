@@ -10,7 +10,7 @@ body, .type-body, .type-metadata, .type-lead, .type-cv {
 }
 
 .type-display {
-  font: 600 var(--display-fit, var(--display-size))/1.05 var(--font-heading);
+  font: 500 var(--display-fit, var(--display-size))/1.05 var(--font-heading);
   letter-spacing: -.055em;
 }
 

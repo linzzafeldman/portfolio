@@ -20,7 +20,7 @@ const groups: { title: string; items: Specimen[] }[] = [
     { role: 'menu', label: 'Navigation', sample: 'Projects', usage: 'Desktop navigation, wordmark and return links on art detail pages.' },
     { role: 'menu-large', label: 'Expanded navigation', sample: 'Exhibitions', usage: 'Menu overlay below 1024 px. 1.375 × body.' },
     { role: 'menu-small', label: 'Compact navigation', sample: '← Back to art', usage: 'Return link to the art site and the design-system index. Uses the caption size.' },
-    { role: 'label', label: 'Label', sample: 'Selected CV', usage: 'Small headings for Design portfolio, Selected CV and Contact.' },
+    { role: 'label', label: 'Label', sample: 'Selected CV', usage: 'Small headings for Selected CV and Contact.' },
     { role: 'caption', label: 'Caption', sample: 'Exploration', usage: 'Commercial project tiles. Size is 80% of body, with a 13 px minimum.' },
     { role: 'number', label: 'Index number', sample: '001', usage: 'Logo card numbers. Caption size with equal-width digits.' },
   ] },
