@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import './imageInteractions';
 import { isPage, pageIds, pages } from './pages';
 import './index.css';
 import './styles/globals.css';

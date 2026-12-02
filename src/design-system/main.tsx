@@ -4,6 +4,7 @@ import logo from '../../favicon.svg';
 import { Gallery } from '../components/Gallery';
 import artwork from '../images/projects/frequencies/004_OlgaFeldman_AsAboveSoBelow.jpg';
 import { DotLab } from './DotLab';
+import '../imageInteractions';
 import '../index.css';
 import '../styles/globals.css';
 import '../styles/portfolio.css';

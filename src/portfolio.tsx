@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { DotGrid } from './components/DotGrid';
 import { Navigation } from './components/Navigation';
 import { PortfolioLogos } from './components/PortfolioLogos';
+import './imageInteractions';
 import './index.css';
 import './styles/globals.css';
 import './styles/portfolio.css';

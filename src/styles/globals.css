@@ -1,5 +1,12 @@
 @custom-variant dark (&:is(.dark *));
 
+img, canvas {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 @font-face {
   font-family: 'Geologica';
   src: url('/fonts/geologica-latin.woff2') format('woff2');
