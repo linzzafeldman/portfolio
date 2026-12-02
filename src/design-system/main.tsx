@@ -22,7 +22,7 @@ const blocks = [
   ['Art homepage', 'A full-bleed slideshow begins below the fixed header. Still images and looping video fill the viewport. Slides advance every five seconds, with a crossfade when motion is enabled.'],
   ['Project & exhibition lists', 'Make each row a single link. Set the title in uppercase, then show the year and medium for projects, or dates and place for exhibitions. Follow with a short description and a hairline divider.'],
   ['Artwork gallery', 'Show one work in a square frame, or pair a lead image with detail tiles. Place the title and medium beneath. Selecting a work opens a lightbox with the full image or video.'],
-  ['Portfolio intro', 'Pair the name, professional line, CV and contact details with a 4:5 portrait. The desktop columns use a 1.5:1 ratio. Below 700 px, place the portrait after the text.'],
+  ['Portfolio intro', 'Pair the name, professional line, CV and contact details with a circular portrait. The desktop columns use a 1.5:1 ratio. Below 700 px, place the portrait after the text.'],
   ['Commercial work', 'Order the sections as Branding projects, AI workflow, Packaging and Logos. Use two columns for branding and packaging and three for workflow. On phones these 4:3 tiles stack.'],
   ['Logo cards', 'Use four columns of square cards, switching to two below 700 px. Round the corners with --logo-card-radius (0.625 rem / 10 px). Place the three-digit position at the lower left. Centre the logo at 85% scale and ease it to 100% on hover over 300 ms.'],
   ['CV & contact', 'Align dates in a narrow column. Set the role in bold and the company in light Inter, separated by a space. Keep the email and WhatsApp contact together in the commercial intro.'],

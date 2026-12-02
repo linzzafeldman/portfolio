@@ -37,7 +37,7 @@ function Portfolio() {
       />
       <main className="portfolio">
         <section id="intro" className="portfolio-hero" aria-labelledby="portfolio-title">
-          <DotGrid mode="Cloud" copy={bio} />
+          <DotGrid mode="Cloud" copy={bio} hoverRadiusScale={1.3} />
           <div className="portfolio-intro portfolio-content max-w-7xl mx-auto px-8">
             <div ref={bio} className="portfolio-bio">
               <p className="portfolio-label">Design portfolio</p>
@@ -56,7 +56,7 @@ function Portfolio() {
               <a className="portfolio-email" href="mailto:linzza.feldman@gmail.com">linzza.feldman@gmail.com</a>
               <p className="portfolio-phone"><a href="https://wa.me/972534819449">+972 53 481 9449</a> <span>WhatsApp only</span></p>
             </div>
-            <div className="portfolio-placeholder portfolio-portrait"><span>Portrait</span></div>
+            <img className="portfolio-portrait" src="/portfolio/olga-feldman.webp" alt="Olga Feldman" width={1024} height={1024} />
           </div>
         </section>
         <div className="portfolio-content max-w-7xl mx-auto px-8">

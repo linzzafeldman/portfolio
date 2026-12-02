@@ -6,10 +6,11 @@ interface DotGridProps {
   dim?: boolean;
   playing?: boolean;
   preview?: boolean;
+  hoverRadiusScale?: number;
 }
 
 // A stationary base grid. Only the displacement and highlight are attenuated under copy.
-export function DotGrid({ mode, copy, dim = true, playing = true, preview = false }: DotGridProps) {
+export function DotGrid({ mode, copy, dim = true, playing = true, preview = false, hoverRadiusScale = 1 }: DotGridProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const point = useRef({ x: 0, y: 0, amount: 0 });
   const clock = useRef(1.4);
@@ -27,12 +28,12 @@ export function DotGrid({ mode, copy, dim = true, playing = true, preview = fals
     const pitch = cloud ? 22 : 36;
     let visible = false;
     function draw() {
+      const reach = (cloud ? Math.min(200, width * .46) : 260) * hoverRadiusScale;
       ctx!.clearRect(0, 0, width, height);
       for (let y = pitch / 2; y < height; y += pitch) {
         for (let x = pitch / 2; x < width; x += pitch) {
           const dx = x - pos.x, dy = y - pos.y;
           const distance = Math.hypot(dx,dy);
-          const reach = cloud ? Math.min(200, width * .46) : 260;
           const influence = Math.max(0, 1 - distance / reach);
           const outside = Math.hypot(Math.max(left-x, 0, x-right), Math.max(top-y, 0, y-bottom));
           const clearance = dim ? .2 + .8 * Math.min(1, outside / 48) : 1;
@@ -121,6 +122,6 @@ export function DotGrid({ mode, copy, dim = true, playing = true, preview = fals
       host.removeEventListener('pointerleave',leave);
       motion.removeEventListener('change',reset);
     };
-  }, [mode, copy, dim, playing, preview]);
+  }, [mode, copy, dim, playing, preview, hoverRadiusScale]);
   return <canvas className="dot-grid-canvas" data-pattern={mode} ref={canvas} aria-hidden="true"/>;
 }
