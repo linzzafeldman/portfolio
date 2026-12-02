@@ -464,6 +464,12 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 }
 
 .branding-card .type-page { font-size: clamp(2rem, 5vw, 5rem); }
+#ai-workflow .branding-slide {
+  flex-basis: calc((100% + var(--grid-gap)) / var(--workflow-columns) - var(--grid-gap));
+  container-type: inline-size;
+}
+#ai-workflow .branding-card { height: auto; aspect-ratio: 1; }
+#ai-workflow .branding-card .type-page { font-size: clamp(1rem, 8cqi, 2.5rem); }
 .branding-card:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 
 .branding-gallery .logo-control, .branding-images .logo-control {

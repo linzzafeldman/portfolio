@@ -1,19 +1,8 @@
-type BrandingImage = { src: string; alt: string };
-// A null entry reserves a frame until its artwork is available.
-type ImageSet = (BrandingImage | null)[];
+import type { PortfolioProject } from './portfolioProject';
 
-export type BrandingProject = {
-  client: string;
-  brand: string;
-  number: string;
-  tone: 'dark' | 'light';
-  cover: ImageSet;
-  sections: { title: string; text: string; images: ImageSet }[];
-};
-
-export const brandingProjects: BrandingProject[] = [
+export const brandingProjects: PortfolioProject[] = [
   {
-    client: 'GET IT Business Consulting', brand: 'GET IT', number: '001', tone: 'dark',
+    name: 'GET IT', credits: [['client', 'GET IT Business Consulting'], ['brand', 'GET IT']], number: '001', tone: 'dark',
     cover: [null],
     sections: [
       { title: 'Challenge and solution', text: '', images: [null, null] },
@@ -22,11 +11,31 @@ export const brandingProjects: BrandingProject[] = [
     ],
   },
   {
-    client: 'Notix', brand: 'NOTIX', number: '002', tone: 'light',
+    name: 'NOTIX', credits: [['client', 'Notix'], ['brand', 'NOTIX']], number: '002', tone: 'light',
     cover: [{ src: '/portfolio/logos/018.webp', alt: 'Notix wordmark' }],
     sections: [
       { title: 'Challenge and solution', text: '', images: [null, null] },
       { title: 'Identity', text: 'The Notix wordmark.', images: [{ src: '/portfolio/logos/018.webp', alt: 'Notix wordmark' }, null] },
+      { title: 'Brandbook', text: '', images: [null, null] },
+    ],
+  },
+  {
+    name: 'connectish', number: '003', tone: 'dark',
+    credits: [['client', '[Client name]'], ['brand', 'connectish']],
+    cover: [null],
+    sections: [
+      { title: 'Challenge and solution', text: '', images: [null, null] },
+      { title: 'Identity', text: '', images: [null, null] },
+      { title: 'Brandbook', text: '', images: [null, null] },
+    ],
+  },
+  {
+    name: 'Panda Trading Systems', number: '004', tone: 'light',
+    credits: [['client', '[Client name]'], ['brand', 'Panda Trading Systems']],
+    cover: [null],
+    sections: [
+      { title: 'Challenge and solution', text: '', images: [null, null] },
+      { title: 'Identity', text: '', images: [null, null] },
       { title: 'Brandbook', text: '', images: [null, null] },
     ],
   },

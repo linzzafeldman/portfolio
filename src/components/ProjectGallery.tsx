@@ -1,12 +1,9 @@
-import { useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { brandingProjects as projects, type BrandingProject } from '../portfolioBranding';
+import type { PortfolioProject } from '../portfolioProject';
 import { CarouselControls, PortfolioDialog, usePortfolioCarousel } from './PortfolioCarousel';
 
-// Two cards alone cannot wrap while the next card is partially visible.
-const cards = projects.length === 2 ? [...projects, ...projects] : projects;
-
-function ScreenGallery({ images, title }: { images: BrandingProject['cover']; title: string }) {
+function ScreenGallery({ images, title }: { images: PortfolioProject['cover']; title: string }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const dragStart = useRef<number | null>(null);
@@ -54,7 +51,8 @@ function ScreenGallery({ images, title }: { images: BrandingProject['cover']; ti
   );
 }
 
-function BrandingDialog({ project, onDismiss }: { project: BrandingProject; onDismiss: () => void }) {
+function ProjectDialog({ section, project, onDismiss }: { section: string; project: PortfolioProject; onDismiss: () => void }) {
+  const titleId = useId();
   // Dragging inside a page belongs to that page's image gallery.
   const { viewport, carousel, active } = usePortfolioCarousel('start', false);
   const pageNav = useRef<HTMLElement>(null);
@@ -65,11 +63,11 @@ function BrandingDialog({ project, onDismiss }: { project: BrandingProject; onDi
   }
 
   return (
-    <PortfolioDialog className="branding-dialog" titleId="branding-project-title" closeLabel="Close project" carousel={carousel} onDismiss={onDismiss}>
+    <PortfolioDialog className="branding-dialog" titleId={titleId} closeLabel="Close project" carousel={carousel} onDismiss={onDismiss}>
       <header className="branding-project-header type-caption">
-        <span id="branding-project-title" className="type-label">Branding {project.number}</span>
+        <span id={titleId} className="type-label">{section} {project.number}</span>
         <div className="branding-running-credits" data-visible={active > 0}>
-          <span>client · {project.client}</span><span>brand · {project.brand}</span>
+          {project.credits.map(([label, value]) => <span key={label}>{label} · {value}</span>)}
         </div>
       </header>
       <div className="branding-pages" ref={viewport}>
@@ -78,8 +76,11 @@ function BrandingDialog({ project, onDismiss }: { project: BrandingProject; onDi
             <div key={page.title} className="branding-page" ref={el => { if (el) el.inert = i !== active; }}>
               {i === 0 ? (
                 <div className="logo-dialog-copy branding-contents">
-                  <div><span className="type-caption">client</span><h3 className="logo-client">{project.client}</h3></div>
-                  <div className="logo-brand"><span className="type-caption">brand</span><p>{project.brand}</p></div>
+                  {project.credits.map(([label, value], index) => index === 0 ? (
+                    <div key={label}><span className="type-caption">{label}</span><h3 className="logo-client">{value}</h3></div>
+                  ) : (
+                    <div className="logo-brand" key={label}><span className="type-caption">{label}</span><p>{value}</p></div>
+                  ))}
                   <nav aria-label="Project contents">
                     <h3 className="logo-client">Contents</h3>
                     <ol>
@@ -97,7 +98,7 @@ function BrandingDialog({ project, onDismiss }: { project: BrandingProject; onDi
                   <p>{page.text || '[Section text]'}</p>
                 </div>
               )}
-              <ScreenGallery title={i === 0 ? project.brand : page.title} images={page.images} />
+              <ScreenGallery title={i === 0 ? project.name : page.title} images={page.images} />
             </div>
           ))}
         </div>
@@ -117,26 +118,36 @@ function BrandingDialog({ project, onDismiss }: { project: BrandingProject; onDi
   );
 }
 
-export function PortfolioBranding() {
+export function ProjectGallery({ section, projects }: { section: string; projects: PortfolioProject[] }) {
+  // Up to three cards fit in the viewport. Embla needs spare slides to wrap the track.
+  const cards = projects.length <= 3 ? [...projects, ...projects] : projects;
   const { viewport, carousel, active } = usePortfolioCarousel('start');
-  const [project, setProject] = useState<BrandingProject | null>(null);
+  const [project, setProject] = useState<PortfolioProject | null>(null);
+  const [visible, setVisible] = useState<number[]>([0]);
+  useEffect(() => {
+    if (!carousel) return;
+    const update = () => setVisible(carousel.slidesInView());
+    update();
+    carousel.on('slidesInView', update).on('reInit', update);
+    return () => { carousel.off('slidesInView', update).off('reInit', update); };
+  }, [carousel]);
   return (
     <>
-      <div className="branding-gallery" role="region" aria-label="Branding projects" aria-roledescription="carousel">
+      <div className="branding-gallery" role="region" aria-label={section} aria-roledescription="carousel">
         <div className="branding-viewport" ref={viewport}>
           <div className="branding-track">
             {cards.map((card, i) => (
-              <div className="branding-slide" key={i} aria-hidden={i !== active && i !== (active + 1) % cards.length}>
+              <div className="branding-slide" key={i} aria-hidden={i !== active && !visible.includes(i)}>
                 <button
                   type="button" className="branding-card" data-tone={card.tone}
-                  aria-haspopup="dialog" aria-label={`Open ${card.brand}, project ${card.number}`}
+                  aria-haspopup="dialog" aria-label={`Open ${card.name}, project ${card.number}`}
                   tabIndex={i === active ? 0 : -1}
                   onClick={event => {
                     event.currentTarget.focus({ preventScroll: true });
                     setProject(card);
                   }}
                 >
-                  <span className="type-page">{card.brand}</span>
+                  <span className="type-page">{card.name}</span>
                   <span className="portfolio-logo-number type-number">{card.number}</span>
                 </button>
               </div>
@@ -145,7 +156,7 @@ export function PortfolioBranding() {
         </div>
         <CarouselControls onPrevious={() => carousel?.scrollPrev()} onNext={() => carousel?.scrollNext()} item="project" />
       </div>
-      {project && <BrandingDialog project={project} onDismiss={() => setProject(null)} />}
+      {project && <ProjectDialog section={section} project={project} onDismiss={() => setProject(null)} />}
     </>
   );
 }

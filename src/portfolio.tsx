@@ -2,7 +2,10 @@ import { useLayoutEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { DotGrid } from './components/DotGrid';
 import { Navigation } from './components/Navigation';
-import { PortfolioBranding } from './components/PortfolioBranding';
+import { ProjectGallery } from './components/ProjectGallery';
+import { aiWorkflowStages } from './portfolioAiWorkflow';
+import { brandingProjects } from './portfolioBranding';
+import { packagingProjects } from './portfolioPackaging';
 import { PortfolioLogos } from './components/PortfolioLogos';
 import './imageInteractions';
 import './index.css';
@@ -10,9 +13,9 @@ import './styles/globals.css';
 import './styles/portfolio.css';
 
 const sections = [
-  { id: 'branding', label: 'Branding', title: 'Branding projects' },
-  { id: 'ai-workflow', label: 'AI workflow', title: 'AI workflow', slots: ['Exploration', 'Development', 'Output'] },
-  { id: 'packaging', label: 'Packaging', title: 'Packaging', slots: ['NMP cookware', 'Russian Bread'] },
+  { id: 'branding', label: 'Branding', title: 'Branding projects', projects: brandingProjects },
+  { id: 'ai-workflow', label: 'AI workflow', title: 'AI workflow', projects: aiWorkflowStages },
+  { id: 'packaging', label: 'Packaging', title: 'Packaging', projects: packagingProjects },
   { id: 'logos', label: 'Logos', title: 'Logos' },
 ];
 
@@ -64,14 +67,10 @@ function Portfolio() {
           </div>
         </section>
         <div className="site-frame">
-          {sections.map(({ id, title, slots }) => (
+          {sections.map(({ id, label, title, projects }) => (
             <section id={id} key={id} className="portfolio-section" aria-labelledby={id + '-title'}>
               <h2 className="type-page" id={id + '-title'}>{title}</h2>
-              {id === 'branding' ? <PortfolioBranding /> : slots ? (
-                <div className={id === 'ai-workflow' ? 'portfolio-gallery portfolio-workflow' : 'portfolio-gallery'}>
-                  {slots.map(slot => <div key={slot} className="portfolio-placeholder type-caption"><span>{slot}</span></div>)}
-                </div>
-              ) : <PortfolioLogos />}
+              {projects ? <ProjectGallery section={label} projects={projects} /> : <PortfolioLogos />}
             </section>
           ))}
         </div>
