@@ -21,7 +21,7 @@ const colours = [
 ];
 const blocks = [
   ['Art homepage', 'A full-bleed slideshow begins below the fixed header. Still images and looping video fill the viewport. Slides advance every five seconds, with a crossfade when motion is enabled.'],
-  ['Project & exhibition lists', 'Make each row a single link. Set the title in uppercase, then show the year and medium for projects, or dates and place for exhibitions. Follow with a short description and a hairline divider.'],
+  ['Project & exhibition lists', 'Link the whole row to the detail page. Use a 2:1 image preview with the shared corner radius. On hover, enlarge the image within its frame. Group the title with the year and medium or the exhibition dates and location beneath it.'],
   ['Artwork gallery', 'Show one work in a square frame, or pair a lead image with detail tiles. Place the title and medium beneath. Selecting a work opens a lightbox with the full image or video.'],
   ['Portfolio intro', 'Pair the name, professional line, CV and contact details with a circular portrait. On phones, crop the portrait around the face and place it left of the contact details. From tablet width, show the full portrait alongside the bio.'],
   ['Commercial work', 'Order the sections as Branding projects, AI workflow, Packaging and Logos. Keep the tiles at 4:3. Stack them on phones, pair them on tablets, and show the three workflow stages in one row on desktop.'],
@@ -79,7 +79,7 @@ function DesignSystem() {
               {[
                 ['Mobile', 'Below 768 px', '16 px body', 'Place the portrait beside the contact details. Stack project tiles. Pair logo cards and gallery thumbnails.'],
                 ['Tablet', '768–1023 px', '17 px body', 'Pair the intro, use two project columns and three logo columns. Place artwork details beside the lead image.'],
-                ['Laptop', '1024–1919 px', '18 px body', 'Allocate 56% of the intro grid to the bio and 44% to the portrait after the gap. Keep the name on one line and align the bio to the top. On short laptop windows, tighten spacing and set CV text to 16 px so the phone stays in view. Use three workflow columns and four logo columns. Align art index titles, dates and descriptions across each row.'],
+                ['Laptop', '1024–1919 px', '18 px body', 'Allocate 56% of the intro grid to the bio and 44% to the portrait after the gap. Keep the name on one line and align the bio to the top. On short laptop windows, tighten spacing and set CV text to 16 px so the phone stays in view. Use three workflow columns and four logo columns. Align art previews, title and date groups, and descriptions in three columns.'],
                 ['Wide desktop', '1920 px and up', '20 px body', 'Expand the site frame from 1280 to 1696 px. Give the intro text more space and show six logo columns.'],
               ].map(([name, range, body, layout]) => <div key={name}><h3 className="type-label">{name}</h3><p className="type-caption">{range} · {body}</p><p>{layout}</p></div>)}
             </div>

@@ -1,8 +1,13 @@
-import { pages, type Page } from '../pages';
+import type { Page } from '../pages';
+import { ArtIndexRow } from './ArtIndexRow';
+import shelterImage from '../images/index-previews/shelter.jpg';
+import partingImage from '../images/index-previews/parting.jpg';
+import hikliImage from '../images/index-previews/hikli.jpg';
 import { artOfBeingAlone } from './ArtOfBeingAlone';
 
 interface Exhibition {
   id: Page;
+  image?: string;
   title: string;
   dates: string;
   location: string;
@@ -14,6 +19,7 @@ export function Exhibitions() {
     { ...artOfBeingAlone, dates: '2026', location: 'Israel' },
     {
       id: 'shelter',
+      image: shelterImage,
       title: 'SHELTER',
       dates: '2024',
       location: 'Israel',
@@ -21,6 +27,7 @@ export function Exhibitions() {
     },
     {
       id: 'parting',
+      image: partingImage,
       title: 'PARTING: stories of grief and letting go',
       dates: '2024',
       location: 'Israel',
@@ -28,6 +35,7 @@ export function Exhibitions() {
     },
     {
       id: 'hikli',
+      image: hikliImage,
       title: 'HIKLI',
       dates: '2012',
       location: 'Russia',
@@ -40,17 +48,12 @@ export function Exhibitions() {
     <div className="site-frame">
       <h2 className="mb-12 type-page">EXHIBITIONS</h2>
       <div className="art-index">
-        {exhibitions.map((exhibition) => (
-          // Теперь это ссылка <a>, которая меняет адрес страницы
-          <a
+        {exhibitions.map(exhibition => (
+          <ArtIndexRow
             key={exhibition.id}
-            href={pages[exhibition.id].path}
-            className="block w-full text-left border-b border-black pb-8 hover:opacity-50 transition-opacity no-underline text-black"
-          >
-            <h2 className="mb-4 type-list">{exhibition.title}</h2>
-            <p className="type-metadata mb-4">{exhibition.dates} | {exhibition.location}</p>
-            {exhibition.description && <p className="max-w-2xl">{exhibition.description}</p>}
-          </a>
+            {...exhibition}
+            metadata={`${exhibition.dates} | ${exhibition.location}`}
+          />
         ))}
       </div>
     </div>

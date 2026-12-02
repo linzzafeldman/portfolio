@@ -1,7 +1,16 @@
-import { pages, type Page } from '../pages';
+import type { Page } from '../pages';
+import { ArtIndexRow } from './ArtIndexRow';
+import oneofakindImage from '../images/index-previews/oneofakind.jpg';
+import womenImage from '../images/index-previews/women.jpg';
+import frequenciesImage from '../images/index-previews/frequencies.jpg';
+import twistersImage from '../images/index-previews/twisters.jpg';
+import talkingmouseImage from '../images/index-previews/talkingmouse.jpg';
+import anatomyImage from '../images/index-previews/anatomy.jpg';
+import variousartImage from '../images/index-previews/variousart.jpg';
 
 interface Project {
   id: Page;
+  image: string;
   title: string;
   year: string;
   medium: string;
@@ -11,7 +20,8 @@ interface Project {
 export function Projects() {
   const projects: Project[] = [
     {
-      id: 'oneofakind', 
+      id: 'oneofakind',
+      image: oneofakindImage,
       title: 'ONE OF A KIND',
       year: '2025',
       medium: 'Digital Art, AI, Vector Art',
@@ -19,6 +29,7 @@ export function Projects() {
     },
     {
       id: 'women',
+      image: womenImage,
       title: 'WOMEN',
       year: '2010-2014',
       medium: 'Digital Art, Vector Art',
@@ -26,6 +37,7 @@ export function Projects() {
     },
     {
       id: 'frequencies',
+      image: frequenciesImage,
       title: 'FREQUENCIES',
       year: '∞',
       medium: 'Canvas, Acrylic',
@@ -33,6 +45,7 @@ export function Projects() {
     },
     {
       id: 'twisters',
+      image: twistersImage,
       title: 'TWISTERS',
       year: '2017-2021',
       medium: '3D, Video Art, Digital Art',
@@ -40,20 +53,23 @@ export function Projects() {
     },
     {
       id: 'talkingmouse',
+      image: talkingmouseImage,
       title: 'DECONSTRUCTION OF THE TALKING MOUSE',
       year: '2009-2013',
       medium: 'Digital Art',
       description: 'Embodiment of one depression',
     },
     {
-      id: 'anatomy', 
+      id: 'anatomy',
+      image: anatomyImage,
       title: 'AN ATOMY',
       year: '2011',
       medium: 'Digital Art, Vector Art',
       description: '"an_atomy" explores the possibility of conveying subtle human emotions through digital vector graphics, using hand gestures as its primary subject.',
     },
     {
-      id: 'variousart', 
+      id: 'variousart',
+      image: variousartImage,
       title: 'VARIOUS ART',
       year: '∞',
       medium: 'Digital Art, Vector Art, 3D Art, Video Art',
@@ -65,16 +81,12 @@ export function Projects() {
     <div className="site-frame">
       <h2 className="mb-12 type-page">PROJECTS</h2>
       <div className="art-index">
-        {projects.map((project) => (
-          <a
+        {projects.map(project => (
+          <ArtIndexRow
             key={project.id}
-            href={pages[project.id].path}
-            className="block w-full text-left border-b border-black pb-8 hover:opacity-50 transition-opacity no-underline text-black"
-          >
-            <h2 className="mb-4 type-list">{project.title}</h2>
-            <p className="type-metadata mb-4">{project.year} | {project.medium}</p>
-            <p className="max-w-2xl">{project.description}</p>
-          </a>
+            {...project}
+            metadata={`${project.year} | ${project.medium}`}
+          />
         ))}
       </div>
     </div>
