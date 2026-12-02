@@ -88,7 +88,7 @@
 }
 
 .portfolio .portfolio-summary {
-  margin: 1rem 0 clamp(2rem, 4vw, 3.5rem);
+  margin-block: clamp(1.5rem, 2vw, 2rem) var(--bio-section-gap, clamp(2rem, 4vw, 3.5rem));
 }
 
 .portfolio-cv {
@@ -113,10 +113,6 @@
     align-self: start;
     container-type: inline-size;
     --display-fit: min(var(--display-size), 15.5cqi);
-  }
-
-  .portfolio .portfolio-summary {
-    margin-block: .5rem var(--bio-section-gap);
   }
 
   .portfolio-bio .portfolio-cv {

@@ -4,7 +4,7 @@
   --type-tracking: .05em;
 }
 
-body, .type-body, .type-metadata, .type-lead, .type-cv {
+body, .type-body, .type-metadata, .type-cv {
   font: var(--font-weight-normal) var(--text-base)/1.5 var(--font-sans);
   letter-spacing: normal;
 }
@@ -24,7 +24,7 @@ body, .type-body, .type-metadata, .type-lead, .type-cv {
 .type-list, .type-artwork { font-size: var(--text-lg); line-height: 1.25; }
 .type-artwork { text-transform: uppercase; }
 
-.type-lead { font-size: var(--text-xl); }
+.type-lead { font: var(--font-weight-normal) var(--text-lg)/1.5 var(--font-heading); }
 .type-metadata { opacity: .65; }
 .type-cv { line-height: 1.45; }
 .type-cv strong { font-weight: 700; }

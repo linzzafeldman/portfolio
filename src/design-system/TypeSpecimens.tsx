@@ -11,7 +11,7 @@ const groups: { title: string; items: Specimen[] }[] = [
     { role: 'artwork', label: 'Artwork title', sample: '004. As Above So Below.', usage: 'Gallery captions and artwork detail overlays. 1.125 × body.' },
   ] },
   { title: 'Reading & credits', items: [
-    { role: 'lead', label: 'Introduction', sample: 'brand designer, art director, AI workflow', usage: 'Professional line below the portfolio name. 1.375 × body.' },
+    { role: 'lead', label: 'Introduction', sample: 'brand designer, art director, AI workflow', usage: 'Professional line below the portfolio name. Geologica at 1.125 × body, with 24–32 px of space above.' },
     { role: 'body', label: 'Body & links', sample: <>Read the <a href="/about">artist bio</a>.</>, usage: 'Paragraphs, contact details and links. Prose links are underlined.' },
     { role: 'metadata', label: 'Metadata', sample: '2024 | Israel', usage: 'Dates, media, locations, contact labels and artwork descriptions. Body size at 65% opacity.' },
     { role: 'cv', dark: true, label: 'CV entry', sample: <dl className="portfolio-cv"><dt>2023–present</dt><dd><strong>Senior Brand Designer</strong> Panda Trading System</dd></dl>, usage: 'Dates and employers use weight 200, roles use 700. Uses a 16 px base on short laptops.' },
@@ -50,7 +50,7 @@ export function TypeSpecimens() {
   }, []);
 
   return <div ref={catalogue} className="ds-type">
-    <p>Geologica sets headings and navigation. Inter sets running text, credits and labels. Body text steps from 16 px on phones to 17 px on tablets, 18 px on laptops and 20 px on wide desktops. Each specimen shows its font settings at this viewport.</p>
+    <p>Geologica sets headings, introductions and navigation. Inter sets running text, credits and labels. Body text steps from 16 px on phones to 17 px on tablets, 18 px on laptops and 20 px on wide desktops. Each specimen shows its font settings at this viewport.</p>
     {groups.map(group => <div key={group.title} className="ds-type-group">
       <h3 className="type-label">{group.title}</h3>
       {group.items.map(({ role, label, usage, sample, dark }) => {
