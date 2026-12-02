@@ -51,11 +51,15 @@ function Portfolio() {
                 <dt>2016–2018</dt><dd><strong>Art Director</strong> Jekyll&amp;Hyde</dd>
                 <dt>2013–2016</dt><dd><strong>Graphic Designer</strong> Studio Dezzza</dd>
               </dl>
-              <h2 className="portfolio-label type-label">Contact</h2>
-              <a className="portfolio-email" href="mailto:linzza.feldman@gmail.com">linzza.feldman@gmail.com</a>
-              <p className="portfolio-phone"><a href="https://wa.me/972534819449">+972 53 481 9449</a> <span>WhatsApp only</span></p>
+              <div className="portfolio-contact">
+                <h2 className="portfolio-label type-label">Contact</h2>
+                <a className="portfolio-email" href="mailto:linzza.feldman@gmail.com">linzza.feldman@<wbr />gmail.com</a>
+                <p className="portfolio-phone"><a href="https://wa.me/972534819449">+972 53 481 9449</a> <span>WhatsApp only</span></p>
+              </div>
             </div>
-            <img className="portfolio-portrait" src="/portfolio/olga-feldman.webp" alt="Olga Feldman" width={1024} height={1024} />
+            <div className="portfolio-portrait">
+              <img src="/portfolio/olga-feldman.webp" alt="Olga Feldman" width={1024} height={1024} />
+            </div>
           </div>
         </section>
         <div className="site-frame">

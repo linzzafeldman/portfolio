@@ -144,9 +144,38 @@
   width: var(--portrait-width);
   height: auto;
   aspect-ratio: 1;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 50%;
   background: #1c1c1c;
+}
+
+.portfolio-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (width < 48em) {
+  .portfolio-intro { --portrait-width: clamp(4.75rem, 24vw, 9rem); }
+
+  /* The portrait shares the bottom of the bio with the contact details. */
+  .portfolio-bio, .portfolio-portrait { grid-area: 1 / 1; }
+
+  .portfolio-contact {
+    min-height: var(--portrait-width);
+    padding-inline-start: calc(var(--portrait-width) + var(--grid-gap));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-wrap: anywhere;
+  }
+
+  .portfolio-phone span { display: block; margin-left: 0; }
+
+  .portfolio-portrait { align-self: end; justify-self: start; }
+  .portfolio-portrait img { transform: scale(2.6); transform-origin: 52% 0; }
 }
 
 .portfolio-section {
