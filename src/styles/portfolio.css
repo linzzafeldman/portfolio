@@ -268,7 +268,6 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   --dialog-base-width: 70rem;
   --control-size: clamp(2rem, 3.5vw, 2.75rem);
   --dialog-inset: var(--control-size);
-  /* Both desktop dialogs use the square logo stage to set their height. */
   --logo-stage-size: min(calc((min(var(--dialog-base-width), 100vw - 1.5rem) - 2 * var(--dialog-inset)) * .52), calc(100dvh - 1.5rem - 2 * var(--dialog-inset)));
   position: fixed;
   inset: 0;
@@ -481,7 +480,7 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   position: relative;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  height: calc(var(--logo-stage-size) + 2 * var(--dialog-inset));
+  height: min(750px, 88dvh);
   padding: 0 var(--dialog-inset);
   background: #ebebeb;
 }
@@ -582,7 +581,7 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 
 @media (width <= 64em), (hover: none) and (pointer: coarse) and (width <= 85.5em) {
   .branding-dialog { width: min(48rem, calc(100% - 1.5rem)); }
-  .branding-dialog-panel { height: min(44rem, calc(100dvh - 1.5rem)); padding-inline: 1rem; }
+  .branding-dialog-panel { height: min(46rem, 88dvh); padding-inline: 1rem; }
   .branding-running-credits { padding-right: calc(var(--control-size) - .5rem); }
   .branding-page {
     grid-template-columns: minmax(0, 1fr);

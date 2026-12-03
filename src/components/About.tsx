@@ -86,41 +86,13 @@ export function About() {
       </div>
 
       <div className="mt-16 pt-16 border-t border-black art-bio-section">
-        <h2 className="mb-8 type-subheading">EDUCATION</h2>
-        <div className="space-y-4">
-          <div>
-            <p>
-              2023 | Art Boost Camp, Vera Gailis, Israel.
-            </p>
-          </div>
-          <div>
-            <p>
-              2022 | Motion Design, BBE, Moscow.
-            </p>
-          </div>
-          <div>
-            <p>
-            2015 | Basics of Calligraphy, Center for Calligraphy Art, Saint Petersburg.
-            </p>
-          </div>
-          <div>
-            <p>
-              2003 | Saint Petersburg State University | Specialist in Graphic Design and CG.
-            </p>
-          </div>
-          <div>
-            <p>
-2000 | Baltic Institute of Foreign Languages and International Cooperation | Graphic Design.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-16 pt-16 border-t border-black art-bio-section">
         <h2 className="mb-8 type-subheading">
           SELECTED EXHIBITIONS
         </h2>
         <div className="space-y-4">
+          <div>
+            <p>2026 | <a href="/exhibitions/art-of-being-alone">"Art of Being Alone"</a> solo exhibition, TaLis Gallery, Israel.</p>
+          </div>
           <div>
             <p>2026 | <a href="https://www.anvbiennale.com/en/future-events" target="_blank" rel="noopener noreferrer" >"Bridge Inside Out"</a>  group exhibition, ArtNeuroVerse Bienalle, Israel.</p>
           </div>
@@ -179,6 +151,37 @@ export function About() {
           </div>
           <div>
             <p>2010 | Russian Illustration Wow, v.2, Russia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-16 pt-16 border-t border-black art-bio-section">
+        <h2 className="mb-8 type-subheading">EDUCATION</h2>
+        <div className="space-y-4">
+          <div>
+            <p>
+              2023 | Art Boost Camp, Vera Gailis, Israel.
+            </p>
+          </div>
+          <div>
+            <p>
+              2022 | Motion Design, BBE, Moscow.
+            </p>
+          </div>
+          <div>
+            <p>
+            2015 | Basics of Calligraphy, Center for Calligraphy Art, Saint Petersburg.
+            </p>
+          </div>
+          <div>
+            <p>
+              2003 | Saint Petersburg State University | Specialist in Graphic Design and CG.
+            </p>
+          </div>
+          <div>
+            <p>
+2000 | Baltic Institute of Foreign Languages and International Cooperation | Graphic Design.
+            </p>
           </div>
         </div>
       </div>
