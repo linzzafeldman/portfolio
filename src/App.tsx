@@ -1,11 +1,11 @@
 import type { ComponentType } from 'react';
-import type { Page } from './pages';
+import { pages, type Page } from './pages';
 import { Navigation } from './components/Navigation';
 import { Home } from './components/Home';
 import { About } from './components/About';
-import { Exhibitions } from './components/Exhibitions';
+import { Exhibitions, exhibitions } from './components/Exhibitions';
 import { ArtOfBeingAlone } from './components/ArtOfBeingAlone';
-import { Projects } from './components/Projects';
+import { Projects, projects } from './components/Projects';
 import { Contact } from './components/Contact';
 
 import { Twisters } from './components/Twisters';
@@ -38,11 +38,20 @@ const components: Record<Page, ComponentType> = {
   talkingmouse: Talkingmouse,
 };
 
+function detailLink({ id, title }: { id: Page; title: string }) {
+  return { id, label: title, href: pages[id].path };
+}
+
+const mobileSections = {
+  projects: projects.map(detailLink),
+  exhibitions: exhibitions.map(detailLink),
+};
+
 export default function App({ page }: { page: Page }) {
   const Content = components[page];
   return (
     <div className="min-h-screen bg-white text-black">
-      <Navigation currentPage={page} />
+      <Navigation currentPage={page} mobileSections={mobileSections} />
       <main className="art-page pt-24 pb-16">
         <Content />
       </main>

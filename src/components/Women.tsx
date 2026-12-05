@@ -68,7 +68,7 @@ export function Women() {
     <div className="site-frame art-detail">
       <a
         href="/projects"
-        className="inline-block mb-12 type-menu hover:opacity-50 transition-opacity text-black"
+        className="inline-block mb-12 type-menu-small hover:opacity-50 transition-opacity text-black"
       >
         ← BACK TO PROJECTS
       </a>

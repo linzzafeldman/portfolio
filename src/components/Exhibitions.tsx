@@ -14,36 +14,35 @@ interface Exhibition {
   description?: string;
 }
 
+export const exhibitions: Exhibition[] = [
+  { ...artOfBeingAlone, dates: '2026', location: 'Israel' },
+  {
+    id: 'shelter',
+    image: shelterImage,
+    title: 'SHELTER',
+    dates: '2024',
+    location: 'Israel',
+    description: 'A group exhibition exploring themes of safety, refuge, and belonging during challenging times.',
+  },
+  {
+    id: 'parting',
+    image: partingImage,
+    title: 'PARTING: stories of grief and letting go',
+    dates: '2024',
+    location: 'Israel',
+    description: 'A powerful group exhibition examining loss, memory, and the process of letting go.',
+  },
+  {
+    id: 'hikli',
+    image: hikliImage,
+    title: 'HIKLI',
+    dates: '2012',
+    location: 'Russia',
+    description: 'A group exhibition examining transitional spaces and moments of transformation.',
+  },
+];
+
 export function Exhibitions() {
-  const exhibitions: Exhibition[] = [
-    { ...artOfBeingAlone, dates: '2026', location: 'Israel' },
-    {
-      id: 'shelter',
-      image: shelterImage,
-      title: 'SHELTER',
-      dates: '2024',
-      location: 'Israel',
-      description: 'A group exhibition exploring themes of safety, refuge, and belonging during challenging times.',
-    },
-    {
-      id: 'parting',
-      image: partingImage,
-      title: 'PARTING: stories of grief and letting go',
-      dates: '2024',
-      location: 'Israel',
-      description: 'A powerful group exhibition examining loss, memory, and the process of letting go.',
-    },
-    {
-      id: 'hikli',
-      image: hikliImage,
-      title: 'HIKLI',
-      dates: '2012',
-      location: 'Russia',
-      description: 'A group exhibition examining transitional spaces and moments of transformation.',
-    },
-  ];
-
-
   return (
     <div className="site-frame">
       <h2 className="mb-12 type-page">EXHIBITIONS</h2>

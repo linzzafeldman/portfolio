@@ -28,7 +28,7 @@ export function OneOfAKind() {
       <div className="site-frame art-detail">
         <a
           href="/projects"
-          className="inline-block mb-12 type-menu hover:opacity-50 transition-opacity text-white"
+          className="inline-block mb-12 type-menu-small hover:opacity-50 transition-opacity text-white"
         >
           ← BACK TO PROJECTS
         </a>

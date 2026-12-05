@@ -1,0 +1,102 @@
+.exhibition-intro {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-block: var(--section-space);
+}
+.exhibition-intro > img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.exhibition-intro p + p { margin-top: 1.25rem; }
+.exhibition-intro p { max-width: var(--reading-width); }
+
+.exhibition-gallery-grid {
+  --row-height: 120px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .75rem;
+  margin-top: .75rem;
+}
+.exhibition-tile {
+  display: block;
+  min-width: 0;
+  flex: 1 1 var(--row-height);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #eee;
+  cursor: zoom-in;
+}
+.exhibition-tile img { display: block; width: 100%; height: auto; aspect-ratio: auto 1; }
+.exhibition-tile:only-child { flex: 0 1 auto; }
+.exhibition-tile:only-child img { width: auto; max-width: 100%; max-height: var(--row-height); }
+
+@media (min-width: 48em) {
+  .exhibition-gallery-grid { --row-height: 176px; }
+  .exhibition-intro { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .exhibition-tile img { transition: transform 320ms ease; }
+  .exhibition-tile:hover img { transform: scale(1.06); }
+}
+
+html:has(.exhibition-lightbox[open]) { overflow: hidden; scrollbar-gutter: auto; }
+.exhibition-lightbox {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(78rem, calc(100% - .75rem));
+  max-width: none;
+  height: var(--viewer-height);
+  margin: auto;
+  padding: 3.25rem .125rem;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: white;
+  --arrow-gap: 100px;
+  --button-size: 2.75rem;
+  --viewer-height: min(88dvh, 53rem);
+}
+.exhibition-lightbox::backdrop { background: rgb(0 0 0 / 90%); }
+.exhibition-lightbox[open] {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+.exhibition-photo {
+  position: relative;
+  max-width: 100%;
+  /* Both offsets start at the photo edge and stop at the viewport edge. */
+  --arrow-offset: min(calc(100% + var(--arrow-gap)), calc(50% + 50vw - var(--button-size) - .125rem));
+}
+.exhibition-photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(var(--viewer-height) - 6.5rem);
+}
+.exhibition-lightbox button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--button-size);
+  height: var(--button-size);
+  border-radius: 50%;
+  background: #202020;
+  color: white;
+  cursor: pointer;
+}
+.exhibition-lightbox .exhibition-close { position: fixed; top: 0; right: 0; }
+.exhibition-prev, .exhibition-next { top: calc(100% + .375rem); }
+.exhibition-prev { right: var(--arrow-offset); }
+.exhibition-next { left: var(--arrow-offset); }
+.exhibition-position { position: absolute; bottom: 1.375rem; }
+@media (min-width: 48em) {
+  .exhibition-lightbox { padding: 1.5rem 3rem 3rem; }
+  .exhibition-photo img { max-height: calc(var(--viewer-height) - 4.5rem); }
+  .exhibition-prev, .exhibition-next { top: 50%; transform: translateY(-50%); }
+}

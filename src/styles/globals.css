@@ -265,42 +265,70 @@ nav a, button a {
   transition: background-color 0.3s ease, backdrop-filter 0.3s ease !important;
 }
 
+html:has(.mobile-menu-overlay[open]) { overflow: hidden; scrollbar-gutter: auto; }
+
 .mobile-menu-overlay {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100dvh !important;
-  overflow-y: auto;
-  background-color: rgba(255, 255, 255, 0.95) !important; /* Плотный белый, чтобы не каша */
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
-  z-index: 10001 !important; /* Выше шапки */
-  display: flex !important;
-  flex-direction: column !important;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(var(--gutter), env(safe-area-inset-top))
+           max(var(--gutter), env(safe-area-inset-right))
+           max(var(--gutter), env(safe-area-inset-bottom))
+           max(var(--gutter), env(safe-area-inset-left));
+  border: 0;
+  background: rgb(255 255 255 / 95%);
+  color: inherit;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-align: left;
 }
-
-.mobile-menu-overlay .flex.justify-center button {
-  font-size: 35px !important;    /* Прямое указание размера в пикселях */
-  font-weight: var(--font-weight-normal);
-  line-height: 0.1 !important;     /* Убираем лишние отступы сверху и снизу символа */
-  width: 150px !important;       /* Задаем ширину области кнопки */
-  height: min(12dvh, 5rem) !important;      /* Задаем высоту области кнопки */
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+.mobile-menu-overlay[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  row-gap: .75rem;
 }
-
-/* Список кнопок строго в столбик */
+.mobile-menu-close {
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  font-size: 35px;
+  line-height: 1;
+  cursor: pointer;
+}
 .mobile-menu-stack {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: min(5dvh, 2.5rem) !important;
-  padding-bottom: 2rem;
-  flex-grow: 1 !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
+.mobile-menu-stack, .mobile-menu-details {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mobile-menu-stack > li + li { margin-top: .75rem; }
+.mobile-menu-stack .type-menu {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.mobile-menu-heading { display: flex; align-items: center; }
+.mobile-menu-expand {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  cursor: pointer;
+}
+.mobile-menu-expand[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mobile-menu-details { --menu-size: var(--text-base); }
+.mobile-menu-details .type-menu { min-height: 36px; padding-block: .25rem; }
+.mobile-menu-stack a:focus-visible { outline-offset: -2px; }
 
 /* Автоматическое переключение на темное стекло для темных проектов (Twisters) */
 .bg-black .nav-glass {

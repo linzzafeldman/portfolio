@@ -1,46 +1,13 @@
-import { Gallery } from './Gallery';
-import photo1 from "../images/exhibitions/shelter/ShelterExhibition_Poster.jpeg";
-import photo2 from "../images/exhibitions/shelter/ShelterExhibition03.jpg";
-import photo3 from "../images/exhibitions/shelter/ShelterExhibition02.jpg";
+import { ExhibitionDetail } from './ExhibitionDetail';
+import { exhibitionMedia } from '../exhibitionMedia';
+import poster from '../images/exhibitions/shelter/ShelterExhibition_Poster.jpeg';
+
+const { photos } = exhibitionMedia('shelter', 'ShelterExhibition_Poster', ['ShelterExhibition03.jpg']);
 
 export function Shelter() {
-  const artworks = [
-    {
-      id: 'shelter1',
-      imageUrl: photo1, 
-     // title: 'Shelter exhibition poster',
-     // description: 'Description of the artwork from Shelter exhibition.',
-    },
-    {
-      id: 'shelter2',
-      imageUrl: photo2, 
-     // title: 'Artwork Title 2',
-      //description: 'Description of the artwork from Shelter exhibition.',
-    },
-    {
-      id: 'shelter3',
-      imageUrl: photo3, 
-     // title: 'Artwork Title 3',
-     // description: 'Description of the artwork from Shelter exhibition.',
-    },
-  ];
-
   return (
-    <div className="site-frame art-detail">
-      <a
-        href="/exhibitions"
-        className="inline-block mb-12 type-menu hover:opacity-50 transition-opacity text-black"
-      >
-        ← BACK TO EXHIBITIONS
-      </a>
-      <div className="mb-12">
-        <h2 className="mb-4 type-page">SHELTER</h2>
-        <p className="mb-2 type-metadata">2024 | Israel</p>
-        <p className="max-w-2xl mt-6">
-          The "Shelter Exhibition" in Akko, Israel, refers to the MiklatArt Project by Vera Gailis, a community art initiative turning public bomb shelters into vibrant, hopeful art spaces with murals by local artists and residents, transforming scary places into points of connection and beauty during challenging times, with a specific project opening in Acre (Akko) in July 2024 as a "community laboratory" for the project. 
-        </p>
-      </div>
-      <Gallery artworks={artworks} />
-    </div>
+    <ExhibitionDetail title="SHELTER" dates="2024" location="Akko, Israel" cover={poster} gallery={photos}>
+      <p className="type-lead">The "Shelter Exhibition" in Akko, Israel, refers to the MiklatArt Project by Vera Gailis, a community art initiative turning public bomb shelters into vibrant, hopeful art spaces with murals by local artists and residents, transforming scary places into points of connection and beauty during challenging times, with a specific project opening in Acre (Akko) in July 2024 as a "community laboratory" for the project.</p>
+    </ExhibitionDetail>
   );
 }

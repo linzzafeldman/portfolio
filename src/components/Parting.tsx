@@ -1,34 +1,13 @@
-import { Gallery } from './Gallery';
+import { ExhibitionDetail } from './ExhibitionDetail';
+import { exhibitionMedia } from '../exhibitionMedia';
+import poster from '../images/exhibitions/grieving/parting_poster.jpg';
 
-import image1 from '../images/exhibitions/grieving/parting_poster.jpg';
-
+const { photos } = exhibitionMedia('grieving', 'parting_poster');
 
 export function Parting() {
-  const artworks = [
-    {
-      id: 'parting1',
-      imageUrl: image1, 
-     // title: '"Parting" exhibition poster.',
-      //description: 'Description of the artwork from Grieving exhibition.',
-    },
-  ];
-
   return (
-    <div className="site-frame art-detail">
-      <a
-        href="/exhibitions"
-        className="inline-block mb-12 type-menu hover:opacity-50 transition-opacity text-black"
-      >
-        ← BACK TO EXHIBITIONS
-      </a>
-      <div className="mb-12">
-        <h2 className="mb-4 type-page">PARTING: stories of grief and letting go</h2>
-        <p className="mb-2 type-metadata">2024 | Israel</p>
-        <p className="max-w-2xl mt-6">
-          A powerful group exhibition examining loss, memory, and the process of letting go through stark black and white imagery.
-        </p>
-      </div>
-      <Gallery artworks={artworks} />
-    </div>
+    <ExhibitionDetail title="PARTING: stories of grief and letting go" dates="2024" location="Tel Aviv, Israel" cover={poster} gallery={photos}>
+      <p className="type-lead">A powerful group exhibition examining loss, memory, and the process of letting go through stark black and white imagery.</p>
+    </ExhibitionDetail>
   );
 }
