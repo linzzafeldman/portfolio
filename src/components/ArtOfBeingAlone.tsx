@@ -23,7 +23,7 @@ export function ArtOfBeingAlone() {
   return (
     <ExhibitionDetail {...artOfBeingAlone} curator="Kate Finkelstein"
       cover={cover ?? coverArtwork} coverAlt={cover ? 'Art of Being Alone exhibition cover' : 'As Above So Below by Olga Feldman'}
-      gallery={gallery} photoLabel={photoLabel} photoCredit="Photo by">
+      gallery={gallery} photoLabel={photoLabel} photoCredit="Photo by Mikhail Korotkóv">
       <p className="type-lead">How long does it take to be alone with a picture? At first the eye looks for a place to settle. It follows a line, loses its way, then finds the same line again.</p>
       <p>In that small interval, looking becomes a private activity. A shape that felt still a moment ago begins to shift. The invitation is simply to stay a little longer and see what changes.</p>
     </ExhibitionDetail>
