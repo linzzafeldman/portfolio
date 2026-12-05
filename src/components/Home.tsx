@@ -24,6 +24,7 @@ const slides = [
 ];
 
 const storageKey = 'background_cycle_list';
+const holdDurationMs = 2800;
 
 function getSlideOrder() {
   const shuffled = [...slides];
@@ -48,14 +49,25 @@ export function Home() {
   const [order] = useState(getSlideOrder);
   const [step, setStep] = useState(0);
   const video = useRef<HTMLVideoElement>(null);
+  const activeSlide = useRef<HTMLDivElement>(null);
   const current = step % order.length;
   const next = (current + 1) % order.length;
   const previous = step > 0 ? (current + order.length - 1) % order.length : -1;
 
   useEffect(() => {
-    const timer = window.setInterval(() => setStep(value => value + 1), 5000);
-    return () => window.clearInterval(timer);
-  }, []);
+    const slide = activeSlide.current!;
+    let timer: number;
+    let disposed = false;
+    const fade = slide.getAnimations()[0];
+    const image = slide.querySelector('img');
+    Promise.allSettled([fade?.finished, image?.decode()]).then(() => {
+      if (!disposed) timer = window.setTimeout(() => setStep(value => value + 1), holdDurationMs);
+    });
+    return () => {
+      disposed = true;
+      window.clearTimeout(timer);
+    };
+  }, [step]);
 
   useEffect(() => {
     if (!order[current].mobile) video.current?.play().catch(() => {});
@@ -73,7 +85,7 @@ export function Home() {
         if (index !== current && index !== previous && index !== next) return null;
         const layer = index === current ? 'current' : index === previous ? 'previous' : 'upcoming';
         return (
-          <div key={slide.id} className={`home-slide ${layer}`} data-fade={step > 0}>
+          <div key={slide.id} ref={index === current ? activeSlide : null} className={`home-slide ${layer}`} data-fade={step > 0}>
             {slide.mobile ? (
               <picture>
                 <source media="(width < 48em)" srcSet={slide.mobile} />
