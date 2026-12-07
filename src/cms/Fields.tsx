@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { useT, names } from './i18n';
 import { media } from './assets';
 import { arrayItem } from './Templates';
@@ -10,6 +10,7 @@ type Props = {
   update: (value: any) => void;
   uploads: Uploads;
   parent?: string;
+  projectCatalog?: boolean;
   error: (code: string) => void;
 };
 const mediaFields = ['image', 'cover', 'src', 'mobile', 'blackSrc', 'whiteSrc', 'gallery', 'images'];
@@ -69,7 +70,10 @@ export function RowActions({
 export function Fields(props: Props) {
   const { field, value, update, parent = '', uploads, error } = props;
   const t = useT();
-  const label = names[field] ? t(...names[field]) : field;
+  const hintId = useId();
+  const projectCover = props.projectCatalog && parent === 'items' && field === 'image';
+  const fieldName = projectCover ? 'cover' : field;
+  const label = names[fieldName] ? t(...names[fieldName]) : fieldName;
   if (Array.isArray(value)) {
     const replace = (i: number, item: unknown) => update(value.map((v, j) => (j === i ? item : v)));
     return (
@@ -171,6 +175,7 @@ export function Fields(props: Props) {
           {label}
           <input
             type="file"
+            aria-describedby={projectCover ? hintId : undefined}
             accept={
               'image/jpeg,image/png,image/webp,image/avif,image/gif' + (allowVideo ? ',video/mp4' : '')
             }
@@ -197,6 +202,14 @@ export function Fields(props: Props) {
             }}
           />
         </label>
+        {projectCover && (
+          <small id={hintId}>
+            {t(
+              'Рекомендуемый размер: 1600 × 800 пикселей. Соотношение сторон: 2:1.',
+              'Recommended size: 1600 × 800 pixels. Aspect ratio: 2:1.',
+            )}
+          </small>
+        )}
         {url && (
           <div>
             {isVideo ? (

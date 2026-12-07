@@ -418,6 +418,7 @@ export function Editor({ token, initial, logout }: Props) {
                     />
                     <Fields
                       field={s.kind}
+                      projectCatalog={page.path === '/projects' && s.kind === 'index'}
                       value={s}
                       update={(v) => updateSection(i, v)}
                       uploads={uploads.current}
