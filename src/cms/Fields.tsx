@@ -11,7 +11,7 @@ type Props = {
   update: (value: any) => void;
   uploads: Uploads;
   parent?: string;
-  projectCatalog?: boolean;
+  catalogPath?: string;
   error: (code: string) => void;
 };
 const mediaFields = ['image', 'cover', 'src', 'mobile', 'blackSrc', 'whiteSrc', 'gallery', 'images'];
@@ -72,13 +72,13 @@ export function Fields(props: Props) {
   const { field, value, update, parent = '', uploads, error } = props;
   const t = useT();
   const hintId = useId();
-  const projectCover = props.projectCatalog && parent === 'items' && field === 'image';
+  const projectCover = (props.catalogPath === '/projects') && parent === 'items' && field === 'image';
   const fieldName = projectCover ? 'cover' : field;
   const label = names[fieldName] ? t(...names[fieldName]) : fieldName;
   if (Array.isArray(value)) {
     const replace = (i: number, item: unknown) => update(value.map((v, j) => (j === i ? item : v)));
     return (
-      <fieldset className={props.projectCatalog && field === 'items' ? 'project-cards' : undefined}>
+      <fieldset className={(props.catalogPath === '/projects') && field === 'items' ? 'project-cards' : undefined}>
         <legend>
           {label} · {value.length}
         </legend>
@@ -107,13 +107,15 @@ export function Fields(props: Props) {
           </details>
         ))}
         <button type="button" onClick={() => update([...value, arrayItem(field, parent)])}>
-          + {t('Добавить', 'Add')}
+          + {props.catalogPath === '/exhibitions' && field === 'items'
+            ? t('Добавить выставку', 'Add exhibition')
+            : t('Добавить', 'Add')}
         </button>
       </fieldset>
     );
   }
   if (value !== null && typeof value === 'object') {
-    const isProject = value.kind === 'project' || (props.projectCatalog && field === 'items');
+    const isProject = value.kind === 'project' || ((props.catalogPath === '/projects') && field === 'items');
     const fields = isProject && typeof value.metadata === 'string' ? splitDetails(value) : value;
     return (
       <>
