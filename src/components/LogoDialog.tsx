@@ -4,7 +4,7 @@ import '../styles/logo-dialog.css';
 import { CarouselControls, usePortfolioCarousel } from './PortfolioCarousel';
 import { type Logo, showBuyButtonByDefault } from '../portfolioLogos';
 
-export function LogoDialog({ logo, number, onDismiss }: { logo: Logo; number: string; onDismiss: () => void }) {
+export function LogoDialog({ logo, number, onDismiss }: { logo: Logo & { image?: string }; number: string; onDismiss: () => void }) {
   const { viewport, carousel, active } = usePortfolioCarousel();
 
   const dialog = useRef<HTMLDialogElement>(null);
@@ -14,7 +14,7 @@ export function LogoDialog({ logo, number, onDismiss }: { logo: Logo; number: st
     return () => element.close();
   }, []);
 
-  const thumbnail = `/portfolio/logos/${logo.id}.webp`;
+  const thumbnail = logo.image || `/portfolio/logos/${logo.id}.webp`;
   const slides = [
     { src: logo.blackSrc || thumbnail, label: 'Black background', alt: logo.description, tone: 'black', preview: !logo.blackSrc },
     { src: logo.whiteSrc || thumbnail, label: 'White background', alt: logo.description, tone: 'white', preview: !logo.whiteSrc },

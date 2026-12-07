@@ -397,3 +397,9 @@ html:has(.home-slideshow) {
 @media (min-width: 64em) {
   .site-nav-toggle { display: none; }
 }
+
+/* A slideshow can also sit above text or galleries on a managed page. */
+html:has(.home-slideshow):not(:has(.single-section .home-slideshow)) { overflow: auto; }
+main:not(.single-section) .home-slideshow { position: relative; inset: auto; height: calc(100svh - var(--header-height)); }
+.cms-figure { margin-block: var(--section-space); }
+.cms-figure img { display: block; height: auto; max-width: 100%; }

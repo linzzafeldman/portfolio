@@ -66,7 +66,7 @@ function ExhibitionGallery({ gallery, photoLabel, photoCredit }: {
       {photoCredit && <p className="type-caption">{photoCredit}</p>}
       <div className="exhibition-gallery-grid" ref={grid}>
         {gallery.map((src, index) => (
-          <button type="button" key={src} className="exhibition-tile"
+          <button type="button" key={index} className="exhibition-tile"
             style={gallery.length > 1 ? {
               flexBasis: widths[index],
               flexGrow: ratios[index],
@@ -115,6 +115,7 @@ interface ExhibitionDetailProps {
   curator?: string;
   cover: string;
   coverAlt?: string;
+  back?: string;
   gallery: string[];
   photoLabel?: string;
   photoCredit?: string;
@@ -123,12 +124,12 @@ interface ExhibitionDetailProps {
 
 export function ExhibitionDetail({
   title, dates, location, curator, cover, coverAlt, gallery,
-  photoLabel = 'Exhibition photograph', photoCredit, children,
+  photoLabel = 'Exhibition photograph', photoCredit, children, back = '← BACK TO EXHIBITIONS',
 }: ExhibitionDetailProps) {
   return (
     <article className="site-frame">
       <a href="/exhibitions" className="inline-block mb-12 type-menu-small hover:opacity-50 transition-opacity text-black">
-        ← BACK TO EXHIBITIONS
+        {back}
       </a>
       <header>
         <h2 className="mb-2 type-page">{title}</h2>
@@ -136,7 +137,7 @@ export function ExhibitionDetail({
         {curator && <p className="mt-6 type-caption">Curated by {curator}</p>}
       </header>
       <div className="exhibition-intro">
-        <img src={cover} alt={coverAlt ?? title + ' exhibition poster'} />
+        {cover && <img src={cover} alt={coverAlt || title + ' exhibition poster'} />}
         <div>{children}</div>
       </div>
       {gallery.length > 0 && <ExhibitionGallery key={gallery.join('|')} gallery={gallery} photoLabel={photoLabel} photoCredit={photoCredit} />}

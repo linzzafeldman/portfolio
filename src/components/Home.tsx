@@ -1,32 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import background1 from '../images/home/background-01.webp';
-import background2 from '../images/home/background-02.webp';
-import background3 from '../images/home/background-03.png';
-import background4 from '../images/home/background-04.webp';
-import background5 from '../images/home/background-05.webp';
-import background6 from '../images/home/background-06.jpg';
-import background7 from '../media/twisters/TWISTERS I-2 Bipolar.mp4';
-import mobileBackground1 from '../images/home/mobile/background-01.png';
-import mobileBackground2 from '../images/home/mobile/background-02.png';
-import mobileBackground3 from '../images/home/mobile/background-03.png';
-import mobileBackground4 from '../images/home/mobile/background-04.png';
-import mobileBackground5 from '../images/home/mobile/background-05.png';
-import mobileBackground6 from '../images/home/mobile/background-06.png';
-
-const slides = [
-  { id: 1, src: background1, mobile: mobileBackground1 },
-  { id: 2, src: background2, mobile: mobileBackground2 },
-  { id: 3, src: background3, mobile: mobileBackground3 },
-  { id: 4, src: background4, mobile: mobileBackground4 },
-  { id: 5, src: background5, mobile: mobileBackground5 },
-  { id: 6, src: background6, mobile: mobileBackground6 },
-  { id: 7, src: background7 },
-];
-
+type Slide = { id: number; src: string; mobile: string };
 const storageKey = 'background_cycle_list';
 const holdDurationMs = 2800;
 
-function getSlideOrder() {
+function getSlideOrder(slides: Slide[]) {
   const shuffled = [...slides];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -45,8 +22,8 @@ function getSlideOrder() {
   }
 }
 
-export function Home() {
-  const [order] = useState(getSlideOrder);
+export function Home({ slides }: { slides: Slide[] }) {
+  const [order] = useState(() => getSlideOrder(slides));
   const [step, setStep] = useState(0);
   const video = useRef<HTMLVideoElement>(null);
   const activeSlide = useRef<HTMLDivElement>(null);
@@ -70,7 +47,7 @@ export function Home() {
   }, [step]);
 
   useEffect(() => {
-    if (!order[current].mobile) video.current?.play().catch(() => {});
+    video.current?.play().catch(() => {});
     try {
       const remaining = [...order.slice(next), ...order.slice(0, next)];
       sessionStorage.setItem(storageKey, JSON.stringify(remaining.map(slide => slide.id)));
@@ -86,9 +63,9 @@ export function Home() {
         const layer = index === current ? 'current' : index === previous ? 'previous' : 'upcoming';
         return (
           <div key={slide.id} ref={index === current ? activeSlide : null} className={`home-slide ${layer}`} data-fade={step > 0}>
-            {slide.mobile ? (
+            {!/\.mp4(?:[?#]|$)/i.test(slide.src) ? (
               <picture>
-                <source media="(width < 48em)" srcSet={slide.mobile} />
+                <source media="(width < 48em)" srcSet={slide.mobile || slide.src} />
                 <img src={slide.src} alt="" className="w-full h-full object-cover" />
               </picture>
             ) : (

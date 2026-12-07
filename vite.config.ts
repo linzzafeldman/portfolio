@@ -2,19 +2,45 @@
   import { defineConfig } from 'vite';
   import react from '@vitejs/plugin-react-swc';
   import path from 'path';
+  import fs from 'node:fs';
+  import type { Site } from './src/cms/model';
+  import { pageHead } from './src/cms/pageHead';
+  const readContent = () => fs.readFileSync('public/content/site.json', 'utf8');
+  const content = () => JSON.parse(readContent()) as Site;
   import { pages } from './src/pages';
 
   export default defineConfig({
     plugins: [
       react(),
       {
+        name: 'original-artwork',
+        resolveId(id) { if (id === 'virtual:portfolio-media') return '\0' + id; },
+        load(id) {
+          if (id !== '\0virtual:portfolio-media') return;
+          const files = new Set<string>();
+          JSON.parse(readContent(), (_, value) => {
+            if (typeof value === 'string' && /^\/src\/(?:images|media)\//.test(value)) files.add(value);
+            return value;
+          });
+          const paths = [...files];
+          return paths.map((file, i) => 'import m' + i + ' from ' + JSON.stringify(file + '?url')).join('\n')
+            + '\nexport default {' + paths.map((file, i) => JSON.stringify(file) + ':m' + i).join(',') + '}';
+        },
+      },
+      {
         name: 'portfolio-page-entries',
         enforce: 'post',
+        transformIndexHtml(html, ctx) {
+          // Vite's React refresh preamble is inline during local development.
+          if (ctx.server && ctx.path.startsWith('/admin')) {
+            return html.replace("script-src 'self';", "script-src 'self' 'unsafe-inline';");
+          }
+        },
         configureServer(server) {
           // Match the directory index served by GitHub Pages on the clean URL.
           server.middlewares.use((req, _res, next) => {
             const pathname = req.url?.split('?')[0];
-            if (pathname === '/portfolio' || pathname === '/design-system') {
+            if (pathname === '/portfolio' || pathname === '/design-system' || pathname === '/admin') {
               req.url = req.url!.replace(pathname, pathname + '/index.html');
             }
             next();
@@ -26,12 +52,16 @@
           if (index?.type !== 'asset' || typeof index.source !== 'string') {
             this.error('Missing built index.html');
           }
-          for (const [slug, { path }] of Object.entries(pages)) {
-            if (path === '/') continue;
-            this.emitFile({ type: 'asset', fileName: path.slice(1) + '/index.html', source: index.source });
-            // Keep the old flat URLs reachable so the app can update saved links.
-            if (path !== '/' + slug) {
-              this.emitFile({ type: 'asset', fileName: slug + '/index.html', source: index.source });
+          const template = index.source;
+          for (const page of content().pages) {
+            const fileName = page.path === '/' ? 'index.html' : page.path.slice(1) + '/index.html';
+            const entry = bundle[fileName];
+            const source = pageHead(entry?.type === 'asset' && typeof entry.source === 'string' ? entry.source : template, page);
+            if (entry?.type === 'asset') entry.source = source;
+            else this.emitFile({ type: 'asset', fileName, source });
+            const legacy = Object.entries(pages).find(([, original]) => original.path === page.path);
+            if (legacy && page.path !== '/' && page.path !== '/' + legacy[0]) {
+              this.emitFile({ type: 'asset', fileName: legacy[0] + '/index.html', source });
             }
           }
         },
@@ -85,7 +115,7 @@
       target: 'esnext',
       outDir: 'docs',
       rollupOptions: {
-        input: ['index.html', 'portfolio/index.html', 'design-system/index.html'],
+        input: ['index.html', 'portfolio/index.html', 'design-system/index.html', 'admin/index.html'],
       },
     },
     server: {

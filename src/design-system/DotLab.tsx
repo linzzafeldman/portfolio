@@ -3,6 +3,7 @@ import { DotGrid } from '../components/DotGrid';
 import { useDotReadingMask } from '../components/useDotReadingMask';
 import { drawPattern, patternGroups, type Pattern } from './dotPatterns';
 
+import { InlineText } from '../cms/RichText';
 type Family = keyof typeof patternGroups;
 
 function Preview({ mode, playing, dim }: { mode: Pattern; playing: boolean; dim: boolean }) {
@@ -72,7 +73,7 @@ function Preview({ mode, playing, dim }: { mode: Pattern; playing: boolean; dim:
   </div>;
 }
 
-export function DotLab() {
+export function DotLab({cloudNote,maskNote,sourceText}:{cloudNote:string;maskNote:string;sourceText:string}) {
   const [family, setFamily] = useState<Family>('Hero grid studies');
   const [mode, setMode] = useState<Pattern>('Cloud');
   const [dim, setDim] = useState(true);
@@ -101,10 +102,10 @@ export function DotLab() {
     </div>
     <p aria-live="polite">{choices.find(([name]) => name === mode)?.[1]}</p>
     {mode === 'Cloud' ? (
-      <p>The portfolio hero uses Cloud. Its hover radius is 59.8% of the field width, up to 260 px. With dimming enabled, motion and highlights ease from 50% strength at 80 px inside the text block to full strength at 120 px outside. Resting dots keep their brightness.</p>
+      <p>{cloudNote}</p>
     ) : (
-      <p>The text mask keeps the moving layer at 20% beneath the copy. It reaches full strength 48 px beyond the text block.</p>
+      <p>{maskNote}</p>
     )}
-    <p>Monochrome studies adapted from the <a href="https://flora-quetzal.cloudvent.net/design-system/components/">Panda Hero component catalogue</a>.</p>
+    <p><InlineText text={sourceText}/></p>
   </div>;
 }

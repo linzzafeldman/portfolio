@@ -1,0 +1,389 @@
+import { useEffect, useRef, useState } from 'react';
+import { Fields, RowActions, type Uploads } from './Fields';
+import { type Site, type SitePage, type Section, newPagePath } from './model';
+import { publish, openSite, type Snapshot } from './github';
+import { sectionTemplate } from './Templates';
+import { errors, names, useT } from './i18n';
+
+const kinds: Section['kind'][] = [
+  'text',
+  'image',
+  'works',
+  'project',
+  'exhibition',
+  'index',
+  'slideshow',
+  'contact',
+  'intro',
+  'cases',
+  'logos',
+];
+type Props = { token: string; initial: Snapshot; logout: () => void };
+
+export function Editor({ token, initial, logout }: Props) {
+  const t = useT();
+  const [base, setBase] = useState(initial),
+    [site, setSite] = useState(initial.site);
+  const [path, setPath] = useState('/'),
+    [kind, setKind] = useState<Section['kind']>('text');
+  const [adding, setAdding] = useState(false),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState(''),
+    [sent, setSent] = useState(false);
+  const uploads = useRef<Uploads>(new Map());
+  const page = site.pages.find((p) => p.path === path)!;
+  const dirty = site !== base.site;
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
+  useEffect(() => {
+    const files = uploads.current;
+    return () => {
+      for (const item of files.values()) URL.revokeObjectURL(item.url);
+    };
+  }, []);
+  function change(next: Site) {
+    setSite(next);
+    setSent(false);
+    setError('');
+  }
+  function edit(patch: Partial<SitePage>) {
+    change({ ...site, pages: site.pages.map((p) => (p === page ? { ...p, ...patch } : p)) });
+  }
+  const updateSection = (index: number, s: Section) =>
+    edit({ sections: page.sections.map((v, i) => (i === index ? s : v)) });
+  function clearDraft() {
+    return !dirty || confirm(t('Отбросить неопубликованные изменения?', 'Discard unpublished changes?'));
+  }
+  async function save() {
+    setBusy(true);
+    setError('');
+    try {
+      const next = await publish(
+        token,
+        base,
+        site,
+        new Map([...uploads.current].map(([k, v]) => [k, v.file])),
+      );
+      setBase(next);
+      setSite(next.site);
+      setSent(true);
+    } catch (e) {
+      setError(e instanceof Error && errors[e.message] ? e.message : 'github');
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function reload() {
+    if (!clearDraft()) return;
+    setBusy(true);
+    try {
+      const next = await openSite(token);
+      setSite(next.site);
+      setBase(next);
+      setPath('/');
+      setError('');
+      setSent(false);
+    } catch (e) {
+      setError(e instanceof Error && errors[e.message] ? e.message : 'github');
+    } finally {
+      setBusy(false);
+    }
+  }
+  function create(form: FormData) {
+    const group = String(form.get('group')),
+      slug = String(form.get('slug')).trim(),
+      label = String(form.get('label')).trim();
+    const address = '/' + group + '/' + slug;
+    if (!label || !newPagePath(address) || site.pages.some((p) => p.path === address)) {
+      setError('path');
+      return;
+    }
+    const first = sectionTemplate(
+      group === 'projects' ? 'project' : group === 'exhibitions' ? 'exhibition' : 'text',
+    );
+    if ('title' in first) first.title = label;
+    const sections = [first];
+    if (group === 'projects') sections.push(sectionTemplate('works'));
+    const pages = site.pages.map((p) =>
+      p.path === '/' + group
+        ? {
+            ...p,
+            sections: p.sections.map((s) =>
+              s.kind === 'index'
+                ? {
+                    ...s,
+                    items: [
+                      ...s.items,
+                      { title: label, href: address, image: '', metadata: '', description: '' },
+                    ],
+                  }
+                : s,
+            ),
+          }
+        : p,
+    );
+    change({
+      ...site,
+      pages: [
+        ...pages,
+        {
+          path: address,
+          label,
+          title: label,
+          description: '',
+          menu: group === 'pages',
+          dark: false,
+          sections,
+        },
+      ],
+    });
+    setPath(address);
+    setAdding(false);
+  }
+  function removePage() {
+    if (
+      !confirm(
+        t(
+          'Удалить страницу и её карточки из каталогов при публикации?',
+          'Delete this page and its catalogue cards when publishing?',
+        ),
+      )
+    )
+      return;
+    change({
+      ...site,
+      pages: site.pages
+        .filter((p) => p !== page)
+        .map((p) => ({
+          ...p,
+          sections: p.sections.map((s) =>
+            s.kind === 'index' ? { ...s, items: s.items.filter((item) => item.href !== path) } : s,
+          ),
+        })),
+    });
+    setPath('/');
+  }
+  return (
+    <div className="workspace">
+      <aside>
+        <h2>{t('Страницы', 'Pages')}</h2>
+        <button
+          className="add-page"
+          disabled={busy}
+          onClick={() => {
+            setAdding(true);
+            setError('');
+          }}
+        >
+          + {t('Новая страница', 'New page')}
+        </button>
+        <nav aria-label={t('Страницы сайта', 'Site pages')}>
+          {site.pages.map((p) => (
+            <button
+              key={p.path}
+              aria-current={!adding && p === page ? 'page' : undefined}
+              disabled={busy}
+              onClick={() => {
+                setPath(p.path);
+                setAdding(false);
+                setError('');
+              }}
+            >
+              {p.label}
+              <small>{p.path}</small>
+            </button>
+          ))}
+        </nav>
+        <button
+          disabled={busy}
+          onClick={() => {
+            if (clearDraft()) logout();
+          }}
+        >
+          {t('Выйти', 'Sign out')}
+        </button>
+      </aside>
+      <main>
+        <div className="publishbar">
+          <span role="status">
+            {busy
+              ? t('Подождите…', 'Working…')
+              : dirty
+                ? t('Есть неопубликованные изменения', 'Unpublished changes')
+                : sent
+                  ? t(
+                      'Отправлено. GitHub Pages обновляет сайт.',
+                      'Published to GitHub. Pages is updating the site.',
+                    )
+                  : t('Опубликованная версия', 'Published version')}
+          </span>
+          <button className="primary" disabled={busy || !dirty} onClick={save}>
+            {t('Опубликовать', 'Publish')}
+          </button>
+        </div>
+        {error && (
+          <div role="alert" className="error">
+            {t(...(errors[error] || errors.github))}{' '}
+            {error === 'conflict' && (
+              <button onClick={reload}>{t('Загрузить версию GitHub', 'Reload GitHub version')}</button>
+            )}
+          </div>
+        )}
+        <fieldset disabled={busy} className="editor-body">
+          {adding ? (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                create(new FormData(e.currentTarget));
+              }}
+            >
+              <h1>{t('Новая страница', 'New page')}</h1>
+              <label>
+                {t('Название', 'Name')}
+                <input name="label" required autoFocus />
+              </label>
+              <label>
+                {t('Тип страницы', 'Page type')}
+                <select name="group">
+                  <option value="pages">{t('Страница в меню', 'Menu page')}</option>
+                  <option value="projects">{t('Арт-проект', 'Art project')}</option>
+                  <option value="exhibitions">{t('Выставка', 'Exhibition')}</option>
+                </select>
+              </label>
+              <label>
+                {t('Адрес страницы', 'Page slug')}
+                <input name="slug" placeholder="my-new-page" required pattern="[a-z0-9]+(-[a-z0-9]+)*" />
+              </label>
+              <button className="primary">{t('Создать', 'Create')}</button>{' '}
+              <button type="button" onClick={() => setAdding(false)}>
+                {t('Отмена', 'Cancel')}
+              </button>
+            </form>
+          ) : (
+            <div key={path}>
+              <h1>{page.label}</h1>
+              <p className="address">{page.path}</p>
+              <details className="block">
+                <summary>{t('Настройки страницы', 'Page settings')}</summary>
+                <div className="inside">
+                  {(['label', 'title', 'description'] as const).map((key, i) => (
+                    <label key={key}>
+                      {
+                        [
+                          t('Название в редакторе и меню', 'Editor and menu name'),
+                          t('Заголовок вкладки', 'Browser title'),
+                          t('Описание для поиска', 'Search description'),
+                        ][i]
+                      }
+                      <input value={page[key]} onChange={(e) => edit({ [key]: e.target.value })} />
+                    </label>
+                  ))}
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={page.menu}
+                      onChange={(e) => edit({ menu: e.target.checked })}
+                    />
+                    {t('В главном меню', 'Show in main menu')}
+                  </label>
+                  {page.path !== '/portfolio' && page.path !== '/design-system' && (
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={page.dark}
+                        onChange={(e) => edit({ dark: e.target.checked })}
+                      />
+                      {t('Тёмная страница', 'Dark page')}
+                    </label>
+                  )}
+                  {page.path === '/' && (
+                    <label>
+                      {t('Подпись в шапке сайта', 'Site header label')}
+                      <input
+                        value={site.brand}
+                        onChange={(e) => change({ ...site, brand: e.target.value })}
+                      />
+                    </label>
+                  )}
+                  {page.brand !== undefined &&
+                    (['brand', 'back', ...(page.jumpLabel ? ['jumpLabel' as const] : [])] as const).map(
+                      (k) => (
+                        <Fields
+                          key={k}
+                          field={k}
+                          value={page[k]}
+                          update={(v) => edit({ [k]: v })}
+                          uploads={uploads.current}
+                          error={setError}
+                        />
+                      ),
+                    )}
+                  {newPagePath(page.path) && (
+                    <button onClick={removePage}>{t('Удалить страницу', 'Delete page')}</button>
+                  )}
+                </div>
+              </details>
+              <h2>{t('Разделы страницы', 'Page sections')}</h2>
+              {page.sections.map((s, i) => (
+                <details className="block" key={i}>
+                  <summary>
+                    <span>{('title' in s && s.title) || t(...names[s.kind])}</span>
+                    <small>{t(...names[s.kind])}</small>
+                  </summary>
+                  <div className="inside">
+                    <RowActions
+                      index={i}
+                      length={page.sections.length}
+                      move={(d) => {
+                        const list = page.sections.slice();
+                        [list[i], list[i + d]] = [list[i + d], list[i]];
+                        edit({ sections: list });
+                      }}
+                      remove={() => edit({ sections: page.sections.filter((_, j) => j !== i) })}
+                      duplicate={() => {
+                        const copy = structuredClone(s);
+                        if ('anchor' in copy) copy.anchor += '-' + crypto.randomUUID().slice(0, 6);
+                        const list = page.sections.slice();
+                        list.splice(i + 1, 0, copy);
+                        edit({ sections: list });
+                      }}
+                    />
+                    <Fields
+                      field={s.kind}
+                      value={s}
+                      update={(v) => updateSection(i, v)}
+                      uploads={uploads.current}
+                      error={setError}
+                    />
+                  </div>
+                </details>
+              ))}
+              <div className="add-section">
+                <label>
+                  {t('Новый раздел', 'New section')}
+                  <select value={kind} onChange={(e) => setKind(e.target.value as Section['kind'])}>
+                    {kinds.map((k) => (
+                      <option key={k} value={k}>
+                        {t(...names[k])}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button onClick={() => edit({ sections: [...page.sections, sectionTemplate(kind)] })}>
+                  + {t('Добавить раздел', 'Add section')}
+                </button>
+              </div>
+            </div>
+          )}
+        </fieldset>
+      </main>
+    </div>
+  );
+}

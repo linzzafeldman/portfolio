@@ -1,0 +1,2774 @@
+{
+  "version": 1,
+  "brand": "OLGA FELDMAN",
+  "pages": [
+    {
+      "path": "/",
+      "label": "Home",
+      "title": "Olga Feldman | Monoxrome visual artwork",
+      "description": "Olga Feldman. Monoxrome visual artwork.",
+      "menu": false,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "slideshow",
+          "slides": [
+            {
+              "src": "/src/images/home/background-01.webp",
+              "mobile": "/src/images/home/mobile/background-01.png"
+            },
+            {
+              "src": "/src/images/home/background-02.webp",
+              "mobile": "/src/images/home/mobile/background-02.png"
+            },
+            {
+              "src": "/src/images/home/background-03.png",
+              "mobile": "/src/images/home/mobile/background-03.png"
+            },
+            {
+              "src": "/src/images/home/background-04.webp",
+              "mobile": "/src/images/home/mobile/background-04.png"
+            },
+            {
+              "src": "/src/images/home/background-05.webp",
+              "mobile": "/src/images/home/mobile/background-05.png"
+            },
+            {
+              "src": "/src/images/home/background-06.jpg",
+              "mobile": "/src/images/home/mobile/background-06.png"
+            },
+            {
+              "src": "/src/media/twisters/TWISTERS I-2 Bipolar.mp4",
+              "mobile": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "label": "About",
+      "title": "Olga Feldman | Bio & Artist Statement",
+      "description": "Olga Feldman. Bio & Artist Statement.",
+      "menu": true,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "text",
+          "title": "ARTIST BIO",
+          "body": "Olga Feldman is a visual artist whose practice focuses on exploring visual perception through precise rhythms, frequency oscillations, and minimalist graphic structures. Born in 1980 in Norilsk (Russia) where the extreme contrast of polar night and day shaped her unique perception of light, color, and form. This experience led her to conceptualize the world as a system of waves interacting in complex interference patterns. She spent most of her life in Saint Petersburg and is currently based in Israel.\n\nFeldman received a design education at Saint Petersburg State University, but her artistic practice extends beyond traditional graphic design. Her work integrates mathematical precision, influences of Op Art, principles of physics, and digital generative techniques. Among her key inspirations are Bridget Riley, Eyvind Earle, and concepts related to oscillations, wave processes and structure of reality.\n\nA turning point in her artistic journey was the realization of the overwhelming nature of excessive visual stimuli, which led her to abandon a saturated palette and seek ultimate expressiveness through purity of form. This principle became the foundation of her artistic language: strict lines, dynamic contrasts, rhythmic structures, and a minimalist color palette.\n\nHer key series include Frequencies, the digital cycle An Atomy, the Twisters series, and One of a Kind, which explores the phenomenon of human uniqueness. Feldman’s early digital works were presented at the OFFF Festival in Barcelona, recognized for their innovative approach. Her works have since been published in various online and print publications. Today, Feldman is focused on developing her artistic career, continuously exploring new visual strategies and deepening her engagement with form, rhythm, and perception.",
+          "layout": "lead"
+        },
+        {
+          "kind": "text",
+          "title": "ARTIST STATEMENT",
+          "body": "My artistic practice is deeply rooted in my experience in graphic design, where a systematic approach and attention to detail are paramount. The decision to limit my palette to black and white is a conscious one, allowing me to focus on the purity of line and the structural integrity of each piece.\n\nMy work, whether created in acrylic on canvas, digital media, or 3D, reflects this pursuit of simplicity and minimalism, where each element carries depth and meaning. I explore the physics of the world: waves, vibrations, and their interference patterns, seeking to convey this intricate harmony through simple forms.\n\nMy approach to creation is a fusion of discipline and freedom, where rigorous boundaries and conscious limitations enable me to explore the depths of simplicity and the complexity of harmony. I seek a balance between precision and the living line, between strict structure and spontaneity, striving to convey complex ideas or human emotions through simple yet powerful means.",
+          "layout": "columns"
+        },
+        {
+          "kind": "text",
+          "title": "SELECTED EXHIBITIONS",
+          "body": "2026 | [\"Art of Being Alone\"](/exhibitions/art-of-being-alone) solo exhibition, TaLis Gallery, Israel.\n\n2026 | [\"Bridge Inside Out\"](https://www.anvbiennale.com/en/future-events)  group exhibition, ArtNeuroVerse Bienalle, Israel.\n\n2026 | [\"The Cat Show: The Artist's Mews\"](https://thebakeryartgallery.com/pages/the-cat-show-the-artist-mews)  group exhibition, \"The Bakery\" gallery, UK.\n\n2025 | \"Art Rave #3\", group exhibition, \"Kooool\" gallery, Israel.\n\n2025 | \"Twisters\", solo exhibition, \"Kofevar\" gallery,  Georgia.\n\n2024 | \"Parting: Stories of Grief and Letting Go\", group exhibition, Israel.\n\n2024 | [\"Shelter\"](https://www.israelculture.info/ubezhishhe-peredvizhnaya-vystavka-v-publichnom-prostranstve-stanciya-2-akko/)  group exhibition, Israel.\n\n2012 | \"Hikli\", group exhibition, Russia.",
+          "layout": "columns"
+        },
+        {
+          "kind": "text",
+          "title": "PUBLICATIONS",
+          "body": "2024 | The Flux Review #11, art catalogue, UK.\n\n2024 | MetaSpaceGallery, \"Contrast #1\" art catalogue, UK.\n\n2024 | [Designcollector \"Visual Tension and Emotional Depth.\"](https://designcollector.net/likes/olga-feldman-frequencies?rq=feldman)\n\n2012 | Dark Inspiration, Hong Kong.\n\n2012 | [Hi-Fructose #19, USA.](https://hifructose.com/2010/03/11/hi-fructose-volume-19/)\n\n2012 | [Designcollector, \"An_atomy project.\"](https://designcollector.net/likes/olga-feldman-linzza-an-anatomy?rq=feldman)\n\n2010 | Russian Illustration Wow, v.2, Russia.",
+          "layout": "columns"
+        },
+        {
+          "kind": "text",
+          "title": "EDUCATION",
+          "body": "2023 | Art Boost Camp, Vera Gailis, Israel.\n\n2022 | Motion Design, BBE, Moscow.\n\n2015 | Basics of Calligraphy, Center for Calligraphy Art, Saint Petersburg.\n\n2003 | Saint Petersburg State University | Specialist in Graphic Design and CG.\n\n2000 | Baltic Institute of Foreign Languages and International Cooperation | Graphic Design.",
+          "layout": "columns"
+        },
+        {
+          "kind": "text",
+          "title": "AWARDS",
+          "body": "2024 | Golden Time Talent, 2nd place, UK.\n\n2019 | Rose Gallery Fest, Catalogue and Shortlist, Russia.",
+          "layout": "columns"
+        }
+      ]
+    },
+    {
+      "path": "/projects",
+      "label": "Projects",
+      "title": "Olga Feldman | Projects",
+      "description": "Selected visual art projects by Olga Feldman.",
+      "menu": true,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "index",
+          "title": "PROJECTS",
+          "items": [
+            {
+              "title": "ONE OF A KIND",
+              "href": "/projects/oneofakind",
+              "image": "/src/images/index-previews/oneofakind.jpg",
+              "metadata": "2025 | Digital Art, AI, Vector Art",
+              "description": "The series presents abstract, living shapes that hover between randomness and recognition, as if each were a fleeting signal, a momentary birth of a familiar form emerging from a repetitive pattern of radio waves."
+            },
+            {
+              "title": "WOMEN",
+              "href": "/projects/women",
+              "image": "/src/images/index-previews/women.jpg",
+              "metadata": "2010-2014 | Digital Art, Vector Art",
+              "description": "Research on emotional instability, fragility, loss and growth."
+            },
+            {
+              "title": "FREQUENCIES",
+              "href": "/projects/frequencies",
+              "image": "/src/images/index-previews/frequencies.jpg",
+              "metadata": "∞ | Canvas, Acrylic",
+              "description": "A series of paintings and graphic arts exploring wave theory through surface."
+            },
+            {
+              "title": "TWISTERS",
+              "href": "/projects/twisters",
+              "image": "/src/images/index-previews/twisters.jpg",
+              "metadata": "2017-2021 | 3D, Video Art, Digital Art",
+              "description": "A meditation on duality, examining how shadows define form and light creates meaning in our visual experience."
+            },
+            {
+              "title": "DECONSTRUCTION OF THE TALKING MOUSE",
+              "href": "/projects/talkingmouse",
+              "image": "/src/images/index-previews/talkingmouse.jpg",
+              "metadata": "2009-2013 | Digital Art",
+              "description": "Embodiment of one depression"
+            },
+            {
+              "title": "AN ATOMY",
+              "href": "/projects/anatomy",
+              "image": "/src/images/index-previews/anatomy.jpg",
+              "metadata": "2011 | Digital Art, Vector Art",
+              "description": "\"an_atomy\" explores the possibility of conveying subtle human emotions through digital vector graphics, using hand gestures as its primary subject."
+            },
+            {
+              "title": "VARIOUS ART",
+              "href": "/projects/variousart",
+              "image": "/src/images/index-previews/variousart.jpg",
+              "metadata": "∞ | Digital Art, Vector Art, 3D Art, Video Art",
+              "description": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/exhibitions",
+      "label": "Exhibitions",
+      "title": "Olga Feldman | Exhibitions",
+      "description": "Olga Feldman. Recent and upcoming exhibitions.",
+      "menu": true,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "index",
+          "title": "EXHIBITIONS",
+          "items": [
+            {
+              "title": "ART OF BEING ALONE",
+              "href": "/exhibitions/art-of-being-alone",
+              "image": "/src/images/exhibitions/art-of-being-alone/cover.png",
+              "metadata": "2026 | Israel",
+              "description": ""
+            },
+            {
+              "title": "SHELTER",
+              "href": "/exhibitions/shelter",
+              "image": "/src/images/exhibitions/shelter/ShelterExhibition_Poster.jpeg",
+              "metadata": "2024 | Israel",
+              "description": "A group exhibition exploring themes of safety, refuge, and belonging during challenging times."
+            },
+            {
+              "title": "PARTING: stories of grief and letting go",
+              "href": "/exhibitions/parting",
+              "image": "/src/images/exhibitions/grieving/parting_poster.jpg",
+              "metadata": "2024 | Israel",
+              "description": "A powerful group exhibition examining loss, memory, and the process of letting go."
+            },
+            {
+              "title": "HIKLI",
+              "href": "/exhibitions/hikli",
+              "image": "/src/images/exhibitions/hikli/hikli_poster.jpg",
+              "metadata": "2012 | Russia",
+              "description": "A group exhibition examining transitional spaces and moments of transformation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/contact",
+      "label": "Contact",
+      "title": "Olga Feldman | Contact",
+      "description": "Get in touch with Olga Feldman.",
+      "menu": true,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "contact",
+          "title": "CONTACT",
+          "body": "For inquiries about exhibitions, commissions, or purchases, please get in touch using the information below.",
+          "linksTitle": "Links",
+          "links": [
+            {
+              "label": "Email",
+              "note": "",
+              "text": "linzza.feldman@gmail.com",
+              "href": "mailto:linzza.feldman@gmail.com"
+            },
+            {
+              "label": "Representation",
+              "note": "Represented by",
+              "text": ".",
+              "href": "mailto:"
+            },
+            {
+              "label": "",
+              "note": "",
+              "text": "Instagram",
+              "href": "https://instagram.com/_olgafeldman_"
+            },
+            {
+              "label": "",
+              "note": "",
+              "text": "X Twitter",
+              "href": "https://x.com/_olgafeldman_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/portfolio",
+      "label": "Design portfolio",
+      "title": "Design Portfolio | Olga Feldman",
+      "description": "Olga Feldman’s graphic design portfolio. Branding, AI workflow, packaging and logos.",
+      "menu": false,
+      "dark": true,
+      "brand": "DESIGN PORTFOLIO",
+      "back": "BACK TO ART",
+      "sections": [
+        {
+          "kind": "intro",
+          "title": "Olga Feldman",
+          "summary": "brand designer, art director, AI workflow",
+          "cvTitle": "Selected CV",
+          "cv": [
+            {
+              "dates": "2023–present",
+              "role": "Senior Brand Designer",
+              "company": "Panda Trading System"
+            },
+            {
+              "dates": "2022–2023",
+              "role": "Senior Brand Designer",
+              "company": "GET IT Business Consulting"
+            },
+            {
+              "dates": "2019–2022",
+              "role": "Independent Art Director and Graphic Designer",
+              "company": ""
+            },
+            {
+              "dates": "2018–2019",
+              "role": "Art Director",
+              "company": "Coruna Branding"
+            },
+            {
+              "dates": "2016–2018",
+              "role": "Art Director",
+              "company": "Jekyll&Hyde"
+            },
+            {
+              "dates": "2013–2016",
+              "role": "Graphic Designer",
+              "company": "Studio Dezzza"
+            }
+          ],
+          "toolsTitle": "Tools",
+          "tools": "Adobe Creative Suit (Photoshop, Illustrator, InDesign), Figma.\nAI: Claude Code, Midjourney, Higgsfield, Magnific.",
+          "contactTitle": "Contact",
+          "email": "linzza.feldman@gmail.com",
+          "phone": "+972 53 481 9449",
+          "href": "https://wa.me/972534819449",
+          "note": "WhatsApp only",
+          "image": "/portfolio/olga-feldman.webp",
+          "alt": "Olga Feldman"
+        },
+        {
+          "kind": "cases",
+          "anchor": "branding",
+          "label": "Branding",
+          "title": "Branding projects",
+          "projects": [
+            {
+              "name": "GET IT",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "GET IT Business Consulting"
+                },
+                {
+                  "label": "brand",
+                  "text": "GET IT"
+                }
+              ],
+              "number": "001",
+              "tone": "dark",
+              "showArtworkPreviews": true,
+              "cover": [
+                {
+                  "src": "/portfolio/branding/get-it/identity-overview.jpg",
+                  "alt": "GET IT stationery, digital screens and campaign poster"
+                }
+              ],
+              "sections": [
+                {
+                  "title": "Challenge and solution",
+                  "text": "A pink capsule from the GET IT wordmark became a repeatable shape for the website and campaign posters. It frames the photographs and picks out the headline across both formats.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/get-it/website.jpg",
+                      "alt": "GET IT website on a laptop"
+                    },
+                    {
+                      "src": "/portfolio/branding/get-it/station-poster.jpg",
+                      "alt": "Illuminated GET IT poster in a station"
+                    }
+                  ]
+                },
+                {
+                  "title": "Identity",
+                  "text": "On the business card, the graphic fits in one corner. On brochures and posters, the same curves and diagonal bands spread across photographs of people, buildings and roads.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/get-it/diagonal-overview.webp",
+                      "alt": "Diagonal montage of GET IT stationery, website and pink campaign posters"
+                    },
+                    {
+                      "src": "/portfolio/branding/get-it/business-card.jpg",
+                      "alt": "Navy GET IT business card with a pink graphic"
+                    },
+                    {
+                      "src": "/portfolio/branding/get-it/brochure.jpg",
+                      "alt": "GET IT brochure with an aerial view of a highway interchange"
+                    },
+                    {
+                      "src": "/portfolio/branding/get-it/poster-spiral.jpg",
+                      "alt": "GET IT poster with a pink spiral over a team photograph"
+                    },
+                    {
+                      "src": "/portfolio/branding/get-it/poster-interchange.jpg",
+                      "alt": "GET IT poster with a highway interchange and a pink arc"
+                    },
+                    {
+                      "src": "/portfolio/branding/get-it/poster-laptop.jpg",
+                      "alt": "GET IT poster with hands at a laptop and diagonal pink bars"
+                    },
+                    {
+                      "src": "/portfolio/branding/get-it/poster-buildings.jpg",
+                      "alt": "GET IT poster with an aerial city photograph and diagonal pink bars"
+                    }
+                  ]
+                }
+              ],
+              "coverPosition": "center"
+            },
+            {
+              "name": "NOTIX",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "PropellerAds"
+                },
+                {
+                  "label": "brand",
+                  "text": "NOTIX"
+                }
+              ],
+              "number": "002",
+              "tone": "light",
+              "showArtworkPreviews": true,
+              "cover": [
+                {
+                  "src": "/portfolio/branding/notix/business-cards.webp",
+                  "alt": "NOTIX business cards alternating between the wordmark and bell symbol"
+                }
+              ],
+              "sections": [
+                {
+                  "title": "Challenge and solution",
+                  "text": "The first letter of Notix doubles as a notification bell. It reads as an “n” inside the name and works on its own, as it does at the top of the station poster.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/notix/bell-symbol.webp",
+                      "alt": "Diagram combining a lowercase n and a notification bell into the NOTIX symbol"
+                    },
+                    {
+                      "src": "/portfolio/branding/notix/station-poster.webp",
+                      "alt": "NOTIX station poster with a white bell mark over a photograph"
+                    }
+                  ]
+                },
+                {
+                  "title": "Identity",
+                  "text": "The Notix wordmark. On flags and T-shirts, the name turns vertically. A small bell on the chest gives the clothing a second, quieter version.",
+                  "images": [
+                    {
+                      "src": "/portfolio/logos/018.webp",
+                      "alt": "Notix wordmark"
+                    },
+                    {
+                      "src": "/portfolio/branding/notix/shirts.webp",
+                      "alt": "Green T-shirts showing the vertical wordmark and the small bell symbol"
+                    },
+                    {
+                      "src": "/portfolio/branding/notix/flags.webp",
+                      "alt": "Three outdoor flags carrying the vertical NOTIX wordmark"
+                    }
+                  ]
+                },
+                {
+                  "title": "Brandbook",
+                  "text": "The construction drawing sets the proportions of the letters. The colour guide pairs two greens with white and shows where to introduce orange and grey.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/notix/brandbook-overview.webp",
+                      "alt": "Diagonal arrangement of original NOTIX guideline pages, with the cover surrounded by the bell symbol, logo construction, colours and applications"
+                    },
+                    {
+                      "src": "/portfolio/branding/notix/wordmark-construction.webp",
+                      "alt": "NOTIX wordmark with construction lines and letter measurements"
+                    },
+                    {
+                      "src": "/portfolio/branding/notix/palette.webp",
+                      "alt": "NOTIX colour specifications and diagrams of the colour proportions"
+                    }
+                  ]
+                }
+              ],
+              "coverPosition": "center"
+            },
+            {
+              "name": "connectish",
+              "number": "003",
+              "tone": "dark",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "Connectish"
+                },
+                {
+                  "label": "brand",
+                  "text": "connectish"
+                }
+              ],
+              "showArtworkPreviews": true,
+              "cover": [
+                {
+                  "src": "/portfolio/branding/connectish/notebooks.webp",
+                  "alt": "Connectish spiral notebooks with turquoise and orange geometric covers"
+                }
+              ],
+              "sections": [
+                {
+                  "title": "Challenge and solution",
+                  "text": "Connectish is a software development company. To give collaboration a visual form, small geometric pieces join on an isometric grid. The pieces can stand alone as symbols or grow into a larger illustration.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/connectish/collaborative.webp",
+                      "alt": "Connectish’s Collaborative composition with interlocking turquoise shapes"
+                    },
+                    {
+                      "src": "/portfolio/branding/connectish/isometric-illustration.webp",
+                      "alt": "Orange and turquoise shapes assembled into an isometric illustration"
+                    }
+                  ]
+                },
+                {
+                  "title": "Identity",
+                  "text": "On the tote bags, each colourway carries a different graphic. At exhibition scale, the same geometric vocabulary connects the backdrop, side panels and welcome desk.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/connectish/tote-bags.webp",
+                      "alt": "Blue, orange and black Connectish tote bags"
+                    },
+                    {
+                      "src": "/portfolio/branding/connectish/exhibition-booth.webp",
+                      "alt": "Connectish exhibition stand with illustrated panels and a branded counter"
+                    }
+                  ]
+                },
+                {
+                  "title": "Brandbook",
+                  "text": "The guidelines set out the wordmark’s proportions and clear space, then show how the repeating pattern works in the blue and orange palettes.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/connectish/diagonal-overview.webp",
+                      "alt": "Diagonal arrangement of Connectish guideline pages showing the wordmark, geometric patterns, colours and stationery"
+                    },
+                    {
+                      "src": "/portfolio/branding/connectish/wordmark-grid.webp",
+                      "alt": "Connectish wordmark construction and clear-space diagram"
+                    },
+                    {
+                      "src": "/portfolio/branding/connectish/pattern-colours.webp",
+                      "alt": "Two colourways of the Connectish pattern with their component swatches"
+                    }
+                  ]
+                }
+              ],
+              "coverPosition": "center"
+            },
+            {
+              "name": "Panda Trading Systems",
+              "number": "004",
+              "tone": "light",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "Panda Trading Systems"
+                },
+                {
+                  "label": "brand",
+                  "text": "Panda Trading Systems"
+                }
+              ],
+              "showArtworkPreviews": true,
+              "cover": [
+                {
+                  "src": "/portfolio/branding/panda/embroidered-shirt.webp",
+                  "alt": "Blue panda emblem embroidered on a black T-shirt"
+                }
+              ],
+              "sections": [
+                {
+                  "title": "Challenge and solution",
+                  "text": "Panda Trading Systems builds technology for brokers. The faceted panda head identifies the company, while illustrations taken from its trading interfaces show what the products do.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/panda/faceted-panda.webp",
+                      "alt": "Panda head built from coloured facets, with outline and single-colour variants"
+                    },
+                    {
+                      "src": "/portfolio/branding/panda/interface-illustrations.webp",
+                      "alt": "Trading interface illustrations with price charts, order panels and account screens"
+                    }
+                  ]
+                },
+                {
+                  "title": "Identity",
+                  "text": "The panda head changes scale across the merchandise. A single outline fills the canvas bag, while rows of small coloured silhouettes wrap around the coffee cups.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/panda/canvas-tote.webp",
+                      "alt": "Black canvas tote with a large white panda emblem"
+                    },
+                    {
+                      "src": "/portfolio/branding/panda/patterned-cups.webp",
+                      "alt": "Dark paper cups patterned with blue, green and coral panda silhouettes"
+                    }
+                  ]
+                },
+                {
+                  "title": "Brandbook",
+                  "text": "A square unit sets the spacing between the panda head and the wordmark. The colour guide specifies the blues, greens and coral reds used in the mark and its applications.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/panda/diagonal-overview.webp",
+                      "alt": "Diagonal arrangement of Panda Trading Systems guideline pages showing the faceted panda, colour system and applications"
+                    },
+                    {
+                      "src": "/portfolio/branding/panda/logo-construction.webp",
+                      "alt": "Panda Trading Systems logo on its construction and clear-space grid"
+                    },
+                    {
+                      "src": "/portfolio/branding/panda/brand-colours.webp",
+                      "alt": "Panda blue, green and red colour specifications with tints and shades"
+                    }
+                  ]
+                }
+              ],
+              "coverPosition": "center"
+            },
+            {
+              "name": "NMP",
+              "number": "005",
+              "tone": "dark",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "NevaMetallPosuda"
+                },
+                {
+                  "label": "brand",
+                  "text": "NMP"
+                },
+                {
+                  "label": "made for",
+                  "text": "Jekyll&Hyde"
+                }
+              ],
+              "showArtworkPreviews": true,
+              "coverPosition": "left top",
+              "cover": [
+                {
+                  "src": "/portfolio/branding/nmp/guideline-cover.webp",
+                  "alt": "NMP’s original navy brand guidelines cover with the red stacked symbol and white initials"
+                }
+              ],
+              "sections": [
+                {
+                  "title": "Challenge and solution",
+                  "text": "A stack of pans gives the cookware manufacturer its mark. Three nested silhouettes sit above the initials. The English and Cyrillic versions share the same proportions.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/nmp/stacked-mark.webp",
+                      "alt": "NMP logo with three red cookware silhouettes stacked above the initials"
+                    },
+                    {
+                      "src": "/portfolio/branding/nmp/wordmark-variants.webp",
+                      "alt": "English and Cyrillic NMP marks with the same spacing indicated on both versions"
+                    }
+                  ]
+                },
+                {
+                  "title": "Identity",
+                  "text": "The graphic alphabet turns flat characters into dimensional outlines. A related drawing style shows how a pan is assembled, with different line weights for its contours and smaller parts.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/nmp/letter-construction.webp",
+                      "alt": "Construction of the numeral 1 and letter A with solid contours and fine projection lines"
+                    },
+                    {
+                      "src": "/portfolio/branding/nmp/graphic-alphabet.webp",
+                      "alt": "NMP’s dimensional Cyrillic and Latin letters drawn in navy and red"
+                    },
+                    {
+                      "src": "/portfolio/branding/nmp/cookware-drawings.webp",
+                      "alt": "Exploded line drawings of two pans and their component parts"
+                    }
+                  ]
+                },
+                {
+                  "title": "Brandbook",
+                  "text": "The guide specifies the navy and red colour schemes and a set of pictograms for product information, including coating, cooking temperature and care.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/nmp/diagonal-overview.webp",
+                      "alt": "Diagonal arrangement of NMP guideline pages showing the stacked mark, dimensional lettering, palette and pictograms"
+                    },
+                    {
+                      "src": "/portfolio/branding/nmp/mark-proportions.webp",
+                      "alt": "Dimensioned construction drawing of the stacked NMP symbol and initials"
+                    },
+                    {
+                      "src": "/portfolio/branding/nmp/palette.webp",
+                      "alt": "NMP colour specifications and examples of the navy and red schemes"
+                    },
+                    {
+                      "src": "/portfolio/branding/nmp/product-symbols.webp",
+                      "alt": "NMP pictograms for cookware properties and care instructions"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Get Project",
+              "number": "006",
+              "tone": "dark",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "GET IT Business Consulting"
+                },
+                {
+                  "label": "brand",
+                  "text": "Get Project"
+                }
+              ],
+              "showArtworkPreviews": true,
+              "cover": [
+                {
+                  "src": "/portfolio/branding/get-project/composition.webp",
+                  "alt": "Get Project wordmark beside a spiral of blue and turquoise forms"
+                }
+              ],
+              "sections": [
+                {
+                  "title": "Identity",
+                  "text": "Get Project is an internal brand of GET IT Business Consulting. Its “Organized Chaos” concept turns a flat capsule into three-dimensional forms.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/get-project/diagonal-overview.webp",
+                      "alt": "Diagonal arrangement of Get Project presentation pages showing the blue and violet composition, dimensional forms and posters"
+                    },
+                    {
+                      "src": "/portfolio/branding/get-project/elements.webp",
+                      "alt": "Construction study showing how a capsule bends into arcs, rings and spheres"
+                    },
+                    {
+                      "src": "/portfolio/branding/get-project/palette.webp",
+                      "alt": "Get Project colour palette with blue, ice and violet swatches"
+                    }
+                  ]
+                },
+                {
+                  "title": "Posters",
+                  "text": "The posters pair the Get Project wordmark with the three-dimensional forms from the identity.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/get-project/posters.webp",
+                      "alt": "Two Get Project posters with dimensional graphics on a concrete wall"
+                    }
+                  ]
+                }
+              ],
+              "coverPosition": "center"
+            }
+          ]
+        },
+        {
+          "kind": "cases",
+          "anchor": "ai-workflow",
+          "label": "AI workflow",
+          "title": "AI workflow",
+          "projects": [
+            {
+              "name": "Exploration",
+              "number": "001",
+              "tone": "dark",
+              "credits": [
+                {
+                  "label": "stage",
+                  "text": "Exploration"
+                },
+                {
+                  "label": "focus",
+                  "text": "Visual direction"
+                }
+              ],
+              "cover": [],
+              "sections": [
+                {
+                  "title": "References",
+                  "text": "Which qualities in a reference are worth carrying forward? Look at the framing, the light and the relationship between colours.",
+                  "images": []
+                },
+                {
+                  "title": "Prompt studies",
+                  "text": "Keep the subject fixed and change one part of the prompt at a time. Compare what happens to the composition.",
+                  "images": []
+                },
+                {
+                  "title": "Selection",
+                  "text": "Compare the studies against the brief and pick a direction to develop.",
+                  "images": []
+                }
+              ],
+              "showArtworkPreviews": false,
+              "coverPosition": "center"
+            },
+            {
+              "name": "Development",
+              "number": "002",
+              "tone": "light",
+              "credits": [
+                {
+                  "label": "stage",
+                  "text": "Development"
+                },
+                {
+                  "label": "focus",
+                  "text": "Image refinement"
+                }
+              ],
+              "cover": [],
+              "sections": [
+                {
+                  "title": "Variations",
+                  "text": "Explore alternate compositions within the selected direction.",
+                  "images": []
+                },
+                {
+                  "title": "Refinement",
+                  "text": "Adjust the details that draw attention away from the subject.",
+                  "images": []
+                },
+                {
+                  "title": "Sequence",
+                  "text": "View the images together to check how light, colour and framing carry across the set.",
+                  "images": []
+                }
+              ],
+              "showArtworkPreviews": false,
+              "coverPosition": "center"
+            },
+            {
+              "name": "Output",
+              "number": "003",
+              "tone": "dark",
+              "credits": [
+                {
+                  "label": "stage",
+                  "text": "Output"
+                },
+                {
+                  "label": "focus",
+                  "text": "Final delivery"
+                }
+              ],
+              "cover": [],
+              "sections": [
+                {
+                  "title": "Final selection",
+                  "text": "Bring together the images chosen for delivery.",
+                  "images": []
+                },
+                {
+                  "title": "Formats",
+                  "text": "Check each crop at its intended size, paying attention to the subject and the space around it.",
+                  "images": []
+                },
+                {
+                  "title": "Delivery",
+                  "text": "Review the final exports alongside one another before handoff.",
+                  "images": []
+                }
+              ],
+              "showArtworkPreviews": false,
+              "coverPosition": "center"
+            }
+          ]
+        },
+        {
+          "kind": "cases",
+          "anchor": "packaging",
+          "label": "Packaging",
+          "title": "Packaging",
+          "projects": [
+            {
+              "name": "NMP cookware",
+              "number": "001",
+              "tone": "dark",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "NevaMetallPosuda"
+                },
+                {
+                  "label": "brand",
+                  "text": "NMP"
+                },
+                {
+                  "label": "made for",
+                  "text": "Jekyll&Hyde"
+                }
+              ],
+              "cover": [
+                {
+                  "src": "/portfolio/packaging/nmp/cookware-box.webp",
+                  "alt": "Navy NMP cookware box with a line drawing of a pan"
+                }
+              ],
+              "sections": [
+                {
+                  "title": "Packaging brief",
+                  "text": "Cookware packaging for NevaMetallPosuda.",
+                  "images": []
+                },
+                {
+                  "title": "Brand mark",
+                  "text": "A stack of cookware silhouettes sits above the NMP initials.",
+                  "images": [
+                    {
+                      "src": "/portfolio/logos/behance-iv-04.webp",
+                      "alt": "A stack of cookware silhouettes above the NMP initials"
+                    }
+                  ]
+                },
+                {
+                  "title": "Pack details",
+                  "text": "A closer look at the product name, brand mark and information on the pack.",
+                  "images": []
+                }
+              ],
+              "showArtworkPreviews": false,
+              "coverPosition": "center"
+            },
+            {
+              "name": "Russian Bread",
+              "number": "002",
+              "tone": "light",
+              "credits": [
+                {
+                  "label": "project",
+                  "text": "Russian Bread"
+                },
+                {
+                  "label": "category",
+                  "text": "Bread packaging"
+                }
+              ],
+              "cover": [],
+              "sections": [
+                {
+                  "title": "Packaging brief",
+                  "text": "Packaging design for Russian Bread.",
+                  "images": []
+                },
+                {
+                  "title": "Pack design",
+                  "text": "The front of the pack and the relationship between the name and the product.",
+                  "images": []
+                },
+                {
+                  "title": "Pack details",
+                  "text": "Typography and product information at reading size.",
+                  "images": []
+                }
+              ],
+              "showArtworkPreviews": false,
+              "coverPosition": "center"
+            },
+            {
+              "name": "4Fresh",
+              "number": "003",
+              "tone": "dark",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "[Client name]"
+                },
+                {
+                  "label": "brand",
+                  "text": "4Fresh"
+                }
+              ],
+              "cover": [],
+              "sections": [
+                {
+                  "title": "Packaging brief",
+                  "text": "",
+                  "images": []
+                },
+                {
+                  "title": "Pack design",
+                  "text": "",
+                  "images": []
+                },
+                {
+                  "title": "Pack details",
+                  "text": "",
+                  "images": []
+                }
+              ],
+              "showArtworkPreviews": false,
+              "coverPosition": "center"
+            },
+            {
+              "name": "Ясно Солнышко",
+              "number": "004",
+              "tone": "light",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "[Client name]"
+                },
+                {
+                  "label": "brand",
+                  "text": "Ясно Солнышко"
+                }
+              ],
+              "cover": [],
+              "sections": [
+                {
+                  "title": "Packaging brief",
+                  "text": "",
+                  "images": []
+                },
+                {
+                  "title": "Pack design",
+                  "text": "",
+                  "images": []
+                },
+                {
+                  "title": "Pack details",
+                  "text": "",
+                  "images": []
+                }
+              ],
+              "showArtworkPreviews": false,
+              "coverPosition": "center"
+            }
+          ]
+        },
+        {
+          "kind": "logos",
+          "anchor": "logos",
+          "label": "Logos",
+          "title": "Logos",
+          "logos": [
+            {
+              "id": "001",
+              "description": "Food wordmark with an illustrated takeaway carton",
+              "image": "/portfolio/logos/001.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "002",
+              "description": "Three interlocking loops inside a circle",
+              "image": "/portfolio/logos/002.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "004",
+              "description": "Flame cut into an angular monogram",
+              "image": "/portfolio/logos/004.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "005",
+              "client": "Indivo",
+              "description": "Indivo wordmark on a tilted label",
+              "image": "/portfolio/logos/005.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "006",
+              "description": "Folded M monogram",
+              "image": "/portfolio/logos/006.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "007",
+              "description": "Skull with a fan of pins",
+              "image": "/portfolio/logos/007.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "008",
+              "description": "Flowing calligraphic wordmark",
+              "image": "/portfolio/logos/008.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "010",
+              "description": "Linked rectangular outlines",
+              "image": "/portfolio/logos/010.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "015",
+              "description": "Three notched lines in a square",
+              "image": "/portfolio/logos/015.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "016",
+              "description": "Lowercase n with an outlined shadow",
+              "image": "/portfolio/logos/016.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "018",
+              "client": "PropellerAds",
+              "brand": "NOTIX",
+              "description": "Notix wordmark",
+              "image": "/portfolio/logos/018.webp",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "020",
+              "description": "Rounded square with folded horizontal lines",
+              "image": "/portfolio/logos/020.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "021",
+              "description": "Geometric N drawn in a square",
+              "image": "/portfolio/logos/021.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "022",
+              "description": "Five-pointed star made of crossing bars",
+              "image": "/portfolio/logos/022.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "023",
+              "description": "Four-armed globe made of rounded tiles",
+              "image": "/portfolio/logos/023.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "024",
+              "description": "Rippled diamond lattice",
+              "image": "/portfolio/logos/024.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "025",
+              "description": "Triangle of graduated dots",
+              "image": "/portfolio/logos/025.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "026",
+              "description": "Triangle made of smaller triangles",
+              "image": "/portfolio/logos/026.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "027",
+              "description": "Stepped silhouette made of rounded bars",
+              "image": "/portfolio/logos/027.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "028",
+              "description": "Mountain of diagonal strokes and dots",
+              "image": "/portfolio/logos/028.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "029",
+              "description": "Square of branching forms and dots",
+              "image": "/portfolio/logos/029.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "030",
+              "description": "Circular cluster of branching forms and dots",
+              "image": "/portfolio/logos/030.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "034",
+              "description": "Rounded cluster of irregular branches and dots",
+              "image": "/portfolio/logos/034.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "040",
+              "description": "Concentric circular spiral",
+              "image": "/portfolio/logos/040.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "041",
+              "description": "Three-bladed propeller inside a circle",
+              "image": "/portfolio/logos/041.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "043",
+              "description": "Diamond enclosing a geometric flower",
+              "image": "/portfolio/logos/043.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "044",
+              "description": "Three intersecting geometric stemmed glasses",
+              "image": "/portfolio/logos/044.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "045",
+              "description": "Stemmed glass drawn with overlapping curves",
+              "image": "/portfolio/logos/045.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "046",
+              "description": "Starburst inside a double octagon",
+              "image": "/portfolio/logos/046.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "047",
+              "description": "Circular emblem with twelve forked rays",
+              "image": "/portfolio/logos/047.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "048",
+              "description": "Layered S-shaped stripes",
+              "image": "/portfolio/logos/048.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "049",
+              "description": "Two linked rounded loops",
+              "image": "/portfolio/logos/049.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "050",
+              "description": "Continuous angular monogram with rounded corners",
+              "image": "/portfolio/logos/050.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "052",
+              "description": "Ring framed by four inward-curving stars",
+              "image": "/portfolio/logos/052.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "053",
+              "description": "Faceted geometric C monogram",
+              "image": "/portfolio/logos/053.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-i-01",
+              "client": "Korsa",
+              "description": "Korsa compass monogram",
+              "image": "/portfolio/logos/behance-i-01.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-i-02",
+              "description": "Flaming skull in profile",
+              "image": "/portfolio/logos/behance-i-02.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-i-03",
+              "description": "Gridded geometric wordmark",
+              "image": "/portfolio/logos/behance-i-03.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-i-04",
+              "client": "Yuta",
+              "description": "Yuta machinery emblem",
+              "image": "/portfolio/logos/behance-i-04.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-i-05",
+              "client": "Orlandina",
+              "description": "Orlandina ornamental wordmark",
+              "image": "/portfolio/logos/behance-i-05.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-i-06",
+              "client": "Yuta",
+              "description": "Yuta electrical supplies wordmark",
+              "image": "/portfolio/logos/behance-i-06.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-i-09",
+              "client": "Gektar Landshaft",
+              "description": "A branching tree crowns the two-line wordmark.",
+              "image": "/portfolio/logos/behance-i-09.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-i-10",
+              "client": "Millab",
+              "description": "A stepped wordmark built from bold vertical strokes.",
+              "image": "/portfolio/logos/behance-i-10.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-ii-01",
+              "description": "Blue tower monogram",
+              "image": "/portfolio/logos/behance-ii-01.webp",
+              "brand": "",
+              "studio": "",
+              "client": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-ii-02",
+              "client": "Sibiryak",
+              "description": "Sibiryak bear emblem",
+              "image": "/portfolio/logos/behance-ii-02.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-ii-03",
+              "client": "Kap Kan Records",
+              "description": "A red trap with interlocking, jagged teeth.",
+              "image": "/portfolio/logos/behance-ii-03.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-ii-04",
+              "client": "Ace Target Consulting Group",
+              "description": "Overlapping initials combine in a multicolour monogram.",
+              "image": "/portfolio/logos/behance-ii-04.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-ii-05",
+              "client": "Reunity",
+              "description": "Curved ribbons in warm colours form an open emblem.",
+              "image": "/portfolio/logos/behance-ii-05.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iii-01",
+              "client": "Greatiful.com",
+              "description": "A small crown tilts above an italic wordmark.",
+              "image": "/portfolio/logos/behance-iii-01.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iii-02",
+              "client": "Technonicol",
+              "brand": "Enviro",
+              "studio": "Studio Dezzza",
+              "description": "A rounded lowercase wordmark with a compact secondary line.",
+              "showBuyButton": false,
+              "image": "/portfolio/logos/behance-iii-02.webp",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark"
+            },
+            {
+              "id": "behance-iii-03",
+              "client": "Demark",
+              "description": "A rounded wordmark with twin dots above the central letter.",
+              "image": "/portfolio/logos/behance-iii-03.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iii-06",
+              "client": "Karelia 100% Natural",
+              "description": "Angular lettering sits inside a rounded rectangular stamp.",
+              "image": "/portfolio/logos/behance-iii-06.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iii-08",
+              "client": "Pearlkid",
+              "description": "A circular symbol pairs with a slanted geometric wordmark.",
+              "image": "/portfolio/logos/behance-iii-08.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "tone": "dark",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iv-02",
+              "client": "Dehtochema",
+              "description": "Parallel lines coil into a lowercase monogram.",
+              "tone": "light",
+              "image": "/portfolio/logos/behance-iv-02.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iv-04",
+              "client": "NevaMetallPosuda",
+              "brand": "NMP",
+              "studio": "Jekyll & Hyde",
+              "description": "A stack of cookware silhouettes sits above the NMP initials.",
+              "tone": "light",
+              "image": "/portfolio/logos/behance-iv-04.webp",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iv-06",
+              "client": "SGB paper mill",
+              "description": "A circular form and a curling shape suggest a roll of paper.",
+              "tone": "light",
+              "image": "/portfolio/logos/behance-iv-06.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iv-07",
+              "client": "MicMak",
+              "description": "A single looping line accompanies the Open Mic Mak lettering.",
+              "tone": "light",
+              "image": "/portfolio/logos/behance-iv-07.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iv-08",
+              "client": "The Hub TLV",
+              "description": "The letters form the faces of a cube.",
+              "tone": "light",
+              "image": "/portfolio/logos/behance-iv-08.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iv-09",
+              "client": "Acorn",
+              "description": "A patterned acorn sits above a widely spaced wordmark.",
+              "tone": "light",
+              "image": "/portfolio/logos/behance-iv-09.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "showBuyButton": true
+            },
+            {
+              "id": "behance-iv-10",
+              "client": "StroyFort",
+              "description": "Faceted vertical forms create a symmetrical geometric mark.",
+              "tone": "light",
+              "image": "/portfolio/logos/behance-iv-10.webp",
+              "brand": "",
+              "studio": "",
+              "mockups": [],
+              "blackSrc": "",
+              "whiteSrc": "",
+              "showBuyButton": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/exhibitions/art-of-being-alone",
+      "label": "ART OF BEING ALONE",
+      "title": "ART OF BEING ALONE | Olga Feldman",
+      "description": "Art of Being Alone, an exhibition in Jerusalem from 29 September to 14 October 2026.",
+      "menu": false,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "exhibition",
+          "back": "← BACK TO EXHIBITIONS",
+          "title": "ART OF BEING ALONE",
+          "dates": "29 September – 14 October 2026",
+          "location": "TaLis Gallery, Jerusalem, Israel",
+          "curator": "Kate Finkelstein",
+          "cover": "/src/images/exhibitions/art-of-being-alone/cover.png",
+          "alt": "Art of Being Alone exhibition cover",
+          "body": "How long does it take to be alone with a picture? At first the eye looks for a place to settle. It follows a line, loses its way, then finds the same line again.\n\nIn that small interval, looking becomes a private activity. A shape that felt still a moment ago begins to shift. The invitation is simply to stay a little longer and see what changes.",
+          "gallery": [
+            "/src/images/exhibitions/art-of-being-alone/DSC_8888.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9115.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9119.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9121.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9128.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9144.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9163-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9174-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9176-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9192-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9198-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9213-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9230-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9240-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9250-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9267-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9268-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9286-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9290-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9292-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9323-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9325-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9343-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9353-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9440-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9502-2.webp",
+            "/src/images/exhibitions/art-of-being-alone/DSC_9547-2.webp"
+          ],
+          "credit": "Photo by Mikhail Korotkóv"
+        }
+      ]
+    },
+    {
+      "path": "/projects/twisters",
+      "label": "TWISTERS",
+      "title": "Twisters | Olga Feldman",
+      "description": "Monochrome project 'Twisters' by Olga Feldman.",
+      "menu": false,
+      "dark": true,
+      "sections": [
+        {
+          "kind": "project",
+          "back": "← BACK TO PROJECTS",
+          "title": "TWISTERS",
+          "metadata": "2017-2021 | 3D, Digital Art, Video Art",
+          "body": "TTWISTERS is an original series of abstract monochrome animated artworks.\n\nIt is a visual project about inconstant and changeable human nature, and about different ways people may react to something that doesn’t fit their expectations. Based on a wordplay when the word «twist» can have several meanings. Each portrait represents an anthropomorphic torso contained of thousand layers, which became visible only when it twists: reacts to circumstances out of the frame.\n\nOnce I’ve come to a dialogue, people were talking about silence, absence and lack of social presence.\n\n«Why don’t you talk to people anymore?», one asked.\n\n«Because I say something and people twist», said the other after a brief pause.\n\nThe project dedicated to those who keeps silence.\n\nTWISTERS contains 9 monochromatic sets. Each set contains one animation in mp4 format and 2 still keyframes. The animation has no sound. Each set represents a state of a human personality reaction."
+        },
+        {
+          "kind": "works",
+          "title": "",
+          "works": [
+            {
+              "title": "Twisters I set of 9",
+              "description": "Twisters I set of 9",
+              "images": [
+                "/src/media/twisters/Twisters-I_all-9.mp4"
+              ]
+            },
+            {
+              "title": "Twister I-1. Bipolar",
+              "description": "Twister I-1. Bipolar",
+              "images": [
+                "/src/media/twisters/TWISTERS I-1 Anxiety.mp4",
+                "/src/images/projects/twisters/Twister-I-1_STILL-2_.jpg",
+                "/src/images/projects/twisters/Twister-I-1_STILL-3_.jpg"
+              ]
+            },
+            {
+              "title": "Twister I-2. Anxiety",
+              "description": "Twister I-2. Anxiety",
+              "images": [
+                "/src/media/twisters/TWISTERS I-2 Bipolar.mp4",
+                "/src/images/projects/twisters/Twister-I-2_2500_1.jpg",
+                "/src/images/projects/twisters/Twister-I-2_2500_2.jpg"
+              ]
+            },
+            {
+              "title": "Twister I-3. White Noise",
+              "description": "Twister I-3. White Noise",
+              "images": [
+                "/src/media/twisters/TWISTERS I-3 WhiteNoise.mp4",
+                "/src/images/projects/twisters/Twisters_I-3-27_2500.jpg",
+                "/src/images/projects/twisters/Twisters_I-3-31_2500.jpg"
+              ]
+            },
+            {
+              "title": "Twister I-4. Blackness",
+              "description": "Twister I-4. Blackness",
+              "images": [
+                "/src/media/twisters/TWISTERS I-4 Blackness.mp4",
+                "/src/images/projects/twisters/TI-4_STILL_2500.jpg",
+                "/src/images/projects/twisters/TI-4_STILL2_2500.jpg"
+              ]
+            },
+            {
+              "title": "Twister I-5. Glitch",
+              "description": "Twister I-5. Glitch",
+              "images": [
+                "/src/media/twisters/TWISTERS I-5 Glitch.mp4",
+                "/src/images/projects/twisters/T-I-5_STILL1_2500.jpg",
+                "/src/images/projects/twisters/T-I-5_STILL2_2500.jpg"
+              ]
+            },
+            {
+              "title": "Twister I-6. Letters",
+              "description": "Twister I-6. Letters",
+              "images": [
+                "/src/media/twisters/TWISTERS I-6 Letters.mp4",
+                "/src/images/projects/twisters/Twisters_I-6_STILL2_2500.jpg",
+                "/src/images/projects/twisters/Twisters_I-6_STILL1_2500.jpg"
+              ]
+            },
+            {
+              "title": "Twister I-7. Betrayal",
+              "description": "Twister I-7. Betrayal",
+              "images": [
+                "/src/media/twisters/TWISTERS I-7 Betrayal.mp4",
+                "/src/images/projects/twisters/Twisters-I-7_Betrayal-4_2500.jpg",
+                "/src/images/projects/twisters/Twisters-I-7_Betrayal-2_2500.jpg"
+              ]
+            },
+            {
+              "title": "Twister I-8. Simulacrum",
+              "description": "Twister I-8. Simulacrum",
+              "images": [
+                "/src/media/twisters/TWISTERS I-8 Simulacrum.mp4",
+                "/src/images/projects/twisters/T_1-8_Still029_3000.jpg",
+                "/src/images/projects/twisters/T_1-8_Still074_3000.jpg"
+              ]
+            },
+            {
+              "title": "Twister I-9. Arrogance",
+              "description": "Twister I-9. Arrogance",
+              "images": [
+                "/src/media/twisters/TWISTERS I-9_Arrogance.mp4",
+                "/src/images/projects/twisters/T_1-9_Stills_3000_74.jpg",
+                "/src/images/projects/twisters/T_1-9_Stills_3000_86.jpg"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/exhibitions/hikli",
+      "label": "HIKLI",
+      "title": "Hikli | Olga Feldman",
+      "description": "Visual series 'Hikli' by Olga Feldman.",
+      "menu": false,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "exhibition",
+          "back": "← BACK TO EXHIBITIONS",
+          "title": "HIKLI",
+          "dates": "2012",
+          "location": "Tyumen, Russia",
+          "curator": "",
+          "cover": "/src/images/exhibitions/hikli/hikli_poster.jpg",
+          "alt": "",
+          "body": "A group exhibition examining transitional spaces and moments of transformation through minimalist photography and installation.",
+          "gallery": [
+            "/src/images/exhibitions/hikli/hikli04.jpg",
+            "/src/images/exhibitions/hikli/hikli03.jpg",
+            "/src/images/exhibitions/hikli/hikli02.jpg",
+            "/src/images/exhibitions/hikli/hikli05.jpg",
+            "/src/images/exhibitions/hikli/hikli06.jpg",
+            "/src/images/exhibitions/hikli/hikli07.jpg",
+            "/src/images/exhibitions/hikli/hikli08.jpg",
+            "/src/images/exhibitions/hikli/hikli09.jpg"
+          ],
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "path": "/exhibitions/shelter",
+      "label": "SHELTER",
+      "title": "Shelter | Olga Feldman",
+      "description": "Project 'Shelter' by Olga Feldman.",
+      "menu": false,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "exhibition",
+          "back": "← BACK TO EXHIBITIONS",
+          "title": "SHELTER",
+          "dates": "2024",
+          "location": "Akko, Israel",
+          "curator": "Vera Gailis",
+          "cover": "/src/images/exhibitions/shelter/ShelterExhibition_Poster.jpeg",
+          "alt": "",
+          "body": "The \"Shelter Exhibition\" in Akko, Israel, refers to the MiklatArt Project by Vera Gailis, a community art initiative turning public bomb shelters into vibrant, hopeful art spaces with murals by local artists and residents, transforming scary places into points of connection and beauty during challenging times, with a specific project opening in Acre (Akko) in July 2024 as a \"community laboratory\" for the project.",
+          "gallery": [
+            "/src/images/exhibitions/shelter/ShelterExhibition03.jpg",
+            "/src/images/exhibitions/shelter/ShelterExhibition02.jpg"
+          ],
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "path": "/projects/frequencies",
+      "label": "FREQUENCIES",
+      "title": "Frequencies | Olga Feldman",
+      "description": "Monochrome artwork from the 'Frequencies' series.",
+      "menu": false,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "project",
+          "back": "← BACK TO PROJECTS",
+          "title": "FREQUENCIES",
+          "metadata": "∞ | Acrylic on canvas",
+          "body": "This series is an example of algorithmic, generative perception of reality. Monochrome paintings \"Frequencies\" was created in attempts to display simple concepts and sensations using traditional graphic techniques and materials: high contrast match of white acrylic and black canvas. Minimizing the number of expressive methods helped to build a surface as an optical illusion, referring in this series to the principles of the wave theory of light and electromagnetic oscillations.\n\n## ARTIST STATEMENT\n\nI see waves.\n\nI see waves everywhere.\n\nI'm fascinated by the fact that all this reality can be described mathematically by wave equations.\n\nColours, sounds and movements are waves.\n\nForms and their elements are waves.\n\nThe movement of leaves on a tree branch is a repeating fractal wave.\n\nA change of mood is a wave, and human emotions can be described as a constantly moving wave cluster of one's mind. \"Black\" and \"white\" days of life are no more than waves of interference changing each other. Moving waves that consist of an uncountable amount of tiny possibilities, a giant point cloud beating and vibing amidst the silence, creating the universe itself.\n\nAnd we are part of this storm."
+        },
+        {
+          "kind": "works",
+          "title": "",
+          "works": [
+            {
+              "title": "004. As Above So Below.",
+              "description": "50cm. Acrylic on canvas. 2017",
+              "images": [
+                "/src/images/projects/frequencies/004_OlgaFeldman_AsAboveSoBelow.jpg"
+              ]
+            },
+            {
+              "title": "007. Seconds (Time).",
+              "description": "50cm. Acrylic on canvas. 2017.",
+              "images": [
+                "/src/images/projects/frequencies/007_OlgaFeldman_Seconds-Time.jpg",
+                "/src/images/projects/frequencies/007_OlgaFeldman_Seconds-Time02.jpg",
+                "/src/images/projects/frequencies/007_OlgaFeldman_Seconds-Time03.jpg",
+                "/src/images/projects/frequencies/007_OlgaFeldman_Seconds-Time04.jpg",
+                "/src/images/projects/frequencies/007_OlgaFeldman_Seconds-Time05.jpg"
+              ]
+            },
+            {
+              "title": "008. Mount Fuji.",
+              "description": "50cm. Acrylic on canvas. 2017.",
+              "images": [
+                "/src/images/projects/frequencies/008_OlgaFeldman_MountFuji.jpg"
+              ]
+            },
+            {
+              "title": "009. Distant Shores.",
+              "description": "50cm. Acrylic on canvas. 2017.",
+              "images": [
+                "/src/images/projects/frequencies/009_OlgaFeldman_DistantShores.jpg"
+              ]
+            },
+            {
+              "title": "010. Direction.",
+              "description": "50cm. Acrylic on canvas. 2017.",
+              "images": [
+                "/src/images/projects/frequencies/010_OlgaFeldman_Direction.jpg"
+              ]
+            },
+            {
+              "title": "013. Balance",
+              "description": "50cm. Acrylic on canvas. 2017.",
+              "images": [
+                "/src/images/projects/frequencies/013_OlgaFeldman_Balance.jpg"
+              ]
+            },
+            {
+              "title": "014. Fault",
+              "description": "60cm. Acrylic on canvas. 2021.",
+              "images": [
+                "/src/images/projects/frequencies/014_OlgaFeldman_Fault.jpg"
+              ]
+            },
+            {
+              "title": "015. Waterfalls",
+              "description": "50cm. Acrylic on canvas. 2017.",
+              "images": [
+                "/src/images/projects/frequencies/015_OlgaFeldman_Waterfalls.jpg"
+              ]
+            },
+            {
+              "title": "016. Liberty",
+              "description": "50cm. Acrylic on canvas. 2022",
+              "images": [
+                "/src/images/projects/frequencies/016_OlgaFeldman_Libertad.jpg"
+              ]
+            },
+            {
+              "title": "018. Clif I",
+              "description": "50cm. Acrylic on canvas. 2022",
+              "images": [
+                "/src/images/projects/frequencies/018_OlgaFeldman_CLIFF-I.jpg"
+              ]
+            },
+            {
+              "title": "019. Cliff II",
+              "description": "50cm. Acrylic on canvas. 2022.",
+              "images": [
+                "/src/images/projects/frequencies/019_OlgaFeldman_CLIFF-II.jpg"
+              ]
+            },
+            {
+              "title": "024. Kusama Tribute",
+              "description": "40x40 cm. Acrylic on canvas. 2023",
+              "images": [
+                "/src/images/projects/frequencies/024_OlgaFeldman_KusamaTribute.jpg"
+              ]
+            },
+            {
+              "title": "025. The Word",
+              "description": "40x40 cm. Acrylic on canvas. 2023",
+              "images": [
+                "/src/images/projects/frequencies/025_OlgaFeldman_InTheBeginning.jpg"
+              ]
+            },
+            {
+              "title": "026. Emotional Landscapes",
+              "description": "60x60 cm. Acrylic on canvas. 2024.",
+              "images": [
+                "/src/images/projects/frequencies/026_OlgaFeldman_EmotionalLandscapes.jpg"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/projects/anatomy",
+      "label": "AN ATOMY",
+      "title": "AnAtomy | Olga Feldman",
+      "description": "Visual project 'AnAtomy' by Olga Feldman.",
+      "menu": false,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "project",
+          "back": "← BACK TO PROJECTS",
+          "title": "AN ATOMY",
+          "metadata": "2022 | Photography, Digital Art, Vector Art",
+          "body": "An_atomy explores the possibility of conveying subtle human emotions through digital vector graphics, using hand gestures as its primary subject. Reduced to minimal line structures, the hands become a language of tension, vulnerability, and silent communication, where meaning emerges through precision, restraint, and rhythm rather than expression. All the series based on photos made by the artist."
+        },
+        {
+          "kind": "works",
+          "title": "",
+          "works": [
+            {
+              "title": "01. Gift",
+              "description": "",
+              "images": [
+                "/src/images/projects/an-atomy/01_AnAtomyFull_2022.jpg"
+              ]
+            },
+            {
+              "title": "02. You",
+              "description": "",
+              "images": [
+                "/src/images/projects/an-atomy/02_AnAtomyFull_2022.jpg"
+              ]
+            },
+            {
+              "title": "03. Love",
+              "description": "",
+              "images": [
+                "/src/images/projects/an-atomy/03_AnAtomyFull_2022.jpg"
+              ]
+            },
+            {
+              "title": "04. Mom",
+              "description": "",
+              "images": [
+                "/src/images/projects/an-atomy/04_AnAtomyFull_2022.jpg"
+              ]
+            },
+            {
+              "title": "05. Stop",
+              "description": "",
+              "images": [
+                "/src/images/projects/an-atomy/05_AnAtomyFull_2022.jpg"
+              ]
+            },
+            {
+              "title": "06. Dying",
+              "description": "",
+              "images": [
+                "/src/images/projects/an-atomy/06_AnAtomyFull_2022.jpg"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/projects/oneofakind",
+      "label": "ONE OF A KIND",
+      "title": "One Of A Kind | Olga Feldman",
+      "description": "Unique artworks from 'One Of A Kind' series.",
+      "menu": false,
+      "dark": true,
+      "sections": [
+        {
+          "kind": "project",
+          "back": "← BACK TO PROJECTS",
+          "title": "ONE OF A KIND",
+          "metadata": "2025 | Digital Art, AI, Vector Art",
+          "body": "\"One of a Kind\" explores the illusion of individuality: the fragile belief that we are singular in form and essence.\n\nThe series presents abstract, living shapes that hover between randomness and recognition, as if each were a fleeting signal, a momentary birth of a familiar form emerging from a repetitive pattern of radio waves. The works balance between precision and glitch, between the moment of emergence and disappearance. Within their restrained geometry lies a quiet irony: every form claims uniqueness, yet all return to the same rhythm, an echo, endlessly looping through variations of one code. Universe has a structure, and we are part of it.\n\nThough the series consists of multiple digital drawings, their origin is neither purely manual nor entirely artificial. Each image begins as a generative sketch, an algorithmic whisper refined and redrawn by hand into vector form. The process mirrors the concept itself: individuality born from repetition, the human refined through the artificial, and the artificial softened by human touch."
+        },
+        {
+          "kind": "works",
+          "title": "",
+          "works": [
+            {
+              "title": "Cat 01",
+              "description": "",
+              "images": [
+                "/src/images/projects/one-of-a-kind/artwork-01.png"
+              ]
+            },
+            {
+              "title": "Male 02",
+              "description": "",
+              "images": [
+                "/src/images/projects/one-of-a-kind/artwork-02.png"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/exhibitions/parting",
+      "label": "PARTING: stories of grief and letting go",
+      "title": "Parting: stories of grief and letting go | Olga Feldman",
+      "description": "Monochrome exploration in 'Parting' project.",
+      "menu": false,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "exhibition",
+          "back": "← BACK TO EXHIBITIONS",
+          "title": "PARTING: stories of grief and letting go",
+          "dates": "2024",
+          "location": "Tel Aviv, Israel",
+          "curator": "",
+          "cover": "/src/images/exhibitions/grieving/parting_poster.jpg",
+          "alt": "",
+          "body": "A powerful group exhibition examining loss, memory, and the process of letting go through stark black and white imagery.",
+          "gallery": [],
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "path": "/projects/women",
+      "label": "WOMEN",
+      "title": "Women | Olga Feldman",
+      "description": "The 'Women' series by Olga Feldman.",
+      "menu": false,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "project",
+          "back": "← BACK TO PROJECTS",
+          "title": "WOMEN",
+          "metadata": "2010-2014 | Digital Art, Vector Art",
+          "body": "Research on emotional instability, fragility, loss and growth."
+        },
+        {
+          "kind": "works",
+          "title": "",
+          "works": [
+            {
+              "title": "Banshee",
+              "description": "\"Banshee\" is a mythological creature of Irish culture. <br> Described as a female spirit with long hair and grey cloak, Banshee heralds death of a family member or warns someone of deadly circumstances. While Banshee is silent, you’re safe. That is what folklore tells us. <br>As all the others, this one feels and knows everything. Her messed, enormously long hair is electrically charged, receiving frequencies of every human thought. Her body consists of millions quantum-size particles making her almost weightless. But even when she tries to speak, she remains unheard and unseen. Rejected. All she can do is float in a middle of darkness, all by herself, watching you. This Banshee is an embodiment of silence which precedes a future transformation. ",
+              "images": [
+                "/src/images/projects/women/OlgaFeldman_Banshee.png"
+              ]
+            },
+            {
+              "title": "Ms. You",
+              "description": "We're no more than mere radio waves wandering in black space, repeatedly shaping out forms and paths that may suddenly, accidentally, unexpectedly contain someone else. And after while, illusion disappears leaving empty shapes that we’re trying to refill. Ms.You reflects the idea of individuals as carriers of distinct frequencies. Through meaningful encounters, these frequencies begin to shape an image of the other. Even after the object has disappeared, the form remains as a hollow structure sustained by memory. Absence itself can be shaped, held, and preserved from within.",
+              "images": [
+                "/src/images/projects/women/OlgaFeldman_MsYou.png"
+              ]
+            },
+            {
+              "title": "L",
+              "description": "”L” depicts a woman in love, reaching toward her dream at the moment it is finally attained. As she moves closer, her body dissolves into countless particles, becoming a surrounding presence, like air itself, merging with the object of her desire.",
+              "images": [
+                "/src/images/projects/women/OlgaFeldman_L2.jpg"
+              ]
+            },
+            {
+              "title": "Black Light",
+              "description": "",
+              "images": [
+                "/src/images/projects/women/OlgaFeldman_BlackLight.jpg"
+              ]
+            },
+            {
+              "title": "Cosmodiva",
+              "description": "",
+              "images": [
+                "/src/images/projects/women/OlgaFeldman_Cosmodiva.jpg"
+              ]
+            },
+            {
+              "title": "Redevil",
+              "description": "",
+              "images": [
+                "/src/images/projects/women/OlgaFeldman_Redevil.jpg"
+              ]
+            },
+            {
+              "title": "Rainbow",
+              "description": "",
+              "images": [
+                "/src/images/projects/women/OlgaFeldman_Rainbow.jpg"
+              ]
+            },
+            {
+              "title": "Spectra",
+              "description": "",
+              "images": [
+                "/src/images/projects/women/OlgaFeldman_Spectra02.jpg",
+                "/src/images/projects/women/OlgaFeldman_Spectra01.jpg"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/projects/variousart",
+      "label": "VARIOUS ART",
+      "title": "Various Art | Olga Feldman",
+      "description": "Various monochrome artworks by Olga Feldman.",
+      "menu": false,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "project",
+          "back": "← BACK TO PROJECTS",
+          "title": "VARIOUS ART",
+          "metadata": "∞ | Digital Art, Vector Art, 3D Art, Video Art",
+          "body": "A collection of various artworks exploring different techniques, mediums, and conceptual approaches. This diverse body of work represents experimental pieces, and explorations outside of the main series."
+        },
+        {
+          "kind": "works",
+          "title": "",
+          "works": [
+            {
+              "title": "Clonic I",
+              "description": "",
+              "images": [
+                "/src/images/projects/various-art/OlgaFeldman_ClonikI.png"
+              ]
+            },
+            {
+              "title": "Armour",
+              "description": "",
+              "images": [
+                "/src/images/projects/various-art/OlgaFeldman_Armour.jpg"
+              ]
+            },
+            {
+              "title": "Vangogh Generative",
+              "description": "",
+              "images": [
+                "/src/images/projects/various-art/OlgaFeldman_Vangogh_color.jpg"
+              ]
+            },
+            {
+              "title": "Josephine",
+              "description": "",
+              "images": [
+                "/src/images/projects/various-art/OlgaFeldman_Josephine.jpg"
+              ]
+            },
+            {
+              "title": "Red Bowie",
+              "description": "",
+              "images": [
+                "/src/images/projects/various-art/OlgaFeldman_Bowie2_red.jpg"
+              ]
+            },
+            {
+              "title": "Clonik II",
+              "description": "",
+              "images": [
+                "/src/images/projects/various-art/OlgaFeldman_ClonikII.jpg"
+              ]
+            },
+            {
+              "title": "Desease",
+              "description": "",
+              "images": [
+                "/src/images/projects/various-art/OlgaFeldman_Desease.png"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/projects/talkingmouse",
+      "label": "DECONSTRUCTION OF THE TALKING MOUSE",
+      "title": "Decomposition of the Talking Mouse | Olga Feldman",
+      "description": "Reaearch on humans and mice",
+      "menu": false,
+      "dark": true,
+      "sections": [
+        {
+          "kind": "project",
+          "back": "← BACK TO PROJECTS",
+          "title": "DECONSTRUCTION OF THE TALKING MOUSE",
+          "metadata": "2009-2013 | Digital Art",
+          "body": "It was an accident. It wasn’t an accident.\n\nI came back home late at night. Exhausted. Empty. Desperate. Children has already slept. I was alone, overstressed and shattered. I turned on the computer and opened one of my art. So bright, full of details and colors. Razzle red. Deep yellow. Misty violent. All at once. I felt sick. Selected the shapes. Switched to monochrome mode. Still, that wasn’t enough. Different shades of black (of white?) irritated me. I selected the shapes again and deleted all the color fills. Now it was what I needed. Silence. Quietness. Serenity. Ghost of an art. In other words, that was a start of depression."
+        },
+        {
+          "kind": "works",
+          "title": "",
+          "works": [
+            {
+              "title": "Red Mouse",
+              "description": "Initial artwork depicting the Talking Mouse. 2009",
+              "images": [
+                "/src/images/projects/talkingmouse/OlgaFeldman_Mouse_red.webp"
+              ]
+            },
+            {
+              "title": "Blank Mouse",
+              "description": "Talking Mouse, blank edition. 2013",
+              "images": [
+                "/src/images/projects/talkingmouse/OlgaFeldman_Mouse_Blank.webp"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/design-system",
+      "label": "Design system",
+      "title": "Design system | Olga Feldman",
+      "description": "Typography, layouts, components and interactive dot patterns for Olga Feldman’s art website and design portfolio.",
+      "menu": false,
+      "dark": false,
+      "brand": "OLGA FELDMAN",
+      "back": "Back to top ↑",
+      "sections": [
+        {
+          "kind": "guide",
+          "variant": "header",
+          "anchor": "introduction",
+          "title": "Design system",
+          "body": "The visual language of Olga Feldman’s art website and commercial portfolio.",
+          "image": "/src/images/projects/frequencies/004_OlgaFeldman_AsAboveSoBelow.jpg",
+          "alt": "Detail from As Above So Below by Olga Feldman"
+        },
+        {
+          "kind": "guide",
+          "variant": "palette",
+          "anchor": "palette",
+          "title": "Colour",
+          "body": "Art pages use black type on white. The commercial portfolio uses light grey on near-black, with brighter links on hover.",
+          "swatches": [
+            {
+              "label": "Art canvas",
+              "colour": "#FFFFFF"
+            },
+            {
+              "label": "Art ink",
+              "colour": "#000000"
+            },
+            {
+              "label": "Portfolio canvas",
+              "colour": "#080808"
+            },
+            {
+              "label": "Project tile",
+              "colour": "#151515"
+            },
+            {
+              "label": "Divider",
+              "colour": "#424242"
+            },
+            {
+              "label": "Muted text",
+              "colour": "#B3B3B3"
+            },
+            {
+              "label": "Portfolio text",
+              "colour": "#DEDEDE"
+            }
+          ]
+        },
+        {
+          "kind": "guide",
+          "variant": "type",
+          "anchor": "type",
+          "title": "Typography",
+          "groups": [
+            {
+              "title": "Headings",
+              "specimens": [
+                {
+                  "role": "display",
+                  "label": "Display",
+                  "usage": "Portfolio name. Scales from 44 to 128 px and fits the bio column on laptops.",
+                  "dark": true,
+                  "sample": "Olga Feldman"
+                },
+                {
+                  "role": "page",
+                  "label": "h2.type-page",
+                  "usage": "Portfolio section titles and art page titles. Uppercase, 1.75 × body.",
+                  "dark": false,
+                  "sample": "Branding projects\nPROJECTS"
+                },
+                {
+                  "role": "subheading",
+                  "label": "Art section",
+                  "usage": "Sections within the artist bio and project texts. 1.375 × body.",
+                  "dark": false,
+                  "sample": "ARTIST STATEMENT"
+                },
+                {
+                  "role": "list",
+                  "label": "List title",
+                  "usage": "Project and exhibition listings. 1.125 × body.",
+                  "dark": false,
+                  "sample": "FREQUENCIES"
+                },
+                {
+                  "role": "artwork",
+                  "label": "Artwork title",
+                  "usage": "Gallery captions and artwork detail overlays. 1.125 × body.",
+                  "dark": false,
+                  "sample": "004. As Above So Below."
+                }
+              ]
+            },
+            {
+              "title": "Reading & credits",
+              "specimens": [
+                {
+                  "role": "lead",
+                  "label": "Introduction",
+                  "usage": "Professional line below the portfolio name. Geologica at 1.125 × body, with 24–32 px of space above.",
+                  "dark": false,
+                  "sample": "brand designer, art director, AI workflow"
+                },
+                {
+                  "role": "body",
+                  "label": "Body & links",
+                  "usage": "Paragraphs, contact details and links. Prose links are underlined.",
+                  "dark": false,
+                  "sample": "Read the [artist bio](/about)."
+                },
+                {
+                  "role": "metadata",
+                  "label": "Metadata",
+                  "usage": "Dates, media, locations, contact labels and artwork descriptions. Body size at 65% opacity.",
+                  "dark": false,
+                  "sample": "2024 | Israel"
+                },
+                {
+                  "role": "cv",
+                  "label": "CV entry",
+                  "usage": "Dates and employers use weight 200, roles use 700. Uses a 16 px base on short laptops.",
+                  "dark": true,
+                  "sample": "2023–present",
+                  "job": "Senior Brand Designer",
+                  "company": "Panda Trading System"
+                }
+              ]
+            },
+            {
+              "title": "Navigation & labels",
+              "specimens": [
+                {
+                  "role": "menu",
+                  "label": "Navigation",
+                  "usage": "Desktop navigation, wordmark and return links on art detail pages.",
+                  "dark": false,
+                  "sample": "Projects"
+                },
+                {
+                  "role": "menu-large",
+                  "label": "Expanded navigation",
+                  "usage": "Menu overlay below 1024 px. 1.375 × body.",
+                  "dark": false,
+                  "sample": "Exhibitions"
+                },
+                {
+                  "role": "menu-small",
+                  "label": "Compact navigation",
+                  "usage": "Return link to the art site and the design-system index. Uses the caption size.",
+                  "dark": false,
+                  "sample": "← Back to art"
+                },
+                {
+                  "role": "label",
+                  "label": "Label",
+                  "usage": "Small headings for Selected CV and Contact.",
+                  "dark": false,
+                  "sample": "Selected CV"
+                },
+                {
+                  "role": "caption",
+                  "label": "Caption",
+                  "usage": "Commercial project tiles. Size is 80% of body, with a 13 px minimum.",
+                  "dark": false,
+                  "sample": "Exploration"
+                },
+                {
+                  "role": "number",
+                  "label": "Index number",
+                  "usage": "Logo card numbers. Caption size with equal-width digits.",
+                  "dark": false,
+                  "sample": "001"
+                }
+              ]
+            }
+          ],
+          "body": "Geologica sets headings, introductions and navigation. Inter sets running text, credits and labels. Body text steps from 16 px on phones to 17 px on tablets, 18 px on laptops and 20 px on wide desktops. Each specimen shows its font settings at this viewport."
+        },
+        {
+          "kind": "guide",
+          "variant": "links",
+          "anchor": "links",
+          "title": "Navigation & links",
+          "body": "The fixed header pairs the circular mark with OLGA FELDMAN on art pages and DESIGN PORTFOLIO on the commercial portfolio. Art menu items open pages. Commercial menu items jump to sections, followed by a compact return link.",
+          "afterword": "Underline links within prose. Art text links fade on hover and menu items reach full opacity. On the dark portfolio, links turn white on hover and keyboard focus. Art and portfolio share a compact menu below 1024 px. From laptop width, section links sit beside the wordmark.",
+          "samples": [
+            {
+              "label": "Art",
+              "text": "PROJECTS",
+              "href": "/projects",
+              "body": "Read the [artist bio](/about)."
+            },
+            {
+              "label": "Portfolio",
+              "text": "← BACK TO ART",
+              "href": "/",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "kind": "guide",
+          "variant": "layout",
+          "anchor": "layout",
+          "title": "Responsive layout",
+          "body": "Use the width of the browser viewport in CSS pixels. Display type scales fluidly. Page and section titles use 1.75 times the responsive body size.",
+          "afterword": "Keep header and content edges aligned. Side gutters grow from 16–24 px on phones to 32 px on tablets, 32–56 px on laptops and 64 px on wide screens. Section spacing scales from 40 to 112 px.",
+          "modes": [
+            {
+              "name": "Mobile",
+              "range": "Below 768 px",
+              "size": "16 px body",
+              "description": "Place the portrait beside the contact details. Stack project tiles. Pair logo cards and gallery thumbnails."
+            },
+            {
+              "name": "Tablet",
+              "range": "768–1023 px",
+              "size": "17 px body",
+              "description": "Pair the intro, use two project columns and three logo columns. Place artwork details beside the lead image."
+            },
+            {
+              "name": "Laptop",
+              "range": "1024–1919 px",
+              "size": "18 px body",
+              "description": "Allocate 56% of the intro grid to the bio and 44% to the portrait after the gap. Keep the name on one line and align the bio to the top. On short laptop windows, tighten spacing and set CV text to 16 px so the phone stays in view. Use three workflow columns and four logo columns. Align art previews, title and date groups, and descriptions in three columns."
+            },
+            {
+              "name": "Wide desktop",
+              "range": "1920 px and up",
+              "size": "20 px body",
+              "description": "Expand the site frame from 1280 to 1696 px. Give the intro text more space and show six logo columns."
+            }
+          ],
+          "diagrams": [
+            {
+              "label": "Split intro"
+            },
+            {
+              "label": "Branding & packaging"
+            },
+            {
+              "label": "AI workflow"
+            },
+            {
+              "label": "Logos"
+            }
+          ]
+        },
+        {
+          "kind": "guide",
+          "variant": "blocks",
+          "anchor": "blocks",
+          "title": "Content blocks",
+          "examples": [
+            {
+              "title": "Art homepage",
+              "body": "A full-bleed slideshow begins below the fixed header. Still images and looping video fill the viewport. Slides advance every five seconds, with a crossfade when motion is enabled."
+            },
+            {
+              "title": "Project & exhibition lists",
+              "body": "Link the whole row to the detail page. Use a 2:1 image preview with the shared corner radius. On hover, enlarge the image within its frame. Group the title with the year and medium or the exhibition dates and location beneath it."
+            },
+            {
+              "title": "Artwork gallery",
+              "body": "Show one work in a square frame, or pair a lead image with detail tiles. Place the title and medium beneath. Selecting a work opens a lightbox with the full image or video."
+            },
+            {
+              "title": "Portfolio intro",
+              "body": "Pair the name, professional line, CV and contact details with a circular portrait. On phones, crop the portrait around the face and place it left of the contact details. From tablet width, show the full portrait alongside the bio."
+            },
+            {
+              "title": "Commercial work",
+              "body": "Order the sections as Branding projects, AI workflow, Packaging and Logos. Keep the tiles at 4:3. Stack them on phones, pair them on tablets, and show the three workflow stages in one row on desktop."
+            },
+            {
+              "title": "Logo cards",
+              "body": "Use the responsive logo grid below the commercial sections. Round the corners with --logo-card-radius (0.625 rem / 10 px). Place the three-digit position at the lower left. Centre the logo at 85% scale and ease it to 100% on hover over 300 ms."
+            },
+            {
+              "title": "CV & contact",
+              "body": "Align dates in a narrow column. Set the role in bold and the company in Inter at weight 200, separated by a space. Keep the email and WhatsApp contact together in the commercial intro."
+            }
+          ],
+          "image": "/src/images/projects/frequencies/004_OlgaFeldman_AsAboveSoBelow.jpg",
+          "workTitle": "004. As Above So Below.",
+          "caption": "50 cm. Acrylic on canvas. 2017.",
+          "cvTitle": "Selected CV",
+          "dates": "2023–present",
+          "job": "Senior Brand Designer",
+          "company": "Panda Trading System"
+        },
+        {
+          "kind": "guide",
+          "variant": "motion",
+          "anchor": "motion",
+          "title": "Dot grid & motion",
+          "body": "Choose a study and move the pointer across the field. On a touch screen, tap to set its centre.",
+          "cloudNote": "The portfolio hero uses Cloud. Its hover radius is 59.8% of the field width, up to 260 px. With dimming enabled, motion and highlights ease from 50% strength at 80 px inside the text block to full strength at 120 px outside. Resting dots keep their brightness.",
+          "maskNote": "The text mask keeps the moving layer at 20% beneath the copy. It reaches full strength 48 px beyond the text block.",
+          "sourceText": "Monochrome studies adapted from the [Panda Hero component catalogue](https://flora-quetzal.cloudvent.net/design-system/components/)."
+        }
+      ],
+      "jumpLabel": "Motion studies ↓"
+    }
+  ]
+}

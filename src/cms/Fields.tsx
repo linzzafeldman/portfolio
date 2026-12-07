@@ -1,0 +1,266 @@
+import type { ReactNode } from 'react';
+import { useT, names } from './i18n';
+import { media } from './assets';
+import { arrayItem } from './Templates';
+
+export type Uploads = Map<string, { file: File; url: string }>;
+type Props = {
+  field: string;
+  value: any;
+  update: (value: any) => void;
+  uploads: Uploads;
+  parent?: string;
+  error: (code: string) => void;
+};
+const mediaFields = ['image', 'cover', 'src', 'mobile', 'blackSrc', 'whiteSrc', 'gallery', 'images'];
+
+export function RowActions({
+  index,
+  length,
+  move,
+  remove,
+  duplicate,
+}: {
+  index: number;
+  length: number;
+  move: (offset: number) => void;
+  remove: () => void;
+  duplicate?: () => void;
+}) {
+  const t = useT();
+  return (
+    <div className="row-actions">
+      <button
+        type="button"
+        disabled={!index}
+        aria-label={t('Поднять', 'Move up')}
+        title={t('Поднять', 'Move up')}
+        onClick={() => move(-1)}
+      >
+        ↑
+      </button>
+      <button
+        type="button"
+        disabled={index + 1 === length}
+        aria-label={t('Опустить', 'Move down')}
+        title={t('Опустить', 'Move down')}
+        onClick={() => move(1)}
+      >
+        ↓
+      </button>
+      {duplicate && (
+        <button type="button" onClick={duplicate}>
+          {t('Копировать', 'Duplicate')}
+        </button>
+      )}
+      <button
+        type="button"
+        onClick={() => {
+          if (confirm(t('Удалить этот элемент из черновика?', 'Remove this item from the draft?')))
+            remove();
+        }}
+      >
+        {t('Удалить', 'Remove')}
+      </button>
+    </div>
+  );
+}
+
+export function Fields(props: Props) {
+  const { field, value, update, parent = '', uploads, error } = props;
+  const t = useT();
+  const label = names[field] ? t(...names[field]) : field;
+  if (Array.isArray(value)) {
+    const replace = (i: number, item: unknown) => update(value.map((v, j) => (j === i ? item : v)));
+    return (
+      <fieldset>
+        <legend>
+          {label} · {value.length}
+        </legend>
+        {value.map((item, i) => (
+          <details key={i} className="nested">
+            <summary>
+              {item?.title ||
+                item?.name ||
+                item?.label ||
+                item?.description ||
+                (typeof item === 'string' && item.split('/').pop()) ||
+                label}{' '}
+              <small>{i + 1}</small>
+            </summary>
+            <RowActions
+              index={i}
+              length={value.length}
+              move={(d) => {
+                const next = value.slice();
+                [next[i], next[i + d]] = [next[i + d], next[i]];
+                update(next);
+              }}
+              remove={() => update(value.filter((_, j) => i !== j))}
+            />
+            <Fields {...props} value={item} update={(v) => replace(i, v)} parent={field} />
+          </details>
+        ))}
+        <button type="button" onClick={() => update([...value, arrayItem(field, parent)])}>
+          + {t('Добавить', 'Add')}
+        </button>
+      </fieldset>
+    );
+  }
+  if (value !== null && typeof value === 'object')
+    return (
+      <>
+        {Object.entries(value)
+          .filter(([k]) => k !== 'kind' && k !== 'id' && k !== 'variant')
+          .map(([k, v]) => (
+            <Fields
+              {...props}
+              key={k}
+              field={k}
+              value={v}
+              parent={field}
+              update={(n) =>
+                update({
+                  ...value,
+                  [k]: n,
+                  ...(k === 'src' && 'alt' in value ? { video: /\.mp4$/i.test(n) } : {}),
+                })
+              }
+            />
+          ))}
+      </>
+    );
+  if (typeof value === 'boolean')
+    return (
+      <label className="check">
+        <input type="checkbox" checked={value} onChange={(e) => update(e.target.checked)} />
+        {label}
+      </label>
+    );
+  if (field === 'tone' || field === 'layout') {
+    const options =
+      field === 'tone'
+        ? [
+            ['light', t('Светлый', 'Light')],
+            ['dark', t('Тёмный', 'Dark')],
+          ]
+        : [
+            ['lead', t('Одна колонка', 'Single column')],
+            ['columns', t('Две колонки', 'Two columns')],
+          ];
+    return (
+      <label>
+        {label}
+        <select value={value} onChange={(e) => update(e.target.value)}>
+          {options.map(([v, l]) => (
+            <option key={v} value={v}>
+              {l}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  }
+  if (mediaFields.includes(field)) {
+    const url = value && (uploads.get(value)?.url || media(value));
+    const allowVideo = field === 'src' || field === 'images';
+    const isVideo = /\.mp4$/i.test(value);
+    return (
+      <div className="media-field">
+        <label>
+          {label}
+          <input
+            type="file"
+            accept={
+              'image/jpeg,image/png,image/webp,image/avif,image/gif' + (allowVideo ? ',video/mp4' : '')
+            }
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              const ext = (
+                {
+                  'image/jpeg': 'jpg',
+                  'image/png': 'png',
+                  'image/webp': 'webp',
+                  'image/gif': 'gif',
+                  'image/avif': 'avif',
+                  'video/mp4': 'mp4',
+                } as Record<string, string>
+              )[file.type];
+              if (!ext || (ext === 'mp4' && !allowVideo) || !file.size || file.size > 25 * 1024 * 1024) {
+                error('file');
+                return;
+              }
+              const path = '/uploads/' + crypto.randomUUID() + '.' + ext;
+              uploads.set(path, { file, url: URL.createObjectURL(file) });
+              update(path);
+            }}
+          />
+        </label>
+        {url && (
+          <div>
+            {isVideo ? (
+              <video src={url} controls preload="metadata" />
+            ) : (
+              <img src={url} alt="" loading="lazy" />
+            )}
+            <button type="button" onClick={() => update('')}>
+              {t('Убрать файл', 'Clear file')}
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
+  let input: ReactNode;
+  if (['description', 'body', 'text', 'summary', 'tools', 'caption'].includes(field))
+    input = (
+      <textarea
+        rows={field === 'body' ? 7 : 3}
+        value={value ?? ''}
+        onChange={(e) => update(e.target.value)}
+      />
+    );
+  else input = <input value={value ?? ''} onChange={(e) => update(e.target.value)} />;
+  if (field === 'body')
+    return (
+      <div>
+        <label>
+          {label}
+          {input}
+          <small>
+            {t(
+              'Пустая строка начинает абзац. Ссылка: [текст](адрес).',
+              'Separate paragraphs with a blank line. Link: [text](address).',
+            )}
+          </small>
+        </label>
+        <label className="text-import">
+          {t('Загрузить текст из файла (.txt, .md)', 'Import text from a file (.txt, .md)')}
+          <input
+            type="file"
+            accept=".txt,.md,text/plain,text/markdown"
+            onChange={async (event) => {
+              const file = event.target.files?.[0];
+              if (!file) return;
+              if (file.size > 512 * 1024 || !/\.(?:md|txt)$/i.test(file.name)) {
+                error('textFile');
+                return;
+              }
+              try {
+                update(await file.text());
+              } catch {
+                error('textFile');
+              }
+            }}
+          />
+        </label>
+      </div>
+    );
+  return (
+    <label>
+      {label}
+      {input}
+    </label>
+  );
+}

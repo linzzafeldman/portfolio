@@ -1,0 +1,141 @@
+import type { Section } from './model';
+
+const picture = { src: '', alt: '', video: false };
+const project = {
+  name: '',
+  number: '001',
+  tone: 'dark',
+  showArtworkPreviews: true,
+  credits: [],
+  cover: [],
+  sections: [],
+};
+export function arrayItem(field: string, parent: string): unknown {
+  switch (field) {
+    case 'samples':
+      return { label: '', text: '', href: '/', body: '' };
+    case 'diagrams':
+      return { label: '' };
+    case 'groups':
+      return { title: '', specimens: [] };
+    case 'specimens':
+      return { role: 'body', label: '', usage: '', sample: '', dark: false };
+    case 'examples':
+      return { title: '', body: '' };
+    case 'swatches':
+      return { label: '', colour: '#ffffff' };
+    case 'modes':
+      return { name: '', range: '', size: '', description: '' };
+    case 'works':
+      return { title: '', description: '', images: [] };
+    case 'items':
+      return { title: '', href: '', image: '', metadata: '', description: '' };
+    case 'slides':
+      return { src: '', mobile: '' };
+    case 'cv':
+      return { dates: '', role: '', company: '' };
+    case 'links':
+      return { label: '', note: '', text: '', href: '' };
+    case 'credits':
+      return { label: '', text: '' };
+    case 'projects':
+      return structuredClone(project);
+    case 'sections':
+      return { title: '', text: '', images: [] };
+    case 'logos':
+      return {
+        id: crypto.randomUUID(),
+        description: '',
+        image: '',
+        client: '',
+        brand: '',
+        studio: '',
+        tone: 'dark',
+        blackSrc: '',
+        whiteSrc: '',
+        mockups: [],
+        showBuyButton: true,
+      };
+    case 'images':
+      return parent === 'works' ? '' : { ...picture };
+    case 'gallery':
+      return '';
+    default:
+      return { ...picture };
+  }
+}
+export function sectionTemplate(kind: Section['kind']): Section {
+  switch (kind) {
+    case 'guide':
+      return {
+        kind,
+        variant: 'links',
+        anchor: 'chapter-' + crypto.randomUUID().slice(0, 6),
+        title: '',
+        body: '',
+        afterword: '',
+        samples: [],
+      };
+    case 'text':
+      return { kind, title: '', body: '', layout: 'columns' };
+    case 'image':
+      return { kind, title: '', image: '', alt: '', caption: '' };
+    case 'project':
+      return { kind, title: '', back: '← BACK TO PROJECTS', metadata: '', body: '' };
+    case 'works':
+      return { kind, title: '', works: [] };
+    case 'index':
+      return { kind, title: '', items: [] };
+    case 'exhibition':
+      return {
+        kind,
+        title: '',
+        back: '← BACK TO EXHIBITIONS',
+        dates: '',
+        location: '',
+        curator: '',
+        cover: '',
+        alt: '',
+        body: '',
+        gallery: [],
+        credit: '',
+      };
+    case 'contact':
+      return { kind, title: '', body: '', linksTitle: 'Links', links: [] };
+    case 'slideshow':
+      return { kind, slides: [] };
+    case 'intro':
+      return {
+        kind,
+        title: '',
+        summary: '',
+        cvTitle: 'CV',
+        cv: [],
+        toolsTitle: 'Tools',
+        tools: '',
+        contactTitle: 'Contact',
+        email: '',
+        phone: '',
+        href: '',
+        note: '',
+        image: '',
+        alt: '',
+      };
+    case 'cases':
+      return {
+        kind,
+        title: '',
+        label: '',
+        anchor: 'section-' + crypto.randomUUID().slice(0, 8),
+        projects: [],
+      };
+    case 'logos':
+      return {
+        kind,
+        title: '',
+        label: '',
+        anchor: 'logos-' + crypto.randomUUID().slice(0, 8),
+        logos: [],
+      };
+  }
+}

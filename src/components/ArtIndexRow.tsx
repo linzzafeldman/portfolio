@@ -1,16 +1,17 @@
 import { pages, type Page } from '../pages';
 
 type ArtIndexRowProps = {
-  id: Page;
+  id: string;
+  href?: string;
   title: string;
   metadata: string;
   description?: string;
   image?: string;
 };
 
-export function ArtIndexRow({ id, title, metadata, description, image }: ArtIndexRowProps) {
+export function ArtIndexRow({ id, href, title, metadata, description, image }: ArtIndexRowProps) {
   return (
-    <a href={pages[id].path} aria-labelledby={id + '-title'}>
+    <a href={href ?? pages[id as Page]?.path} aria-labelledby={id + '-title'}>
       <div className="art-index-preview" aria-hidden="true">
         {image
           ? <img src={image} alt="" loading="lazy" decoding="async" />

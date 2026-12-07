@@ -4,7 +4,7 @@ export type Logo = {
   client?: string;
   brand?: string;
   studio?: string;
-  tone?: 'light';
+  tone?: 'dark' | 'light';
   blackSrc?: string;
   whiteSrc?: string;
   mockups?: { src: string; alt: string }[];

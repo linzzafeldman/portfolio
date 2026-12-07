@@ -1,59 +1,67 @@
-import type { ComponentType } from 'react';
-import { pages, type Page } from './pages';
+import { lazy, Suspense, useLayoutEffect } from 'react';
 import { Navigation } from './components/Navigation';
-import { Home } from './components/Home';
-import { About } from './components/About';
-import { Exhibitions, exhibitions } from './components/Exhibitions';
-import { ArtOfBeingAlone } from './components/ArtOfBeingAlone';
-import { Projects, projects } from './components/Projects';
-import { Contact } from './components/Contact';
+import { Content } from './cms/Content';
+import { type Site, type SitePage } from './cms/model';
 
-import { Twisters } from './components/Twisters';
-import { Hikli } from './components/Hikli';
-import { Shelter } from './components/Shelter';
-import { Frequencies } from './components/Frequencies';
-import { AnAtomy } from './components/AnAtomy';
-import { OneOfAKind } from './components/OneOfAKind';
-import { Parting } from './components/Parting';
-import { Women } from './components/Women';
-import { VariousArt } from './components/VariousArt';
-import { Talkingmouse } from './components/Talkingmouse';
+const DesignSystem = lazy(() => import('./design-system/Guide'));
 
-const components: Record<Page, ComponentType> = {
-  home: Home,
-  about: About,
-  exhibitions: Exhibitions,
-  'art-of-being-alone': ArtOfBeingAlone,
-  projects: Projects,
-  contact: Contact,
-  twisters: Twisters,
-  hikli: Hikli,
-  shelter: Shelter,
-  frequencies: Frequencies,
-  anatomy: AnAtomy,
-  oneofakind: OneOfAKind,
-  parting: Parting,
-  women: Women,
-  variousart: VariousArt,
-  talkingmouse: Talkingmouse,
-};
-
-function detailLink({ id, title }: { id: Page; title: string }) {
-  return { id, label: title, href: pages[id].path };
-}
-
-const mobileSections = {
-  projects: projects.map(detailLink),
-  exhibitions: exhibitions.map(detailLink),
-};
-
-export default function App({ page }: { page: Page }) {
-  const Content = components[page];
+export default function App({ site, page }: { site: Site; page: SitePage }) {
+  const portfolio = page.path === '/portfolio';
+  const links = site.pages
+    .filter((p) => p.menu)
+    .map((p) => ({ id: p.path, href: p.path, label: p.label }));
+  const mobileSections = Object.fromEntries(
+    site.pages.map((p) => [
+      p.path,
+      p.sections.flatMap((s) =>
+        s.kind === 'index'
+          ? s.items.map((item) => ({ id: item.href, href: item.href, label: item.title }))
+          : [],
+      ),
+    ]),
+  );
+  const anchors = page.sections.flatMap((s) =>
+    'anchor' in s && 'label' in s
+      ? [{ id: s.anchor, href: '#' + s.anchor, label: s.label.toUpperCase() }]
+      : [],
+  );
+  const content = page.sections.map((section, i) => <Content key={i} position={i} section={section} />);
+  useLayoutEffect(() => {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, [page.path]);
+  if (page.path === '/design-system')
+    return (
+      <Suspense fallback={null}>
+        <DesignSystem page={page} />
+      </Suspense>
+    );
   return (
-    <div className="min-h-screen bg-white text-black">
-      <Navigation currentPage={page} mobileSections={mobileSections} />
-      <main className="art-page pt-24 pb-16">
-        <Content />
+    <div className={portfolio ? undefined : 'min-h-screen bg-white text-black'}>
+      <Navigation
+        currentPage={page.path}
+        links={portfolio ? anchors : links}
+        mobileSections={portfolio ? undefined : mobileSections}
+        homeHref={portfolio ? '#intro' : '/'}
+        brandLabel={portfolio ? page.brand : site.brand}
+        endLink={
+          portfolio && (
+            <a className="portfolio-art-link type-menu-small" href="/">
+              <span aria-hidden="true">←</span> {page.back}
+            </a>
+          )
+        }
+      />
+      <main
+        className={
+          (portfolio ? 'portfolio' : 'art-page pt-24 pb-16') +
+          (page.sections.length === 1 ? ' single-section' : '')
+        }
+      >
+        {page.dark && !portfolio ? (
+          <div className="bg-black text-white min-h-screen -mt-24 -mb-16 pt-24 pb-16">{content}</div>
+        ) : (
+          content
+        )}
       </main>
     </div>
   );
