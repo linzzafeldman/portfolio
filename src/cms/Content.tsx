@@ -7,6 +7,8 @@ import { ArtIndexRow } from '../components/ArtIndexRow';
 import { ProjectGallery } from '../components/ProjectGallery';
 import { PortfolioLogos } from '../components/PortfolioLogos';
 import { DotGrid } from '../components/DotGrid';
+import { DotPatternCanvas } from '../components/DotPatternCanvas';
+import { useDotReadingMask } from '../components/useDotReadingMask';
 import { safeHref, type Section } from './model';
 import { InlineText } from './RichText';
 import { media } from './assets';
@@ -32,9 +34,13 @@ function Paragraphs({ body, lead = false }: { body: string; lead?: boolean }) {
 
 function PortfolioIntro({ s }: { s: Extract<Section, { kind: 'intro' }> }) {
   const bio = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLElement>(null);
+  const mode = s.dotAnimation ?? 'Cloud';
+  useDotReadingMask(stage, bio);
   return (
-    <section id="intro" className="portfolio-hero">
-      <DotGrid mode="Cloud" copy={bio} />
+    <section id="intro" className="portfolio-hero" ref={stage} data-dim-copy="true">
+      {mode === 'Cloud' || mode === 'Lens' ? <DotGrid mode={mode} copy={bio} /> :
+        mode !== 'off' && <DotPatternCanvas mode={mode} />}
       <div className="portfolio-intro site-frame">
         <div ref={bio} className="portfolio-bio">
           <h1 className="type-display">{s.title}</h1>

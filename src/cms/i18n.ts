@@ -37,6 +37,7 @@ export const names: Record<string, [string, string]> = {
   contact: ['Контакты', 'Contact'],
   slideshow: ['Слайд-шоу', 'Slideshow'],
   intro: ['Резюме и портрет', 'CV and portrait'],
+  dotAnimation: ['Дот-анимация', 'Dot animation'],
   cases: ['Дизайн-проекты', 'Design projects'],
   logos: ['Логотипы', 'Logos'],
   title: ['Заголовок', 'Title'],

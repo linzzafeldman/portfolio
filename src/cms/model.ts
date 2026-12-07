@@ -1,3 +1,4 @@
+import type { Pattern } from '../design-system/dotPatterns';
 import type { ArtworkDetails } from './projectDetails';
 import type { PortfolioProject } from '../portfolioProject';
 import type { Logo } from '../portfolioLogos';
@@ -83,6 +84,7 @@ export type Section =
   | { kind: 'slideshow'; slides: { src: string; mobile: string }[] }
   | {
       kind: 'intro';
+      dotAnimation?: Pattern | 'off';
       title: string;
       summary: string;
       cvTitle: string;

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { DotGrid } from '../components/DotGrid';
 import { useDotReadingMask } from '../components/useDotReadingMask';
-import { drawPattern, patternGroups, type Pattern } from './dotPatterns';
+import { DotPatternCanvas } from '../components/DotPatternCanvas';
+import { patternGroups, type Pattern } from './dotPatterns';
 
 import { InlineText } from '../cms/RichText';
 type Family = keyof typeof patternGroups;
@@ -9,66 +10,10 @@ type Family = keyof typeof patternGroups;
 function Preview({ mode, playing, dim }: { mode: Pattern; playing: boolean; dim: boolean }) {
   const stage = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const clock = useRef(1.4);
-  const pointer = useRef({ x: .72, y: .55 });
   useDotReadingMask(stage, copy);
-
-  useEffect(() => {
-    if (mode === 'Lens' || mode === 'Cloud') return;
-    const host = stage.current!;
-    const surface = canvas.current!;
-    const ctx = surface.getContext('2d');
-    if (!ctx) return;
-    let width = 0, height = 0, frame = 0, previous = 0, visible = false;
-    function paint() {
-      drawPattern(ctx!, width, height, mode, clock.current, { x: pointer.current.x * width, y: pointer.current.y * height });
-    }
-    function tick(now: number) {
-      if (previous) clock.current += Math.min(.05, (now - previous) / 1000);
-      previous = now;
-      paint();
-      frame = requestAnimationFrame(tick);
-    }
-    function sync() {
-      cancelAnimationFrame(frame);
-      previous = 0;
-      paint();
-      if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick);
-    }
-    function resize() {
-      width = host.clientWidth;
-      height = host.clientHeight;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      surface.width = Math.round(width * ratio);
-      surface.height = Math.round(height * ratio);
-      ctx!.setTransform(ratio, 0, 0, ratio, 0, 0);
-      paint();
-    }
-    resize();
-    const size = new ResizeObserver(resize);
-    size.observe(host);
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
-    observer.observe(host);
-    document.addEventListener('visibilitychange', sync);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      size.disconnect();
-      document.removeEventListener('visibilitychange', sync);
-    };
-  }, [playing, mode]);
-
-  return <div className="ds-stage" ref={stage} data-dim-copy={dim} onPointerMove={e => {
-    if (!playing) return;
-    const box = e.currentTarget.getBoundingClientRect();
-    pointer.current = { x: (e.clientX - box.left) / box.width, y: (e.clientY - box.top) / box.height };
-  }} onPointerDown={e => {
-    const box = e.currentTarget.getBoundingClientRect();
-    pointer.current = { x: (e.clientX - box.left) / box.width, y: (e.clientY - box.top) / box.height };
-  }}>
+  return <div className="ds-stage" ref={stage} data-dim-copy={dim}>
     {mode === 'Lens' || mode === 'Cloud' ? <DotGrid mode={mode} copy={copy} preview playing={playing} dim={dim} /> :
-      <canvas className="dot-reading-mask" ref={canvas} aria-hidden="true" />}
+      <DotPatternCanvas mode={mode} playing={playing} />}
     <div className="ds-stage-copy" ref={copy}><span className="type-label">Motion study</span><h3 className="type-subheading">{mode}</h3></div>
   </div>;
 }

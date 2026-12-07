@@ -3,6 +3,7 @@ import { useT, names } from './i18n';
 import { media } from './assets';
 import { splitDetails } from './projectDetails';
 import { arrayItem } from './Templates';
+import { patternGroups } from '../design-system/dotPatterns';
 
 export type Uploads = Map<string, { file: File; url: string }>;
 type Props = {
@@ -136,7 +137,7 @@ export function Fields(props: Props) {
     const fields = isProject && typeof value.metadata === 'string' ? splitDetails(value) : value;
     return (
       <>
-        {Object.entries(fields)
+        {Object.entries(value.kind === 'intro' ? { dotAnimation: 'Cloud', ...fields } : fields)
           .filter(([k]) => k !== 'kind' && k !== 'id' && k !== 'variant')
           .map(([k, v]) => (
             <Fields
@@ -157,6 +158,20 @@ export function Fields(props: Props) {
       </>
     );
   }
+  if (field === 'dotAnimation')
+    return (
+      <label>
+        {label}
+        <select value={value} onChange={event => update(event.target.value)}>
+          <option value="off">{t('Без анимации', 'Off')}</option>
+          {Object.entries(patternGroups).map(([group, patterns]) => (
+            <optgroup key={group} label={group}>
+              {Object.keys(patterns).map(mode => <option key={mode}>{mode}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+    );
   if (typeof value === 'boolean')
     return (
       <label className="check">
