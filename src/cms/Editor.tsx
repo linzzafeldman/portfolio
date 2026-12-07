@@ -26,6 +26,7 @@ export function Editor({ token, initial, logout }: Props) {
     [site, setSite] = useState(initial.site);
   const [path, setPath] = useState('/'),
     [kind, setKind] = useState<Section['kind']>('text');
+  const [artOpen, setArtOpen] = useState(false);
   const [adding, setAdding] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -48,6 +49,11 @@ export function Editor({ token, initial, logout }: Props) {
       for (const item of files.values()) URL.revokeObjectURL(item.url);
     };
   }, []);
+  function selectPage(address: string) {
+    setPath(address);
+    setAdding(false);
+    setError('');
+  }
   function change(next: Site) {
     setSite(next);
     setSent(false);
@@ -174,30 +180,53 @@ export function Editor({ token, initial, logout }: Props) {
     <div className="workspace">
       <aside>
         <h2>{t('Страницы', 'Pages')}</h2>
-        <button
-          className="add-page"
-          disabled={busy}
-          onClick={() => {
-            setAdding(true);
-            setError('');
-          }}
-        >
-          + {t('Новая страница', 'New page')}
-        </button>
-        <nav aria-label={t('Страницы сайта', 'Site pages')}>
-          {site.pages.map((p) => (
+        <nav className="page-navigation" aria-label={t('Страницы сайта', 'Site pages')}>
+          <button
+            className="nav-section"
+            aria-expanded={artOpen}
+            aria-controls="art-pages"
+            onClick={() => setArtOpen(!artOpen)}
+          >
+            Art <span className="nav-chevron" aria-hidden="true" />
+          </button>
+          <div id="art-pages" hidden={!artOpen}>
             <button
-              key={p.path}
-              aria-current={!adding && p === page ? 'page' : undefined}
+              className="add-page"
               disabled={busy}
               onClick={() => {
-                setPath(p.path);
-                setAdding(false);
+                setAdding(true);
                 setError('');
               }}
             >
-              {p.label}
-              <small>{p.path}</small>
+              + {t('Новая страница', 'New page')}
+            </button>
+            {site.pages.filter(p => p.path !== '/portfolio' && p.path !== '/design-system').map(p => (
+              <button
+                key={p.path}
+                aria-current={!adding && p === page ? 'page' : undefined}
+                disabled={busy}
+                onClick={() => selectPage(p.path)}
+              >
+                {p.label}
+                <small>{p.path}</small>
+              </button>
+            ))}
+          </div>
+          {[
+            { address: '/portfolio', label: 'Design Portfolio' },
+            { address: '/design-system', label: 'Design System' },
+          ].map(({ address, label }) => (
+            <button
+              key={address}
+              className={address === '/portfolio' ? 'nav-section' : 'nav-system'}
+              aria-current={!adding && path === address ? 'page' : undefined}
+              disabled={busy}
+              onClick={() => {
+                selectPage(address);
+                setArtOpen(false);
+              }}
+            >
+              {label}
             </button>
           ))}
         </nav>

@@ -197,6 +197,42 @@ aside nav button {
   padding: 0.55rem 0.7rem;
   overflow-wrap: anywhere;
 }
+.page-navigation .nav-section,
+.page-navigation .nav-system {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 0.7rem;
+  font-weight: 650;
+}
+.page-navigation .nav-section {
+  font-size: 1.25rem;
+}
+.page-navigation .nav-system {
+  margin-top: 0.45rem;
+  border-top: 1px solid #cfd2cc;
+  border-radius: 0;
+}
+.nav-chevron {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.25rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+[aria-expanded='true'] > .nav-chevron {
+  transform: rotate(45deg);
+}
+#art-pages:not([hidden]) {
+  display: grid;
+  gap: 2px;
+  margin-left: 0.7rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid #cfd2cc;
+  max-height: 45vh;
+  overflow-y: auto;
+}
 aside nav button[aria-current='page'] {
   background: #e0e7dc;
 }
@@ -307,14 +343,6 @@ summary small {
     padding: 0.75rem 1rem;
     border-right: 0;
     border-bottom: 1px solid #d5d9d1;
-  }
-  aside nav {
-    display: flex;
-    overflow: auto;
-    max-height: 7rem;
-  }
-  aside nav button {
-    min-width: 9rem;
   }
   .login {
     margin: 1.5rem 1rem;
