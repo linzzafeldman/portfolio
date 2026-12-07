@@ -1,4 +1,4 @@
-import { Gallery } from "./Gallery";
+import { WorksGallery } from "./WorksGallery";
 import artwork1 from "../images/projects/one-of-a-kind/artwork-01.png";
 import artwork2 from "../images/projects/one-of-a-kind/artwork-02.png";
 
@@ -64,7 +64,7 @@ export function OneOfAKind() {
             softened by human touch.
           </p>
         </div>
-        <Gallery artworks={artworks} />
+        <WorksGallery artworks={artworks} />
       </div>
     </div>
   );

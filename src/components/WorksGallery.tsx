@@ -1,17 +1,29 @@
-import { useEffect, useRef, useState, type ComponentProps } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { ScreenGallery } from './ProjectGallery';
-import type { Gallery } from './Gallery';
 import '../styles/portfolio.css';
 import '../styles/works-gallery.css';
 
-export function WorksGallery({ artworks }: ComponentProps<typeof Gallery>) {
+type Artwork = { id: string; title: string; description?: string }
+  & ({ images: string[] } | { imageUrl: string });
+
+function mediaOf(art: Artwork) {
+  const sources = 'images' in art ? art.images : [art.imageUrl];
+  return sources.map((src, i) => ({
+    src, alt: art.title + ' View ' + (i + 1),
+    video: /\.mp4(?:[?#]|$)/i.test(src),
+  }));
+}
+
+export function WorksGallery({ artworks }: { artworks: Artwork[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const catalog = useRef<HTMLElement>(null);
   const [workIndex, setWorkIndex] = useState(0);
   const [open, setOpen] = useState(false);
-  const work = artworks[workIndex];
-  const views = work.images ?? [work.imageUrl!];
+  const works = artworks.map(art => ({
+    ...art, views: mediaOf(art), description: art.description?.replace(/<br\s*\/?\s*>/gi, '\n'),
+  }));
+  const work = works[workIndex];
 
   function selectWork(index: number) {
     setWorkIndex((index + artworks.length) % artworks.length);
@@ -23,17 +35,21 @@ export function WorksGallery({ artworks }: ComponentProps<typeof Gallery>) {
 
   return <>
     <section ref={catalog} id="works" className="work-catalog" aria-label="Artworks">
-      {artworks.map((art, i) => <button key={art.id} type="button" aria-haspopup="dialog"
+      {works.map((art, i) => <button key={art.id} type="button" aria-haspopup="dialog"
         onClick={event => {
           event.currentTarget.focus({ preventScroll: true });
           selectWork(i);
           setOpen(true);
           dialog.current?.showModal();
         }}>
-        <img src={art.images?.[0] ?? art.imageUrl} alt="" loading="lazy" />
+        {art.views[0].video
+          ? <video src={art.views[0].src} poster={art.views[1]?.src} muted loop playsInline preload="metadata"
+              onMouseEnter={event => { void event.currentTarget.play().catch(() => {}); }}
+              onMouseLeave={event => { event.currentTarget.pause(); event.currentTarget.currentTime = 0; }} />
+          : <img src={art.views[0].src} alt="" loading="lazy" />}
         <span className="type-artwork">{art.title}</span>
-        <span className="type-metadata">{art.description}</span>
-        {art.images && art.images.length > 1 && <span className="type-caption">{art.images.length} views</span>}
+        {art.description && <span className="type-metadata">{art.description}</span>}
+        {art.views.length > 1 && <span className="type-caption">{art.views.length} views</span>}
       </button>)}
     </section>
     <dialog ref={dialog} className="work-viewer" aria-labelledby="work-title"
@@ -49,11 +65,10 @@ export function WorksGallery({ artworks }: ComponentProps<typeof Gallery>) {
         <button type="button" className="logo-close" aria-label="Close" onClick={() => dialog.current?.close()}><X /></button>
         <div className="work-copy" aria-live="polite">
           <h3 id="work-title" className="type-artwork">{work.title}</h3>
-          <p className="type-metadata">{work.description}</p>
+          {work.description && <p className="type-metadata">{work.description}</p>}
         </div>
         <div className="work-media">
-          {open && <ScreenGallery key={work.id} title={work.title} showThumbnails
-            images={views.map((src, i) => ({ src, alt: work.title + ' View ' + (i + 1) }))} />}
+          {open && <ScreenGallery key={work.id} title={work.title} showThumbnails images={work.views} />}
         </div>
         <nav className="branding-page-nav work-nav" aria-label="Artworks">
           <button className="branding-page-link" type="button" onClick={() => selectWork(workIndex - 1)}>

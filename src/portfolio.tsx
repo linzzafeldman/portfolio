@@ -55,6 +55,11 @@ function Portfolio() {
                 <dt>2016–2018</dt><dd><strong>Art Director</strong> Jekyll&amp;Hyde</dd>
                 <dt>2013–2016</dt><dd><strong>Graphic Designer</strong> Studio Dezzza</dd>
               </dl>
+              <h2 className="portfolio-label type-label">Tools</h2>
+              <p className="portfolio-tools type-cv">
+                Adobe Creative Suit (Photoshop, Illustrator, InDesign), Figma.<br />
+                AI: Claude Code, Midjourney, Higgsfield, Magnific.
+              </p>
               <div className="portfolio-contact">
                 <h2 className="portfolio-label type-label">Contact</h2>
                 <a className="portfolio-email" href="mailto:linzza.feldman@gmail.com">linzza.feldman@<wbr />gmail.com</a>

@@ -1,4 +1,4 @@
-import { Gallery } from './Gallery';
+import { WorksGallery } from './WorksGallery';
 
 import image1 from '../images/projects/an-atomy/01_AnAtomyFull_2022.jpg';
 import image2 from '../images/projects/an-atomy/02_AnAtomyFull_2022.jpg';
@@ -66,7 +66,7 @@ export function AnAtomy() {
           All the series based on photos made by the artist.
         </p>
       </div>
-      <Gallery artworks={artworks} />
+      <WorksGallery artworks={artworks} />
     </div>
   );
 }

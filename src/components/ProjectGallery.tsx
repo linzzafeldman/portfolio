@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Play } from 'lucide-react';
 import type { PortfolioProject } from '../portfolioProject';
 import { CarouselControls, PortfolioDialog, usePortfolioCarousel } from './PortfolioCarousel';
 
@@ -10,9 +11,8 @@ export function ScreenGallery({ images, title, showThumbnails = false }: {
   const viewport = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const dragStart = useRef<number | null>(null);
-  const activeImage = useRef<HTMLImageElement>(null);
   useLayoutEffect(() => {
-    const image = activeImage.current;
+    const image = viewport.current?.children[active]?.querySelector('img, video');
     const gallery = viewport.current?.parentElement;
     if (!image || !gallery || !showThumbnails || images.length < 2) return;
     const update = () => gallery.style.setProperty('--work-image-width', image.getBoundingClientRect().width + 'px');
@@ -38,7 +38,7 @@ export function ScreenGallery({ images, title, showThumbnails = false }: {
     >
       <div className="branding-image-strip" ref={viewport}
         onPointerDown={event => {
-          if (!event.isPrimary || event.button !== 0 || images.length < 2) return;
+          if (!event.isPrimary || event.button !== 0 || images.length < 2 || event.target instanceof HTMLVideoElement) return;
           dragStart.current = event.clientX;
           event.currentTarget.setPointerCapture(event.pointerId);
         }}
@@ -56,7 +56,9 @@ export function ScreenGallery({ images, title, showThumbnails = false }: {
       >
         {images.map((image, i) => (
           <div className="branding-image" key={i} aria-hidden={i !== active}>
-            {image ? <img ref={showThumbnails && i === active ? activeImage : undefined} src={image.src} alt={image.alt} loading="lazy" /> : <span className="type-subheading">{title}</span>}
+            {image?.video
+              ? i === active && <video src={image.src} aria-label={image.alt} controls autoPlay muted loop playsInline />
+              : image ? <img src={image.src} alt={image.alt} loading="lazy" /> : <span className="type-subheading">{title}</span>}
           </div>
         ))}
       </div>
@@ -65,12 +67,14 @@ export function ScreenGallery({ images, title, showThumbnails = false }: {
         <div className="work-thumbnails" role="group" aria-label="Views of this artwork">
           {images.map((image, index) => image && (
             <button key={index} type="button" aria-current={index === active ? 'true' : undefined}
-              aria-label={'Show view ' + (index + 1) + ' of ' + images.length}
+              aria-label={'Show view ' + (index + 1) + ' of ' + images.length + (image.video ? ' (video)' : '')}
               onClick={() => {
                 const el = viewport.current;
                 if (el) el.scrollTo({ left: index * el.clientWidth, behavior: 'instant' });
               }}>
-              <img src={image.src} alt="" />
+              {image.video
+                ? <><video src={image.src} muted playsInline preload="metadata" /><Play aria-hidden="true" /></>
+                : <img src={image.src} alt="" />}
             </button>
           ))}
         </div>

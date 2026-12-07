@@ -1,4 +1,4 @@
-import { Gallery } from "./Gallery";
+import { WorksGallery } from "./WorksGallery";
 
 import artwork_set from "../media/twisters/Twisters-I_all-9.mp4";
 
@@ -143,7 +143,7 @@ Each set represents a state of a human personality reaction.
 </p>
           </div>
         </div>
-        <Gallery artworks={artworks} />
+        <WorksGallery artworks={artworks} />
       </div>
     </div>
   );

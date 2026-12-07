@@ -1,4 +1,4 @@
-import { Gallery } from "./Gallery";
+import { WorksGallery } from "./WorksGallery";
 
 import artwork1 from "../images/projects/talkingmouse/OlgaFeldman_Mouse_red.webp";
 import artwork2 from "../images/projects/talkingmouse/OlgaFeldman_Mouse_blank.webp";
@@ -45,7 +45,7 @@ So bright, full of details and colors. Razzle red. Deep yellow. Misty violent. A
 
           </div>
         </div>
-        <Gallery artworks={artworks} />
+        <WorksGallery artworks={artworks} />
       </div>
     </div>
   );

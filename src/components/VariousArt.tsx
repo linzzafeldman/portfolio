@@ -1,4 +1,4 @@
-import { MasonryGallery } from './MasonryGallery';
+import { WorksGallery } from './WorksGallery';
 import artwork1 from '../images/projects/various-art/OlgaFeldman_ClonikI.png';
 import artwork2 from '../images/projects/various-art/OlgaFeldman_Armour.jpg';
 import artwork3 from '../images/projects/various-art/OlgaFeldman_Vangogh_color.jpg';
@@ -81,7 +81,7 @@ export function VariousArt() {
           A collection of various artworks exploring different techniques, mediums, and conceptual approaches. This diverse body of work represents experimental pieces, and explorations outside of the main series.
         </p>
       </div>
-      <MasonryGallery artworks={artworks} />
+      <WorksGallery artworks={artworks} />
     </div>
   );
 }

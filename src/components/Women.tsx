@@ -1,4 +1,4 @@
-import { Gallery } from './Gallery';
+import { WorksGallery } from './WorksGallery';
 
 import artwork1 from '../images/projects/women/OlgaFeldman_Banshee.png';
 import artwork2 from '../images/projects/women/OlgaFeldman_MsYou.png';
@@ -81,7 +81,7 @@ export function Women() {
         </p>
       </div>
 
-      <Gallery artworks={artworks} />
+      <WorksGallery artworks={artworks} />
     </div>
   );
 }
