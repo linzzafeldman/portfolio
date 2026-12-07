@@ -290,7 +290,7 @@
             }
           ],
           "toolsTitle": "Tools",
-          "tools": "Adobe Creative Suit (Photoshop, Illustrator, InDesign), Figma.\nAI: Claude Code, Midjourney, Higgsfield, Magnific.",
+          "tools": "Adobe Creative Suit (Photoshop, Illustrator, InDesign), Figma.\nAI: Claude Code, ChatGPT Codex, Midjourney, Higgsfield, Magnific.",
           "contactTitle": "Contact",
           "email": "linzza.feldman@gmail.com",
           "phone": "+972 53 481 9449",
@@ -454,7 +454,7 @@
               "coverPosition": "center"
             },
             {
-              "name": "connectish",
+              "name": "CONNECTISH",
               "number": "003",
               "tone": "dark",
               "credits": [
@@ -464,7 +464,7 @@
                 },
                 {
                   "label": "brand",
-                  "text": "connectish"
+                  "text": "Connectish"
                 }
               ],
               "showArtworkPreviews": true,
@@ -527,7 +527,7 @@
             {
               "name": "Panda Trading Systems",
               "number": "004",
-              "tone": "light",
+              "tone": "dark",
               "credits": [
                 {
                   "label": "client",
@@ -2765,7 +2765,7 @@
           "body": "Choose a study and move the pointer across the field. On a touch screen, tap to set its centre.",
           "cloudNote": "The portfolio hero uses Cloud. Its hover radius is 59.8% of the field width, up to 260 px. With dimming enabled, motion and highlights ease from 50% strength at 80 px inside the text block to full strength at 120 px outside. Resting dots keep their brightness.",
           "maskNote": "The text mask keeps the moving layer at 20% beneath the copy. It reaches full strength 48 px beyond the text block.",
-          "sourceText": "Monochrome studies adapted from the [Panda Hero component catalogue](https://flora-quetzal.cloudvent.net/design-system/components/)."
+          "sourceText": "Olga Feldman's experimental project"
         }
       ],
       "jumpLabel": "Motion studies ↓"
