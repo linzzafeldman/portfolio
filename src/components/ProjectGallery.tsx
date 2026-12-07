@@ -1,7 +1,16 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Play } from 'lucide-react';
-import type { PortfolioProject } from '../portfolioProject';
+import { cardCoverSource, type PortfolioProject } from '../portfolioProject';
 import { CarouselControls, PortfolioDialog, usePortfolioCarousel } from './PortfolioCarousel';
+
+// Keep cover selection aligned with the square card layout in portfolio.css.
+const squareCardMedia = '(width <= 64em), (hover: none) and (pointer: coarse) and (width <= 85.5em)';
+function subscribeToCardLayout(notify: () => void) {
+  const media = window.matchMedia(squareCardMedia);
+  media.addEventListener('change', notify);
+  return () => media.removeEventListener('change', notify);
+}
+const usesSquareLayout = () => window.matchMedia(squareCardMedia).matches;
 
 export function ScreenGallery({ images, title, showThumbnails = false }: {
   images: PortfolioProject['cover'];
@@ -126,6 +135,7 @@ function ProjectDialog({ section, project, onDismiss }: { section: string; proje
 }
 
 export function ProjectGallery({ section, projects }: { section: string; projects: PortfolioProject[] }) {
+  const useMobileCover = useSyncExternalStore(subscribeToCardLayout, usesSquareLayout, () => false);
   // Up to three cards fit in the viewport. Embla needs spare slides to wrap the track.
   const cards = projects.length <= 3 ? [...projects, ...projects] : projects;
   const { viewport, carousel, active } = usePortfolioCarousel('start');
@@ -143,25 +153,28 @@ export function ProjectGallery({ section, projects }: { section: string; project
       <div className="branding-gallery" role="region" aria-label={section} aria-roledescription="carousel">
         <div className="branding-viewport" ref={viewport}>
           <div className="branding-track">
-            {cards.map((card, i) => (
-              <div className="branding-slide" key={i} aria-hidden={i !== active && !visible.includes(i)}>
-                <button
-                  type="button" className="branding-card" data-tone={card.tone}
-                  aria-haspopup="dialog" aria-label={`Open ${card.name}, project ${card.number}`}
-                  tabIndex={i === active ? 0 : -1}
-                  onClick={event => {
-                    event.currentTarget.focus({ preventScroll: true });
-                    setProject(card);
-                  }}
-                >
-                  {card.showArtworkPreviews && card.cover[0] && (
-                    <img className="branding-card-cover" src={card.cover[0].src} alt="" loading="lazy" style={{ objectPosition: card.coverPosition }} />
-                  )}
-                  <span className="type-page">{card.name}</span>
-                  <span className="portfolio-logo-number type-number">{card.number}</span>
-                </button>
-              </div>
-            ))}
+            {cards.map((card, i) => {
+              const cover = (useMobileCover && card.mobileCardCover) || cardCoverSource(card);
+              return (
+                <div className="branding-slide" key={i} aria-hidden={i !== active && !visible.includes(i)}>
+                  <button
+                    type="button" className="branding-card" data-tone={card.tone}
+                    aria-haspopup="dialog" aria-label={`Open ${card.name}, project ${card.number}`}
+                    tabIndex={i === active ? 0 : -1}
+                    onClick={event => {
+                      event.currentTarget.focus({ preventScroll: true });
+                      setProject(card);
+                    }}
+                  >
+                    {card.showArtworkPreviews && cover && (
+                      <img className="branding-card-cover" src={cover} alt="" loading="lazy" style={{ objectPosition: card.coverPosition }} />
+                    )}
+                    <span className="type-page">{card.name}</span>
+                    <span className="portfolio-logo-number type-number">{card.number}</span>
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
         <CarouselControls onPrevious={() => carousel?.scrollPrev()} onNext={() => carousel?.scrollNext()} item="project" />

@@ -14,7 +14,18 @@ type Props = {
   catalogPath?: string;
   error: (code: string) => void;
 };
-const mediaFields = ['image', 'cover', 'src', 'mobile', 'blackSrc', 'whiteSrc', 'gallery', 'images'];
+const mediaFields = ['image', 'cover', 'cardCover', 'mobileCardCover', 'src', 'mobile', 'blackSrc', 'whiteSrc', 'gallery', 'images'];
+
+const addLabels: Record<string, [string, string]> = {
+  cv: ['Добавить место работы', 'Add work experience'],
+  credits: ['Добавить участника', 'Add credit'],
+  cover: ['Добавить обложку', 'Add cover'],
+  sections: ['Добавить раздел проекта', 'Add project section'],
+  images: ['Добавить изображение или видео', 'Add image or video'],
+  mockups: ['Добавить мокап', 'Add mockup'],
+  projects: ['Добавить дизайн-проект', 'Add design project'],
+  logos: ['Добавить логотип', 'Add logo'],
+};
 
 export function RowActions({
   index,
@@ -77,7 +88,7 @@ export function Fields(props: Props) {
   const label = names[fieldName] ? t(...names[fieldName]) : fieldName;
   const projectCards = props.catalogPath === '/projects' && field === 'items';
   if (Array.isArray(value)) {
-    let addLabel = t('Добавить', 'Add');
+    let addLabel = addLabels[field] ? t(...addLabels[field]) : t('Добавить', 'Add');
     if (projectCards) addLabel = t('Добавить проект', 'Add project');
     if (props.catalogPath === '/exhibitions' && field === 'items') addLabel = t('Добавить выставку', 'Add exhibition');
     const replace = (i: number, item: unknown) => update(value.map((v, j) => (j === i ? item : v)));
@@ -183,7 +194,7 @@ export function Fields(props: Props) {
           {label}
           <input
             type="file"
-            aria-describedby={projectCover ? hintId : undefined}
+            aria-describedby={projectCover || field === 'cardCover' || field === 'mobileCardCover' ? hintId : undefined}
             accept={
               'image/jpeg,image/png,image/webp,image/avif,image/gif' + (allowVideo ? ',video/mp4' : '')
             }
@@ -210,6 +221,22 @@ export function Fields(props: Props) {
             }}
           />
         </label>
+        {field === 'cardCover' && (
+          <small id={hintId}>
+            {t(
+              'Для компьютера рекомендуем 2400 × 1000 пикселей (12:5).',
+              'For desktop, use a 2400 × 1000 px image (12:5).',
+            )}
+          </small>
+        )}
+        {field === 'mobileCardCover' && (
+          <small id={hintId}>
+            {t(
+              'Рекомендуем 1600 × 1600 пикселей (1:1). Если файл не выбран, используется основная обложка.',
+              'Use a 1600 × 1600 px image (1:1). Leave empty to use the main cover.',
+            )}
+          </small>
+        )}
         {projectCover && (
           <small id={hintId}>
             {t(

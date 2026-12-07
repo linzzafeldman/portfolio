@@ -8,7 +8,13 @@ export type PortfolioProject = {
   number: string;
   tone: 'dark' | 'light';
   showArtworkPreviews?: boolean;
+  cardCover?: string;
+  mobileCardCover?: string;
   coverPosition?: string;
   cover: ImageSet;
   sections: { title: string; text: string; images: ImageSet }[];
 };
+
+export function cardCoverSource(project: Pick<PortfolioProject, 'cardCover' | 'cover'>) {
+  return project.cardCover ?? project.cover[0]?.src ?? '';
+}

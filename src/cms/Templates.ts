@@ -1,15 +1,32 @@
-import type { Section } from './model';
+import type { Section, SiteCase, SiteLogo } from './model';
 
 const picture = { src: '', alt: '', video: false };
-const project = {
-  name: '',
-  number: '001',
-  tone: 'dark',
-  showArtworkPreviews: true,
-  credits: [],
-  cover: [],
-  sections: [],
-};
+export function newDesignProject(): SiteCase {
+  return {
+    name: '',
+    number: '001',
+    tone: 'dark',
+    showArtworkPreviews: true,
+    credits: [],
+    cover: [],
+    sections: [],
+  };
+}
+export function newLogo(): SiteLogo {
+  return {
+    id: crypto.randomUUID(),
+    description: '',
+    image: '',
+    client: '',
+    brand: '',
+    studio: '',
+    tone: 'dark',
+    blackSrc: '',
+    whiteSrc: '',
+    mockups: [],
+    showBuyButton: true,
+  };
+}
 export function arrayItem(field: string, parent: string): unknown {
   switch (field) {
     case 'samples':
@@ -39,23 +56,11 @@ export function arrayItem(field: string, parent: string): unknown {
     case 'credits':
       return { label: '', text: '' };
     case 'projects':
-      return structuredClone(project);
+      return newDesignProject();
     case 'sections':
       return { title: '', text: '', images: [] };
     case 'logos':
-      return {
-        id: crypto.randomUUID(),
-        description: '',
-        image: '',
-        client: '',
-        brand: '',
-        studio: '',
-        tone: 'dark',
-        blackSrc: '',
-        whiteSrc: '',
-        mockups: [],
-        showBuyButton: true,
-      };
+      return newLogo();
     case 'images':
       return parent === 'works' ? '' : { ...picture };
     case 'gallery':

@@ -394,3 +394,49 @@ summary small {
     display: block;
   }
 }
+.nav-row,
+.portfolio-section-row {
+  display: flex;
+  align-items: stretch;
+}
+.nav-row > button:first-child,
+.portfolio-section-row > button {
+  flex: 1;
+}
+.nav-row .nav-toggle {
+  width: 2.5rem;
+  display: grid;
+  place-items: center;
+}
+.portfolio-pages button {
+  width: 100%;
+}
+.portfolio-items {
+  max-height: 45vh;
+  overflow-y: auto;
+}
+.portfolio-index {
+  list-style: none;
+  padding: 0;
+}
+.portfolio-index button,
+.portfolio-section-row > button {
+  text-align: left;
+  padding: 0.65rem 1rem;
+}
+.portfolio-index button {
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+.portfolio-section-row {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.4rem;
+}
+.portfolio-section-row > button {
+  border: 0;
+  font-weight: 600;
+}
+.block.inside {
+  padding-top: 1rem;
+}

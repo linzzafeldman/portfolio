@@ -52,6 +52,8 @@ export const names: Record<string, [string, string]> = {
   location: ['Место', 'Location'],
   curator: ['Куратор', 'Curator'],
   cover: ['Обложка', 'Cover'],
+  cardCover: ['Обложка карточки', 'Card cover'],
+  mobileCardCover: ['Обложка для телефона и планшета', 'Phone and tablet cover'],
   credit: ['Автор фотографии', 'Photo credit'],
   gallery: ['Фотографии', 'Photographs'],
   items: ['Карточки', 'Cards'],

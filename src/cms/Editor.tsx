@@ -3,6 +3,7 @@ import { Fields, RowActions, type Uploads } from './Fields';
 import { type Site, type SitePage, type Section, newPagePath } from './model';
 import { publish, openSite, type Snapshot } from './github';
 import { sectionTemplate } from './Templates';
+import { PortfolioMenu, PortfolioSectionEditor, sectionName, type PortfolioSelection } from './PortfolioEditor';
 import { errors, names, useT } from './i18n';
 
 const kinds: Section['kind'][] = [
@@ -46,6 +47,9 @@ export function Editor({ token, initial, logout }: Props) {
   const [path, setPath] = useState('/'),
     [kind, setKind] = useState<Section['kind']>('text');
   const [artOpen, setArtOpen] = useState(true);
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [portfolioSelection, setPortfolioSelection] = useState<PortfolioSelection>();
+  const portfolio = site.pages.find(p => p.path === '/portfolio');
   const [adding, setAdding] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -68,7 +72,26 @@ export function Editor({ token, initial, logout }: Props) {
       for (const item of files.values()) URL.revokeObjectURL(item.url);
     };
   }, []);
+  function expand(address: string, open: boolean) {
+    setExpanded(previous => ({ ...previous, [address]: open }));
+  }
+  function disclosure(address: string, label: string, listId: string) {
+    const open = !!expanded[address];
+    return (
+      <button className="nav-toggle" aria-expanded={open} aria-controls={listId}
+        aria-label={(open ? t('Свернуть', 'Collapse') : t('Развернуть', 'Expand')) + ' ' + label}
+        onClick={() => expand(address, !open)}>
+        <span className="nav-chevron" aria-hidden="true" />
+      </button>
+    );
+  }
+  function selectPortfolio(section: number, item?: number) {
+    selectPage('/portfolio');
+    setPortfolioSelection({ section, item });
+  }
   function selectPage(address: string) {
+    setPortfolioSelection(undefined);
+    expand(address, true);
     setPath(address);
     setAdding(false);
     setError('');
@@ -127,7 +150,7 @@ export function Editor({ token, initial, logout }: Props) {
       const next = await openSite(token);
       setSite(next.site);
       setBase(next);
-      setPath('/');
+      selectPage('/');
       setError('');
       setSent(false);
     } catch (e) {
@@ -184,8 +207,8 @@ export function Editor({ token, initial, logout }: Props) {
         },
       ],
     });
-    setPath(address);
-    setAdding(false);
+    expand('/' + group, true);
+    selectPage(address);
   }
   function removePage() {
     if (
@@ -209,6 +232,27 @@ export function Editor({ token, initial, logout }: Props) {
         })),
     });
     setPath('/');
+  }
+  function sectionActions(s: Section, i: number) {
+    return (
+      <RowActions
+        index={i}
+        length={page.sections.length}
+        move={(d) => {
+          const list = page.sections.slice();
+          [list[i], list[i + d]] = [list[i + d], list[i]];
+          edit({ sections: list });
+        }}
+        remove={() => edit({ sections: page.sections.filter((_, j) => j !== i) })}
+        duplicate={() => {
+          const copy = structuredClone(s);
+          if ('anchor' in copy) copy.anchor += '-' + crypto.randomUUID().slice(0, 6);
+          const list = page.sections.slice();
+          list.splice(i + 1, 0, copy);
+          edit({ sections: list });
+        }}
+      />
+    );
   }
   return (
     <div className="workspace">
@@ -237,9 +281,12 @@ export function Editor({ token, initial, logout }: Props) {
             <ul className="art-page-list">
               {artNavigation(site.pages).map(({ page: item, children }) => (
                 <li key={item.path}>
-                  {pageButton(item)}
+                  <div className="nav-row">
+                    {pageButton(item)}
+                    {children.length > 0 && disclosure(item.path, item.label, 'catalog' + item.path)}
+                  </div>
                   {children.length > 0 && (
-                    <ul className="catalog-pages" aria-label={item.label}>
+                    <ul hidden={!expanded[item.path]} id={'catalog' + item.path} className="catalog-pages" aria-label={item.label}>
                       {children.map(child => <li key={child.path}>{pageButton(child, true)}</li>)}
                     </ul>
                   )}
@@ -247,20 +294,28 @@ export function Editor({ token, initial, logout }: Props) {
               ))}
             </ul>
           </div>
-          {[
-            { address: '/portfolio', label: 'Design Portfolio' },
-            { address: '/design-system', label: 'Design System' },
-          ].map(({ address, label }) => (
-            <button
-              key={address}
-              className={address === '/portfolio' ? 'nav-section' : 'nav-system'}
-              aria-current={!adding && path === address ? 'page' : undefined}
-              disabled={busy}
-              onClick={() => selectPage(address)}
-            >
-              {label}
-            </button>
-          ))}
+          {portfolio && (
+            <>
+              <div className="nav-row">
+                <button className="nav-section" disabled={busy}
+                  aria-current={!adding && path === portfolio.path && !portfolioSelection ? 'page' : undefined}
+                  onClick={() => selectPage(portfolio.path)}>
+                  Design Portfolio
+                </button>
+                {disclosure(portfolio.path, 'Design Portfolio', 'portfolio-pages')}
+              </div>
+              <div id="portfolio-pages" hidden={!expanded[portfolio.path]}>
+                <PortfolioMenu sections={portfolio.sections} busy={busy}
+                  selection={!adding && path === portfolio.path ? portfolioSelection : undefined}
+                  select={selectPortfolio} />
+              </div>
+            </>
+          )}
+          <button className="nav-system" disabled={busy}
+            aria-current={!adding && path === '/design-system' ? 'page' : undefined}
+            onClick={() => selectPage('/design-system')}>
+            Design System
+          </button>
         </nav>
         <button
           disabled={busy}
@@ -327,6 +382,12 @@ export function Editor({ token, initial, logout }: Props) {
                 {t('Отмена', 'Cancel')}
               </button>
             </form>
+          ) : page === portfolio && portfolioSelection ? (
+            <PortfolioSectionEditor key={portfolioSelection.section + '/' + (portfolioSelection.item ?? '')}
+              section={page.sections[portfolioSelection.section]} itemIndex={portfolioSelection.item}
+              selectItem={item => selectPortfolio(portfolioSelection.section, item)}
+              update={next => updateSection(portfolioSelection.section, next)}
+              uploads={uploads.current} error={setError} />
           ) : (
             <div key={path}>
               <h1>{page.label}</h1>
@@ -392,30 +453,19 @@ export function Editor({ token, initial, logout }: Props) {
                 </div>
               </details>
               <h2>{t('Разделы страницы', 'Page sections')}</h2>
-              {page.sections.map((s, i) => (
+              {page.sections.map((s, i) => page === portfolio ? (
+                <div className="portfolio-section-row block" key={i}>
+                  <button onClick={() => selectPortfolio(i)}>{sectionName(s, t)}</button>
+                  {sectionActions(s, i)}
+                </div>
+              ) : (
                 <details className="block" key={i} open={page.path === '/projects' && s.kind === 'index'}>
                   <summary>
                     <span>{('title' in s && s.title) || t(...names[s.kind])}</span>
                     <small>{t(...names[s.kind])}</small>
                   </summary>
                   <div className="inside">
-                    <RowActions
-                      index={i}
-                      length={page.sections.length}
-                      move={(d) => {
-                        const list = page.sections.slice();
-                        [list[i], list[i + d]] = [list[i + d], list[i]];
-                        edit({ sections: list });
-                      }}
-                      remove={() => edit({ sections: page.sections.filter((_, j) => j !== i) })}
-                      duplicate={() => {
-                        const copy = structuredClone(s);
-                        if ('anchor' in copy) copy.anchor += '-' + crypto.randomUUID().slice(0, 6);
-                        const list = page.sections.slice();
-                        list.splice(i + 1, 0, copy);
-                        edit({ sections: list });
-                      }}
-                    />
+                    {sectionActions(s, i)}
                     <Fields
                       field={s.kind}
                       catalogPath={s.kind === 'index' ? page.path : undefined}

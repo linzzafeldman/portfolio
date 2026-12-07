@@ -485,6 +485,9 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   container-type: inline-size;
 }
 #ai-workflow .branding-card { height: auto; aspect-ratio: 1; }
+@media (width <= 64em), (hover: none) and (pointer: coarse) and (width <= 85.5em) {
+  .branding-card { height: auto; aspect-ratio: 1; }
+}
 #ai-workflow .branding-card .type-page { font-size: clamp(1rem, 8cqi, 2.5rem); }
 .branding-card:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 
