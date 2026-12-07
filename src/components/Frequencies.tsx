@@ -1,4 +1,4 @@
-import { Gallery } from './Gallery';
+import { WorksGallery } from './WorksGallery';
 
 import artwork1 from '../images/projects/frequencies/004_OlgaFeldman_AsAboveSoBelow.jpg';
 import artwork2 from '../images/projects/frequencies/007_OlgaFeldman_Seconds-Time.jpg';
@@ -128,7 +128,7 @@ Minimizing the number of expressive methods helped to build a surface as an opti
 <p className="mt-6">And we are part of this storm.
 </p></div>
       
-      <Gallery artworks={artworks} />
+      <WorksGallery artworks={artworks} />
     </div>
   );
 }

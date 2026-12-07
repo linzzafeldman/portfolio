@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PortfolioProject } from '../portfolioProject';
 import { CarouselControls, PortfolioDialog, usePortfolioCarousel } from './PortfolioCarousel';
 
-function ScreenGallery({ images, title }: { images: PortfolioProject['cover']; title: string }) {
+export function ScreenGallery({ images, title }: { images: PortfolioProject['cover']; title: string }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const dragStart = useRef<number | null>(null);
