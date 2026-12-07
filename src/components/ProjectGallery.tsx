@@ -85,7 +85,10 @@ function ProjectDialog({ section, project, onDismiss }: { section: string; proje
   // Dragging inside a page belongs to that page's image gallery.
   const { viewport, carousel, active } = usePortfolioCarousel('start', false);
   const pageNav = useRef<HTMLElement>(null);
-  const pages = [{ title: 'Contents', text: '', images: project.cover }, ...project.sections];
+  const overview = project.showArtworkPreviews
+    ? [...project.cover, ...project.sections.flatMap(section => section.images)].filter(image => image !== null)
+    : project.cover;
+  const pages = [{ title: 'Contents', text: '', images: overview }, ...project.sections];
   function goToPage(index: number) {
     pageNav.current?.focus({ preventScroll: true });
     carousel?.scrollTo(index);
@@ -127,7 +130,8 @@ function ProjectDialog({ section, project, onDismiss }: { section: string; proje
                   <p>{page.text || '[Section text]'}</p>
                 </div>
               )}
-              <ScreenGallery title={i === 0 ? project.name : page.title} images={page.images} />
+              <ScreenGallery title={i === 0 ? project.name : page.title} images={page.images}
+                showThumbnails={project.showArtworkPreviews && page.images.every(Boolean)} />
             </div>
           ))}
         </div>
@@ -176,6 +180,9 @@ export function ProjectGallery({ section, projects }: { section: string; project
                     setProject(card);
                   }}
                 >
+                  {card.showArtworkPreviews && card.cover[0] && (
+                    <img className="branding-card-cover" src={card.cover[0].src} alt="" loading="lazy" />
+                  )}
                   <span className="type-page">{card.name}</span>
                   <span className="portfolio-logo-number type-number">{card.number}</span>
                 </button>

@@ -7,6 +7,7 @@ export type PortfolioProject = {
   credits: [label: string, value: string][];
   number: string;
   tone: 'dark' | 'light';
+  showArtworkPreviews?: boolean;
   cover: ImageSet;
   sections: { title: string; text: string; images: ImageSet }[];
 };

@@ -464,6 +464,17 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 }
 
 .branding-card .type-page { font-size: clamp(2rem, 5vw, 5rem); }
+.branding-card-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  opacity: .6;
+}
+.branding-card:has(.branding-card-cover) .type-page { position: relative; color: white; text-shadow: 0 1px 4px #111; }
+.branding-card:has(.branding-card-cover) .portfolio-logo-number { color: white; }
 #ai-workflow .branding-slide {
   flex-basis: calc((100% + var(--grid-gap)) / var(--workflow-columns) - var(--grid-gap));
   container-type: inline-size;
@@ -558,6 +569,43 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .branding-image:nth-child(even) { background: #303030; }
 .branding-image:has(img) { background: #000; padding: 0; }
 .branding-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.branding-page .work-thumbnails button {
+  flex: none;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+}
+.branding-page .work-thumbnails button[aria-current="true"] { border-color: #000; }
+.branding-page .work-thumbnails img { width: 100%; height: 100%; object-fit: cover; }
+.branding-page .work-thumbnails button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.branding-page .branding-images:has(.work-thumbnails) {
+  container-type: size;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
+  gap: 18px;
+}
+.branding-page .branding-images:has(.work-thumbnails) :is(.branding-image-strip, .logo-gallery-controls) {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.branding-page .branding-images:has(.work-thumbnails) > .logo-gallery-controls {
+  position: static;
+  margin-inline: min(2%, .625rem);
+}
+.branding-page .work-thumbnails {
+  --thumb-size: clamp(2rem, 6dvh, 4rem);
+  grid-area: 1 / 2;
+  height: 100cqh;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, var(--thumb-size));
+  grid-auto-columns: var(--thumb-size);
+  align-content: start;
+  gap: .25rem;
+}
+.branding-page .work-thumbnails button { width: var(--thumb-size); }
 .branding-page-nav {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -594,5 +642,16 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   .branding-contents .logo-brand { margin-bottom: .25rem; }
   .branding-contents button { padding-block: .35rem; }
   .branding-images { grid-row: 1; min-height: 8rem; }
+  .branding-page .branding-images:has(.work-thumbnails) {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    gap: .5rem;
+  }
+  .branding-page .work-thumbnails {
+    --thumb-size: clamp(2rem, 7vw, 3.5rem);
+    grid-area: 2 / 1;
+    height: auto;
+    display: flex;
+    flex-flow: row wrap;
+  }
   .branding-page-nav { gap: .5rem; }
 }
