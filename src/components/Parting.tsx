@@ -1,6 +1,7 @@
 import { ExhibitionDetail } from './ExhibitionDetail';
 import { exhibitionMedia } from '../exhibitionMedia';
 import poster from '../images/exhibitions/grieving/parting_poster.jpg';
+export { poster as partingCover };
 
 const { photos } = exhibitionMedia('grieving', 'parting_poster');
 

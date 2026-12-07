@@ -1,13 +1,13 @@
 import type { Page } from '../pages';
 import { ArtIndexRow } from './ArtIndexRow';
-import shelterImage from '../images/index-previews/shelter.jpg';
-import partingImage from '../images/index-previews/parting.jpg';
-import hikliImage from '../images/index-previews/hikli.jpg';
+import { shelterCover } from './Shelter';
+import { partingCover } from './Parting';
+import { hikliCover } from './Hikli';
 import { artOfBeingAlone } from './ArtOfBeingAlone';
 
 interface Exhibition {
   id: Page;
-  image?: string;
+  cover: string;
   title: string;
   dates: string;
   location: string;
@@ -18,7 +18,7 @@ export const exhibitions: Exhibition[] = [
   { ...artOfBeingAlone, dates: '2026', location: 'Israel' },
   {
     id: 'shelter',
-    image: shelterImage,
+    cover: shelterCover,
     title: 'SHELTER',
     dates: '2024',
     location: 'Israel',
@@ -26,7 +26,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: 'parting',
-    image: partingImage,
+    cover: partingCover,
     title: 'PARTING: stories of grief and letting go',
     dates: '2024',
     location: 'Israel',
@@ -34,7 +34,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: 'hikli',
-    image: hikliImage,
+    cover: hikliCover,
     title: 'HIKLI',
     dates: '2012',
     location: 'Russia',
@@ -51,6 +51,7 @@ export function Exhibitions() {
           <ArtIndexRow
             key={exhibition.id}
             {...exhibition}
+            image={exhibition.cover}
             metadata={`${exhibition.dates} | ${exhibition.location}`}
           />
         ))}

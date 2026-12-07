@@ -1,6 +1,7 @@
 import { ExhibitionDetail } from './ExhibitionDetail';
 import { exhibitionMedia } from '../exhibitionMedia';
 import poster from '../images/exhibitions/shelter/ShelterExhibition_Poster.jpeg';
+export { poster as shelterCover };
 
 const { photos } = exhibitionMedia('shelter', 'ShelterExhibition_Poster', ['ShelterExhibition03.jpg']);
 
