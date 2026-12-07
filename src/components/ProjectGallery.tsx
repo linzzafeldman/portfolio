@@ -1,5 +1,4 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PortfolioProject } from '../portfolioProject';
 import { CarouselControls, PortfolioDialog, usePortfolioCarousel } from './PortfolioCarousel';
 
@@ -80,73 +79,44 @@ export function ScreenGallery({ images, title, showThumbnails = false }: {
   );
 }
 
+function ProjectImages({ images }: { images: PortfolioProject['cover'] }) {
+  return images.map((image, index) => image && (
+    image.video
+      ? <video key={index} className="portfolio-project-media" src={image.src} aria-label={image.alt} controls playsInline preload="metadata" />
+      : <img key={index} className="portfolio-project-media" src={image.src} alt={image.alt} />
+  ));
+}
+
 function ProjectDialog({ section, project, onDismiss }: { section: string; project: PortfolioProject; onDismiss: () => void }) {
-  const titleId = useId();
-  // Dragging inside a page belongs to that page's image gallery.
-  const { viewport, carousel, active } = usePortfolioCarousel('start', false);
-  const pageNav = useRef<HTMLElement>(null);
-  const overview = project.showArtworkPreviews
-    ? [...project.cover, ...project.sections.flatMap(section => section.images)].filter(image => image !== null)
-    : project.cover;
-  const pages = [{ title: 'Contents', text: '', images: overview }, ...project.sections];
-  function goToPage(index: number) {
-    pageNav.current?.focus({ preventScroll: true });
-    carousel?.scrollTo(index);
-  }
+  const sectionId = useId();
 
   return (
-    <PortfolioDialog className="branding-dialog" titleId={titleId} closeLabel="Close project" carousel={carousel} onDismiss={onDismiss}>
-      <header className="branding-project-header type-caption">
-        <span id={titleId} className="type-label">{section} {project.number}</span>
-        <div className="branding-running-credits" data-visible={active > 0}>
-          {project.credits.map(([label, value]) => <span key={label}>{label} · {value}</span>)}
-        </div>
-      </header>
-      <div className="branding-pages" ref={viewport}>
-        <div className="logo-gallery-track">
-          {pages.map((page, i) => (
-            <div key={page.title} className="branding-page" ref={el => { if (el) el.inert = i !== active; }}>
-              {i === 0 ? (
-                <div className="logo-dialog-copy branding-contents">
-                  {project.credits.map(([label, value], index) => index === 0 ? (
-                    <div key={label}><span className="type-caption">{label}</span><h3 className="logo-client">{value}</h3></div>
-                  ) : (
-                    <div className="logo-brand" key={label}><span className="type-caption">{label}</span><p>{value}</p></div>
-                  ))}
-                  <nav aria-label="Project contents">
-                    <h3 className="logo-client">Contents</h3>
-                    <ol>
-                      {project.sections.map((section, index) => (
-                        <li key={section.title}><button className="type-list" type="button" onClick={() => goToPage(index + 1)}>
-                          <span className="type-number">{String(index + 1).padStart(2, '0')}</span>{section.title}
-                        </button></li>
-                      ))}
-                    </ol>
-                  </nav>
-                </div>
-              ) : (
-                <div className="branding-section-copy">
-                  <h3 className="type-subheading">{page.title}</h3>
-                  <p>{page.text || '[Section text]'}</p>
-                </div>
-              )}
-              <ScreenGallery title={i === 0 ? project.name : page.title} images={page.images}
-                showThumbnails={project.showArtworkPreviews && page.images.every(Boolean)} />
-            </div>
+    <PortfolioDialog title={section + ' ' + project.number + ' · ' + project.name} closeLabel="Close project" onDismiss={onDismiss}>
+      <ProjectImages images={project.cover} />
+      <div className="portfolio-project-intro">
+        <dl className="portfolio-dialog-credits">
+          {project.credits.map(([label, value]) => (
+            <div key={label} data-credit={label}><dt className="type-caption">{label}</dt><dd className="type-subheading">{value}</dd></div>
           ))}
-        </div>
+        </dl>
+        <nav className="portfolio-contents" aria-label="Project contents">
+          <h3 className="type-label">Contents</h3>
+          <ol>{project.sections.map((item, i) => (
+            <li key={item.title}><button type="button" onClick={() => {
+              const heading = document.getElementById(sectionId + i);
+              heading?.focus({ preventScroll: true });
+              heading?.scrollIntoView({ block: 'start' });
+            }}>{item.title}</button></li>
+          ))}</ol>
+        </nav>
       </div>
-      <nav className="branding-page-nav" aria-label="Project pages" ref={pageNav} tabIndex={-1}>
-        <button className="branding-page-link" type="button" onClick={() => carousel?.scrollPrev()}>
-          <ChevronLeft aria-hidden="true" />
-          <span>{pages[(active - 1 + pages.length) % pages.length].title}</span>
-        </button>
-        <span className="type-number" aria-live="polite" aria-label={pages[active].title}>{active + 1} / {pages.length}</span>
-        <button className="branding-page-link" type="button" onClick={() => carousel?.scrollNext()}>
-          <span>{pages[(active + 1) % pages.length].title}</span>
-          <ChevronRight aria-hidden="true" />
-        </button>
-      </nav>
+      {project.sections.map((item, i) => (
+        <section key={item.title} className="portfolio-dialog-section">
+          <h3 className="type-subheading" id={sectionId + i} tabIndex={-1}>{item.title}</h3>
+          {item.text && <p>{item.text}</p>}
+          <ProjectImages images={item.images} />
+        </section>
+      ))}
     </PortfolioDialog>
   );
 }
@@ -181,7 +151,7 @@ export function ProjectGallery({ section, projects }: { section: string; project
                   }}
                 >
                   {card.showArtworkPreviews && card.cover[0] && (
-                    <img className="branding-card-cover" src={card.cover[0].src} alt="" loading="lazy" />
+                    <img className="branding-card-cover" src={card.cover[0].src} alt="" loading="lazy" style={{ objectPosition: card.coverPosition }} />
                   )}
                   <span className="type-page">{card.name}</span>
                   <span className="portfolio-logo-number type-number">{card.number}</span>

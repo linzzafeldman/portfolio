@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
@@ -20,8 +20,6 @@ export function usePortfolioCarousel(align: 'start' | 'center' = 'center', watch
   return { viewport, carousel, active };
 }
 
-type Carousel = ReturnType<typeof usePortfolioCarousel>['carousel'];
-
 export function CarouselControls({ onPrevious, onNext, item, tone, children }: {
   onPrevious: () => void;
   onNext: () => void;
@@ -38,15 +36,14 @@ export function CarouselControls({ onPrevious, onNext, item, tone, children }: {
   );
 }
 
-export function PortfolioDialog({ className, titleId, closeLabel, carousel, onDismiss, children }: {
-  className: string;
-  titleId: string;
+export function PortfolioDialog({ title, closeLabel, onDismiss, children }: {
+  title: string;
   closeLabel: string;
-  carousel: Carousel;
   onDismiss: () => void;
   children: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useLayoutEffect(() => {
     const element = dialog.current!;
     element.showModal();
@@ -54,24 +51,18 @@ export function PortfolioDialog({ className, titleId, closeLabel, carousel, onDi
   }, []);
 
   return (
-    <dialog
-      ref={dialog}
-      className={`portfolio-dialog ${className}`}
-      aria-labelledby={titleId}
+    <dialog ref={dialog} className="portfolio-dialog" aria-labelledby={titleId}
       onCancel={event => { event.preventDefault(); onDismiss(); }}
-      onClick={event => { if (event.target === event.currentTarget) onDismiss(); }}
-      onKeyDown={event => {
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-          event.preventDefault();
-          if (event.key === 'ArrowLeft') carousel?.scrollPrev();
-          else carousel?.scrollNext();
-        }
-      }}
-    >
-      <div className={`${className}-panel`}>
-        <button type="button" className="logo-close" aria-label={closeLabel} onClick={onDismiss}><X aria-hidden="true" /></button>
-        {children}
-      </div>
+      onClick={event => {
+        if (event.target !== event.currentTarget) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX >= rect.right || event.clientY < rect.top || event.clientY >= rect.bottom) onDismiss();
+      }}>
+      <header className="portfolio-dialog-bar">
+        <h2 className="type-label" id={titleId}>{title}</h2>
+        <button type="button" aria-label={closeLabel} onClick={onDismiss}><X aria-hidden="true" /></button>
+      </header>
+      <div className="portfolio-dialog-body">{children}</div>
     </dialog>
   );
 }

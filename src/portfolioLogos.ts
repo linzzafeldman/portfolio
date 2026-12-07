@@ -33,7 +33,7 @@ const logos: Logo[] = [
   { id: '015', description: 'Three notched lines in a square' },
   { id: '016', description: 'Lowercase n with an outlined shadow' },
   { id: '017', client: 'Affiliate Leaders Online', description: 'Affiliate Leaders Online triangular monogram' },
-  { id: '018', client: 'Notix', description: 'Notix wordmark' },
+  { id: '018', client: 'PropellerAds', brand: 'NOTIX', description: 'Notix wordmark' },
   { id: '019', client: 'Alo.', description: 'Alo. conference wordmark inside an arrow' },
   { id: '020', description: 'Rounded square with folded horizontal lines' },
   { id: '021', description: 'Geometric N drawn in a square' },

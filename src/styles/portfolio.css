@@ -266,49 +266,73 @@
 html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 
 .portfolio-dialog {
-  --dialog-base-width: 70rem;
-  --control-size: clamp(2rem, 3.5vw, 2.75rem);
-  --dialog-inset: var(--control-size);
-  --logo-stage-size: min(calc((min(var(--dialog-base-width), 100vw - 1.5rem) - 2 * var(--dialog-inset)) * .52), calc(100dvh - 1.5rem - 2 * var(--dialog-inset)));
+  --reader-inset: clamp(1rem, 3vw, 3rem);
   position: fixed;
   inset: 0;
   box-sizing: border-box;
-  margin: auto;
-  padding: 0;
-  width: min(calc(var(--dialog-base-width) + 100px), calc(100% - 1.5rem));
-  container-type: inline-size;
+  width: calc(min(100%, var(--site-width)) - 2 * var(--gutter));
+  height: 100dvh;
   max-width: none;
-  max-height: calc(100dvh - 1.5rem);
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  overflow: auto;
   overscroll-behavior: contain;
+  scroll-padding-block-start: 4.5rem;
   border: 0;
-  border-radius: 0;
-  background: transparent;
+  background: #ebebeb;
   color: #181818;
   color-scheme: light;
 }
-
-.portfolio-dialog::backdrop { background: rgb(0 0 0 / 78%); }
-
-.logo-dialog-panel {
-  /* Put the extra desktop width between the two original columns. */
-  --extra-width: max(0px, 100cqi - var(--dialog-base-width));
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--logo-stage-size);
-  gap: var(--dialog-inset);
-  column-gap: calc(var(--dialog-inset) + var(--extra-width));
-  padding: var(--dialog-inset);
+.portfolio-dialog::backdrop { background: rgb(0 0 0 / 82%); }
+.portfolio-dialog-bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .25rem .5rem .25rem var(--reader-inset);
+  border-bottom: 1px solid #bbb;
   background: #ebebeb;
 }
-
-@media (hover: hover) {
-  .logo-dialog-panel:has(.logo-close:hover) { border-top-right-radius: 1.5rem; }
+.portfolio-dialog-bar button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
 }
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .logo-dialog-panel { transition: border-top-right-radius 200ms ease; }
+.portfolio-dialog-bar svg { width: 1.25rem; height: 1.25rem; }
+.portfolio-dialog-body { padding-bottom: var(--reader-inset); }
+.portfolio-project-intro, .portfolio-dialog-body > .logo-dialog-copy {
+  padding: var(--reader-inset);
 }
-
+.portfolio-project-intro, .portfolio-dialog-credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 1rem var(--reader-inset);
+}
+.portfolio-project-intro { justify-content: space-between; }
+.portfolio-dialog-credits > [data-credit="made for"] { flex-basis: 100%; }
+.portfolio-dialog-credits dt, .portfolio-logo-view figcaption { color: #555; }
+.portfolio-contents ol { margin: .5rem 0 0; padding-left: 1.25rem; list-style: decimal; }
+.portfolio-contents button { padding-block: .2rem; cursor: pointer; text-align: left; }
+.portfolio-contents button:hover { text-decoration: underline; }
+.portfolio-dialog-section {
+  padding-top: var(--reader-inset);
+  border-top: 1px solid #bbb;
+}
+.portfolio-dialog-section h3, .portfolio-dialog-section p {
+  margin: 0 var(--reader-inset) 1rem;
+}
+.portfolio-dialog-section p { max-width: var(--reading-width); white-space: pre-line; }
+.portfolio-dialog-section p:last-child { padding-bottom: var(--reader-inset); }
+.portfolio-project-media { display: block; width: 100%; height: auto; }
+.portfolio-logo-view figcaption { padding: .5rem var(--reader-inset) 1rem; }
 .logo-dialog-copy {
   min-width: 0;
   display: flex;
@@ -316,11 +340,6 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   align-items: flex-start;
   gap: clamp(.4rem, 1.5vw, 1rem);
   overflow-wrap: anywhere;
-}
-
-.logo-dialog-copy #logo-dialog-title {
-  align-self: stretch;
-  margin: 0 0 clamp(.125rem, 2vw, 2rem);
 }
 
 .logo-client {
@@ -343,22 +362,7 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   cursor: default;
 }
 
-.logo-gallery {
-  position: relative;
-  align-self: start;
-  min-width: 0;
-  aspect-ratio: 1;
-}
-
-.logo-gallery-viewport {
-  overflow: hidden;
-  height: 100%;
-  border-radius: clamp(1.25rem, 3vw, 2.5rem);
-  background: #000;
-}
-
-.logo-gallery-track { display: flex; height: 100%; touch-action: pan-y pinch-zoom; }
-.logo-slide { display: grid; place-items: center; flex: 0 0 100%; min-width: 0; }
+.logo-slide { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; }
 .logo-slide[data-tone="black"] { background: #000; }
 .logo-slide[data-tone="white"] { background: #fff; }
 .logo-slide img { width: 100%; height: 100%; object-fit: contain; }
@@ -423,20 +427,17 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .logo-close svg { width: 1.25rem; height: 1.25rem; }
 .logo-control svg { width: 1.75rem; height: 1.75rem; }
 
-@media (width <= 64em), (hover: none) and (pointer: coarse) and (width <= 85.5em) {
-  .logo-dialog { width: min(36rem, calc(100% - 1.5rem), max(20rem, 70dvh)); }
-  .logo-dialog-panel { grid-template-columns: minmax(0, 1fr); }
-  .logo-gallery { grid-row: 1; }
-  .logo-dialog-copy #logo-dialog-title { margin-bottom: 0; }
-  .logo-buy-button { margin-top: .5rem; }
-}
-
 @media (width < 40em) {
-  .logo-slide-label { display: none; }
   .logo-gallery-controls { inset-inline: .25rem; }
 }
 
 .branding-gallery, .branding-images { position: relative; min-width: 0; }
+.branding-gallery {
+  --gallery-arrow-width: 2.75rem;
+  margin-inline: max(0px, var(--gallery-arrow-width) - var(--gutter));
+}
+.branding-gallery > .logo-gallery-controls { inset-inline: calc(-1 * var(--gallery-arrow-width)); }
+.branding-gallery .logo-control { width: var(--gallery-arrow-width); }
 .branding-viewport { overflow: hidden; }
 .branding-track { display: flex; touch-action: pan-y pinch-zoom; }
 .branding-slide {
@@ -473,6 +474,7 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   border-radius: inherit;
   opacity: .6;
 }
+.branding-card:has(.branding-card-cover) { background: #181818; }
 .branding-card:has(.branding-card-cover) .type-page { position: relative; color: white; text-shadow: 0 1px 4px #111; }
 .branding-card:has(.branding-card-cover) .portfolio-logo-number { color: white; }
 #ai-workflow .branding-slide {
@@ -483,64 +485,10 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 #ai-workflow .branding-card .type-page { font-size: clamp(1rem, 8cqi, 2.5rem); }
 .branding-card:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 
-.branding-gallery .logo-control, .branding-images .logo-control {
+.branding-images .logo-control {
   mix-blend-mode: difference;
 }
 
-.branding-dialog { width: 100%; }
-.branding-dialog-panel {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  height: min(750px, 88dvh);
-  padding: 0 var(--dialog-inset);
-  background: #ebebeb;
-}
-.branding-dialog .logo-close {
-  top: calc(var(--dialog-inset) + .75 * var(--caption-size) - .5 * var(--control-size));
-}
-.branding-project-header {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: clamp(.5rem, 2vw, 2rem);
-  padding-top: var(--dialog-inset);
-}
-.branding-project-header, .logo-dialog-copy #logo-dialog-title {
-  padding-bottom: clamp(.375rem, 1.2vw, 1rem);
-  border-bottom: 1px solid #bdbdbd;
-  color: #555;
-}
-.branding-running-credits {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: .1em 1.5em;
-  text-align: right;
-}
-.branding-running-credits[data-visible="false"] { visibility: hidden; }
-.branding-pages { min-height: 0; overflow: hidden; }
-.branding-pages > .logo-gallery-track { touch-action: auto; }
-.branding-page { flex: 0 0 100%; min-width: 0; display: grid; }
-.branding-page {
-  grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
-  gap: var(--dialog-inset);
-}
-.branding-contents, .branding-section-copy { padding-block: .5rem; overflow-y: auto; }
-.branding-contents .logo-brand p { font-size: var(--text-xl); line-height: 1.2; color: inherit; }
-.branding-section-copy p { margin-top: 1rem; max-width: 44ch; white-space: pre-line; }
-.branding-contents nav { width: 100%; }
-.branding-contents ol { list-style: none; padding: 0; margin: .5rem 0 0; }
-.branding-contents button {
-  display: flex;
-  align-items: baseline;
-  gap: .85rem;
-  padding-block: .5rem;
-  text-align: left;
-  cursor: pointer;
-}
-.branding-contents button:hover { text-decoration: underline; }
 .branding-images { min-height: 0; }
 .branding-image-strip {
   display: flex;
@@ -569,43 +517,6 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .branding-image:nth-child(even) { background: #303030; }
 .branding-image:has(img) { background: #000; padding: 0; }
 .branding-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.branding-page .work-thumbnails button {
-  flex: none;
-  aspect-ratio: 1;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  overflow: hidden;
-  cursor: pointer;
-}
-.branding-page .work-thumbnails button[aria-current="true"] { border-color: #000; }
-.branding-page .work-thumbnails img { width: 100%; height: 100%; object-fit: cover; }
-.branding-page .work-thumbnails button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
-.branding-page .branding-images:has(.work-thumbnails) {
-  container-type: size;
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
-  gap: 18px;
-}
-.branding-page .branding-images:has(.work-thumbnails) :is(.branding-image-strip, .logo-gallery-controls) {
-  grid-area: 1 / 1;
-  min-width: 0;
-}
-.branding-page .branding-images:has(.work-thumbnails) > .logo-gallery-controls {
-  position: static;
-  margin-inline: min(2%, .625rem);
-}
-.branding-page .work-thumbnails {
-  --thumb-size: clamp(2rem, 6dvh, 4rem);
-  grid-area: 1 / 2;
-  height: 100cqh;
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(auto-fill, var(--thumb-size));
-  grid-auto-columns: var(--thumb-size);
-  align-content: start;
-  gap: .25rem;
-}
-.branding-page .work-thumbnails button { width: var(--thumb-size); }
 .branding-page-nav {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -629,29 +540,5 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .branding-page-link:hover span { text-decoration: underline; }
 
 @media (width <= 64em), (hover: none) and (pointer: coarse) and (width <= 85.5em) {
-  .branding-dialog { width: min(48rem, calc(100% - 1.5rem)); }
-  .branding-dialog-panel { height: min(46rem, 88dvh); padding-inline: 1rem; }
-  .branding-running-credits { padding-right: calc(var(--control-size) - .5rem); }
-  .branding-page {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: .75rem;
-    overflow-y: auto;
-  }
-  .branding-contents { gap: .35rem; }
-  .branding-contents .logo-brand { margin-bottom: .25rem; }
-  .branding-contents button { padding-block: .35rem; }
-  .branding-images { grid-row: 1; min-height: 8rem; }
-  .branding-page .branding-images:has(.work-thumbnails) {
-    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
-    gap: .5rem;
-  }
-  .branding-page .work-thumbnails {
-    --thumb-size: clamp(2rem, 7vw, 3.5rem);
-    grid-area: 2 / 1;
-    height: auto;
-    display: flex;
-    flex-flow: row wrap;
-  }
   .branding-page-nav { gap: .5rem; }
 }

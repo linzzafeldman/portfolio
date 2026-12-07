@@ -5,8 +5,8 @@ const nmpMark = { src: '/portfolio/logos/behance-iv-04.webp', alt: 'A stack of c
 export const packagingProjects: PortfolioProject[] = [
   {
     name: 'NMP cookware', number: '001', tone: 'dark',
-    credits: [['client', 'NevaMetallPosuda'], ['brand', 'NMP']],
-    cover: [nmpMark],
+    credits: [['client', 'NevaMetallPosuda'], ['brand', 'NMP'], ['made for', 'Jekyll&Hyde']],
+    cover: [{ src: '/portfolio/packaging/nmp/cookware-box.webp', alt: 'Navy NMP cookware box with a line drawing of a pan' }],
     sections: [
       { title: 'Packaging brief', text: 'Cookware packaging for NevaMetallPosuda.', images: [null, null] },
       { title: 'Brand mark', text: 'A stack of cookware silhouettes sits above the NMP initials.', images: [nmpMark, null] },
