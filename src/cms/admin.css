@@ -312,6 +312,31 @@ summary small {
 .nested small {
   display: inline;
 }
+.project-cards > details {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  border: 1px solid #c9cec7;
+  border-radius: 6px;
+  background: #f5f6f3;
+}
+.project-cards > details > summary {
+  padding: 0.7rem 0.9rem;
+}
+.project-cards > details[open] {
+  padding: 0 0.9rem 0.8rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid #505b50;
+  background: white;
+}
+.project-cards > details[open] > summary {
+  margin: 0 -0.9rem 0.8rem;
+  border-radius: 4px 4px 0 0;
+  background: #303a32;
+  color: white;
+}
+.project-cards > details[open] > summary small {
+  color: #e0e7df;
+}
 .row-actions,
 .add-section {
   display: flex;

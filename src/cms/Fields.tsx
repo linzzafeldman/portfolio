@@ -78,7 +78,7 @@ export function Fields(props: Props) {
   if (Array.isArray(value)) {
     const replace = (i: number, item: unknown) => update(value.map((v, j) => (j === i ? item : v)));
     return (
-      <fieldset>
+      <fieldset className={props.projectCatalog && field === 'items' ? 'project-cards' : undefined}>
         <legend>
           {label} · {value.length}
         </legend>
