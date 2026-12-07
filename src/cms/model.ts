@@ -1,3 +1,4 @@
+import type { ArtworkDetails } from './projectDetails';
 import type { PortfolioProject } from '../portfolioProject';
 import type { Logo } from '../portfolioLogos';
 
@@ -53,7 +54,7 @@ export type Section =
   | { kind: 'text'; title: string; body: string; layout: string }
   | { kind: 'image'; title: string; image: string; alt: string; caption: string }
   | { kind: 'works'; title: string; works: { title: string; description: string; images: string[] }[] }
-  | { kind: 'project'; back: string; title: string; metadata: string; body: string }
+  | ({ kind: 'project'; back: string; title: string; body: string } & ArtworkDetails)
   | {
       kind: 'exhibition';
       back: string;
@@ -70,7 +71,7 @@ export type Section =
   | {
       kind: 'index';
       title: string;
-      items: { title: string; href: string; image: string; metadata: string; description: string }[];
+      items: ({ title: string; href: string; image: string; description: string } & ArtworkDetails)[];
     }
   | {
       kind: 'contact';

@@ -81,7 +81,7 @@ export function sectionTemplate(kind: Section['kind']): Section {
     case 'image':
       return { kind, title: '', image: '', alt: '', caption: '' };
     case 'project':
-      return { kind, title: '', back: '← BACK TO PROJECTS', metadata: '', body: '' };
+      return { kind, title: '', back: '← BACK TO PROJECTS', year: '', medium: '', body: '' };
     case 'works':
       return { kind, title: '', works: [] };
     case 'index':

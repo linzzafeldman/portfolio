@@ -1,3 +1,4 @@
+import { displayDetails } from './projectDetails';
 import { Fragment, useRef } from 'react';
 import { Home } from '../components/Home';
 import { WorksGallery } from '../components/WorksGallery';
@@ -131,7 +132,7 @@ export function Content({ section: s, position }: { section: Section; position: 
           </a>
           <div className="mb-12">
             <h2 className="mb-4 type-page">{s.title}</h2>
-            <p className="mb-2 type-metadata">{s.metadata}</p>
+            <p className="mb-2 type-metadata">{displayDetails(s)}</p>
             <div className="max-w-2xl mt-6 space-y-6">
               <Paragraphs body={s.body} />
             </div>
@@ -147,6 +148,7 @@ export function Content({ section: s, position }: { section: Section; position: 
               <ArtIndexRow
                 key={i}
                 {...item}
+                metadata={displayDetails(item)}
                 href={safeHref(item.href)}
                 image={media(item.image)}
                 id={'card-' + position + '-' + i}

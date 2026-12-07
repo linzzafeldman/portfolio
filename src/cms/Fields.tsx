@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { useT, names } from './i18n';
 import { media } from './assets';
+import { splitDetails } from './projectDetails';
 import { arrayItem } from './Templates';
 
 export type Uploads = Map<string, { file: File; url: string }>;
@@ -111,10 +112,12 @@ export function Fields(props: Props) {
       </fieldset>
     );
   }
-  if (value !== null && typeof value === 'object')
+  if (value !== null && typeof value === 'object') {
+    const isProject = value.kind === 'project' || (props.projectCatalog && field === 'items');
+    const fields = isProject && typeof value.metadata === 'string' ? splitDetails(value) : value;
     return (
       <>
-        {Object.entries(value)
+        {Object.entries(fields)
           .filter(([k]) => k !== 'kind' && k !== 'id' && k !== 'variant')
           .map(([k, v]) => (
             <Fields
@@ -125,7 +128,7 @@ export function Fields(props: Props) {
               parent={field}
               update={(n) =>
                 update({
-                  ...value,
+                  ...fields,
                   [k]: n,
                   ...(k === 'src' && 'alt' in value ? { video: /\.mp4$/i.test(n) } : {}),
                 })
@@ -134,6 +137,7 @@ export function Fields(props: Props) {
           ))}
       </>
     );
+  }
   if (typeof value === 'boolean')
     return (
       <label className="check">
