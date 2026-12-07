@@ -9,7 +9,7 @@ export type PortfolioSelection = { section: number; item?: number };
 type Translate = ReturnType<typeof useT>;
 
 export function sectionName(section: Section, t: Translate) {
-  if (section.kind === 'intro') return 'About';
+  if (section.kind === 'intro') return 'HERO + CV';
   if ('label' in section && section.label) return section.label;
   return ('title' in section && section.title) || t(...names[section.kind]);
 }
@@ -19,11 +19,13 @@ function itemName(item: SiteCase | SiteLogo, index: number, t: Translate) {
   return item.description || item.brand || item.client || t('Логотип', 'Logo') + ' ' + (index + 1);
 }
 
-export function PortfolioMenu({ sections, selection, select, busy }: {
+export function PortfolioMenu({ sections, selection, select, busy, expanded, disclosure }: {
   sections: Section[];
   selection?: PortfolioSelection;
   select: (section: number, item?: number) => void;
   busy: boolean;
+  expanded: Record<string, boolean>;
+  disclosure: (id: string, label: string) => ReactNode;
 }) {
   const t = useT();
   return (
@@ -31,17 +33,22 @@ export function PortfolioMenu({ sections, selection, select, busy }: {
       {sections.map((section, i) => {
         const active = selection?.section === i;
         const items = section.kind === 'cases' ? section.projects : section.kind === 'logos' ? section.logos : [];
+        const label = sectionName(section, t).toUpperCase();
+        const listId = 'portfolio-items-' + i;
         return (
           <li key={i}>
-            <button disabled={busy} aria-current={active && selection.item === undefined ? 'page' : undefined}
-              onClick={() => select(i)}>
-              {sectionName(section, t)}
-            </button>
-            {active && items.length > 0 && (
-              <ul className="catalog-pages portfolio-items">
+            <div className="nav-row">
+              <button disabled={busy} aria-current={active && selection.item === undefined ? 'page' : undefined}
+                onClick={() => select(i)}>
+                {label}
+              </button>
+              {items.length > 0 && disclosure(listId, label)}
+            </div>
+            {items.length > 0 && (
+              <ul className="catalog-pages portfolio-items" id={listId} aria-label={label} hidden={!expanded[listId]}>
                 {items.map((item, j) => (
                   <li key={j}>
-                    <button disabled={busy} aria-current={selection.item === j ? 'page' : undefined}
+                    <button disabled={busy} aria-current={active && selection.item === j ? 'page' : undefined}
                       onClick={() => select(i, j)}>
                       {itemName(item, j, t)}
                     </button>
@@ -65,8 +72,9 @@ function addProjectLabel(anchor: string, t: Translate) {
   }
 }
 
-function BrandingProjectEditor({ project, update, uploads, error }: {
+function DesignProjectEditor({ project, squareDesktopCover, update, uploads, error }: {
   project: SiteCase;
+  squareDesktopCover: boolean;
   update: (project: SiteCase) => void;
   uploads: Uploads;
   error: (code: string) => void;
@@ -75,7 +83,9 @@ function BrandingProjectEditor({ project, update, uploads, error }: {
   const positionsId = useId();
   const cardCover = cardCoverSource(project);
   function field(key: keyof SiteCase, value = project[key]) {
-    return <Fields field={key} value={value} uploads={uploads} error={error} update={next =>
+    return <Fields field={key} value={value} uploads={uploads} error={error}
+      squareDesktopCover={key === 'cardCover' && squareDesktopCover}
+      fallbackCover={key === 'mobileCardCover' ? cardCover : undefined} update={next =>
       update({ ...project, ...(key === 'cover' ? { cardCover } : {}), [key]: next })
     } />;
   }
@@ -83,30 +93,37 @@ function BrandingProjectEditor({ project, update, uploads, error }: {
     <>
       <section className="block inside">
         <h2>{t('Оформление карточки', 'Card appearance')}</h2>
-        {field('number')}
-        <label>
-          {t('Заголовок', 'Title')}
-          <input value={project.name} onChange={event => update({ ...project, name: event.target.value })} />
-        </label>
-        {field('cardCover', cardCover)}
-        {field('mobileCardCover', project.mobileCardCover ?? '')}
-        <label>
-          {t(...names.coverPosition)}
-          <input list={positionsId} value={project.coverPosition ?? 'center'}
-            onChange={event => update({ ...project, coverPosition: event.target.value })} />
-          <datalist id={positionsId}>
-            {['left top', 'center top', 'right top', 'left center', 'center', 'right center',
-              'left bottom', 'center bottom', 'right bottom'].map(position =>
-              <option key={position} value={position} />)}
-          </datalist>
-        </label>
-        {field('tone')}
-        {field('showArtworkPreviews', project.showArtworkPreviews ?? false)}
+        <div className="card-fields">
+          {field('number')}
+          <label>
+            {t('Заголовок', 'Title')}
+            <input value={project.name} onChange={event => update({ ...project, name: event.target.value })} />
+          </label>
+        </div>
+        <div className="card-fields">
+          {field('cardCover', cardCover)}
+          {field('mobileCardCover', project.mobileCardCover ?? '')}
+          <label>
+            {t(...names.coverPosition)}
+            <input list={positionsId} value={project.coverPosition ?? 'center'}
+              onChange={event => update({ ...project, coverPosition: event.target.value })} />
+            <datalist id={positionsId}>
+              {['left top', 'center top', 'right top', 'left center', 'center', 'right center',
+                'left bottom', 'center bottom', 'right bottom'].map(position =>
+                <option key={position} value={position} />)}
+            </datalist>
+          </label>
+        </div>
+        <div className="card-fields">
+          {field('tone')}
+          {field('showArtworkPreviews', project.showArtworkPreviews ?? false)}
+          {field('darkenCard', project.darkenCard ?? !!project.showArtworkPreviews)}
+        </div>
       </section>
       <section className="block inside">
         <h2>{t('Контент проекта', 'Project content')}</h2>
-        {field('cover')}
         {field('credits')}
+        {field('cover')}
         {field('sections')}
       </section>
     </>
@@ -180,12 +197,10 @@ export function PortfolioSectionEditor({ section, itemIndex, selectItem, update,
   if (section.kind === 'cases') {
     return collection('projects', section.projects, projects => update({ ...section, projects }),
       newDesignProject, addProjectLabel(section.anchor, t),
-      section.anchor === 'branding' ? (project, updateProject) =>
-        <BrandingProjectEditor project={project} update={updateProject} uploads={uploads} error={error} />
-        : (project, updateProject) => (
-          <Fields field="projects" value={{ ...project, mobileCardCover: project.mobileCardCover ?? '' }}
-            uploads={uploads} error={error} update={updateProject} />
-        ));
+      (project, updateProject) => (
+        <DesignProjectEditor project={project} squareDesktopCover={section.anchor === 'ai-workflow'}
+          update={updateProject} uploads={uploads} error={error} />
+      ));
   }
   if (section.kind === 'logos') {
     return collection('logos', section.logos, logos => update({ ...section, logos }),

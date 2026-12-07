@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import { useId, useRef, type ReactNode } from 'react';
 import { useT, names } from './i18n';
 import { media } from './assets';
 import { splitDetails } from './projectDetails';
@@ -12,6 +12,8 @@ type Props = {
   uploads: Uploads;
   parent?: string;
   catalogPath?: string;
+  squareDesktopCover?: boolean;
+  fallbackCover?: string;
   error: (code: string) => void;
 };
 const mediaFields = ['image', 'cover', 'cardCover', 'mobileCardCover', 'src', 'mobile', 'blackSrc', 'whiteSrc', 'gallery', 'images'];
@@ -19,7 +21,7 @@ const mediaFields = ['image', 'cover', 'cardCover', 'mobileCardCover', 'src', 'm
 const addLabels: Record<string, [string, string]> = {
   cv: ['Добавить место работы', 'Add work experience'],
   credits: ['Добавить участника', 'Add credit'],
-  cover: ['Добавить обложку', 'Add cover'],
+  cover: ['Добавить изображение или видео', 'Add image or video'],
   sections: ['Добавить раздел проекта', 'Add project section'],
   images: ['Добавить изображение или видео', 'Add image or video'],
   mockups: ['Добавить мокап', 'Add mockup'],
@@ -83,8 +85,9 @@ export function Fields(props: Props) {
   const { field, value, update, parent = '', uploads, error } = props;
   const t = useT();
   const hintId = useId();
+  const fileInput = useRef<HTMLInputElement>(null);
   const projectCover = (props.catalogPath === '/projects') && parent === 'items' && field === 'image';
-  const fieldName = projectCover ? 'cover' : field;
+  const fieldName = projectCover ? 'cover' : field === 'cover' && Array.isArray(value) ? 'introMedia' : field;
   const label = names[fieldName] ? t(...names[fieldName]) : fieldName;
   const projectCards = props.catalogPath === '/projects' && field === 'items';
   if (Array.isArray(value)) {
@@ -93,9 +96,9 @@ export function Fields(props: Props) {
     if (props.catalogPath === '/exhibitions' && field === 'items') addLabel = t('Добавить выставку', 'Add exhibition');
     const replace = (i: number, item: unknown) => update(value.map((v, j) => (j === i ? item : v)));
     return (
-      <fieldset className={projectCards ? 'project-cards' : undefined}>
+      <fieldset>
         <legend>
-          {label} · {value.length}
+          {label} <small>· {value.length}</small>
         </legend>
         {value.map((item, i) => (
           <details key={i} className="nested">
@@ -104,6 +107,7 @@ export function Fields(props: Props) {
                 item?.name ||
                 item?.label ||
                 item?.description ||
+                item?.alt ||
                 (typeof item === 'string' && item.split('/').pop()) ||
                 label}{' '}
               <small>{i + 1}</small>
@@ -185,15 +189,21 @@ export function Fields(props: Props) {
     );
   }
   if (mediaFields.includes(field)) {
-    const url = value && (uploads.get(value)?.url || media(value));
+    const cardImage = field === 'cardCover' || field === 'mobileCardCover';
+    const source = value || props.fallbackCover;
+    const upload = source && uploads.get(source);
+    const url = source && (upload?.url || media(source));
+    const filename = source && (upload?.file.name || source.split('/').pop());
     const allowVideo = field === 'src' || field === 'images';
     const isVideo = /\.mp4$/i.test(value);
     return (
-      <div className="media-field">
+      <div className="media-field" role={cardImage ? 'group' : undefined} aria-label={cardImage ? label : undefined}>
         <label>
           {label}
           <input
             type="file"
+            ref={fileInput}
+            hidden={cardImage}
             aria-describedby={projectCover || field === 'cardCover' || field === 'mobileCardCover' ? hintId : undefined}
             accept={
               'image/jpeg,image/png,image/webp,image/avif,image/gif' + (allowVideo ? ',video/mp4' : '')
@@ -201,6 +211,7 @@ export function Fields(props: Props) {
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (!file) return;
+              if (cardImage) e.currentTarget.value = '';
               const ext = (
                 {
                   'image/jpeg': 'jpg',
@@ -221,9 +232,29 @@ export function Fields(props: Props) {
             }}
           />
         </label>
+        {cardImage && (
+          <>
+            <div className="cover-actions">
+              <button type="button" aria-describedby={hintId} onClick={() => fileInput.current?.click()}>
+                {value ? t('Заменить файл', 'Replace file') : t('Загрузить файл', 'Upload file')}
+              </button>
+              <button type="button" disabled={!value} onClick={() => update('')}>
+                {t('Удалить файл', 'Remove file')}
+              </button>
+            </div>
+            <p className="cover-status" aria-live="polite">
+              {value ? filename : source
+                ? t('Используется основная обложка', 'Using the main cover') + ' · ' + filename
+                : t('Обложка не загружена', 'No cover uploaded')}
+            </p>
+          </>
+        )}
         {field === 'cardCover' && (
           <small id={hintId}>
-            {t(
+            {props.squareDesktopCover ? t(
+              'Для компьютера рекомендуем 1600 × 1600 пикселей (1:1).',
+              'For desktop, use a 1600 × 1600 px image (1:1).',
+            ) : t(
               'Для компьютера рекомендуем 2400 × 1000 пикселей (12:5).',
               'For desktop, use a 2400 × 1000 px image (12:5).',
             )}
@@ -252,9 +283,9 @@ export function Fields(props: Props) {
             ) : (
               <img src={url} alt="" loading="lazy" />
             )}
-            <button type="button" onClick={() => update('')}>
+            {!cardImage && <button type="button" onClick={() => update('')}>
               {t('Убрать файл', 'Clear file')}
-            </button>
+            </button>}
           </div>
         )}
       </div>

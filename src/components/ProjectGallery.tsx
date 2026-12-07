@@ -159,6 +159,7 @@ export function ProjectGallery({ section, projects }: { section: string; project
                 <div className="branding-slide" key={i} aria-hidden={i !== active && !visible.includes(i)}>
                   <button
                     type="button" className="branding-card" data-tone={card.tone}
+                    data-dimmed={card.darkenCard ?? !!card.showArtworkPreviews}
                     aria-haspopup="dialog" aria-label={`Open ${card.name}, project ${card.number}`}
                     tabIndex={i === active ? 0 : -1}
                     onClick={event => {

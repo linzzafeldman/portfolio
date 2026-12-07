@@ -8,6 +8,7 @@ export type PortfolioProject = {
   number: string;
   tone: 'dark' | 'light';
   showArtworkPreviews?: boolean;
+  darkenCard?: boolean;
   cardCover?: string;
   mobileCardCover?: string;
   coverPosition?: string;

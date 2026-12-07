@@ -451,6 +451,7 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 
 .branding-card {
   position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   width: 100%;
@@ -475,8 +476,16 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   height: 100%;
   object-fit: cover;
   border-radius: inherit;
-  opacity: .6;
 }
+.branding-card[data-dimmed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(0 0 0 / 30%);
+  pointer-events: none;
+}
+.branding-card > span { z-index: 1; }
 .branding-card:has(.branding-card-cover) { background: #181818; }
 .branding-card:has(.branding-card-cover) .type-page { position: relative; color: white; }
 .branding-card:has(.branding-card-cover) .portfolio-logo-number { color: white; }

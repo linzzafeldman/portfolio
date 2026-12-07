@@ -7,6 +7,7 @@ export function newDesignProject(): SiteCase {
     number: '001',
     tone: 'dark',
     showArtworkPreviews: true,
+    darkenCard: false,
     credits: [],
     cover: [],
     sections: [],

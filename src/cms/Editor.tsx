@@ -75,7 +75,7 @@ export function Editor({ token, initial, logout }: Props) {
   function expand(address: string, open: boolean) {
     setExpanded(previous => ({ ...previous, [address]: open }));
   }
-  function disclosure(address: string, label: string, listId: string) {
+  function disclosure(address: string, label: string, listId = address) {
     const open = !!expanded[address];
     return (
       <button className="nav-toggle" aria-expanded={open} aria-controls={listId}
@@ -87,6 +87,7 @@ export function Editor({ token, initial, logout }: Props) {
   }
   function selectPortfolio(section: number, item?: number) {
     selectPage('/portfolio');
+    expand('portfolio-items-' + section, true);
     setPortfolioSelection({ section, item });
   }
   function selectPage(address: string) {
@@ -305,7 +306,7 @@ export function Editor({ token, initial, logout }: Props) {
                 {disclosure(portfolio.path, 'Design Portfolio', 'portfolio-pages')}
               </div>
               <div id="portfolio-pages" hidden={!expanded[portfolio.path]}>
-                <PortfolioMenu sections={portfolio.sections} busy={busy}
+                <PortfolioMenu sections={portfolio.sections} busy={busy} expanded={expanded} disclosure={disclosure}
                   selection={!adding && path === portfolio.path ? portfolioSelection : undefined}
                   select={selectPortfolio} />
               </div>

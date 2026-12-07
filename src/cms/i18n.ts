@@ -53,6 +53,8 @@ export const names: Record<string, [string, string]> = {
   curator: ['Куратор', 'Curator'],
   cover: ['Обложка', 'Cover'],
   cardCover: ['Обложка карточки', 'Card cover'],
+  introMedia: ['Изображения и видео в начале проекта', 'Opening images and videos'],
+  darkenCard: ['Затемнить карточку на 30%', 'Darken card by 30%'],
   mobileCardCover: ['Обложка для телефона и планшета', 'Phone and tablet cover'],
   credit: ['Автор фотографии', 'Photo credit'],
   gallery: ['Фотографии', 'Photographs'],
