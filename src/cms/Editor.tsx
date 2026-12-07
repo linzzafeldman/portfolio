@@ -393,7 +393,7 @@ export function Editor({ token, initial, logout }: Props) {
               </details>
               <h2>{t('Разделы страницы', 'Page sections')}</h2>
               {page.sections.map((s, i) => (
-                <details className="block" key={i}>
+                <details className="block" key={i} open={page.path === '/projects' && s.kind === 'index'}>
                   <summary>
                     <span>{('title' in s && s.title) || t(...names[s.kind])}</span>
                     <small>{t(...names[s.kind])}</small>
