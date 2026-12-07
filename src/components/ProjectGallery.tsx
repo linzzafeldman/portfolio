@@ -1,12 +1,27 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PortfolioProject } from '../portfolioProject';
 import { CarouselControls, PortfolioDialog, usePortfolioCarousel } from './PortfolioCarousel';
 
-export function ScreenGallery({ images, title }: { images: PortfolioProject['cover']; title: string }) {
+export function ScreenGallery({ images, title, showThumbnails = false }: {
+  images: PortfolioProject['cover'];
+  title: string;
+  showThumbnails?: boolean;
+}) {
   const viewport = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const dragStart = useRef<number | null>(null);
+  const activeImage = useRef<HTMLImageElement>(null);
+  useLayoutEffect(() => {
+    const image = activeImage.current;
+    const gallery = viewport.current?.parentElement;
+    if (!image || !gallery || !showThumbnails || images.length < 2) return;
+    const update = () => gallery.style.setProperty('--work-image-width', image.getBoundingClientRect().width + 'px');
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(image);
+    return () => observer.disconnect();
+  }, [active, images.length, showThumbnails]);
   function step(direction: number) {
     const el = viewport.current;
     if (!el || images.length < 2) return;
@@ -42,11 +57,25 @@ export function ScreenGallery({ images, title }: { images: PortfolioProject['cov
       >
         {images.map((image, i) => (
           <div className="branding-image" key={i} aria-hidden={i !== active}>
-            {image ? <img src={image.src} alt={image.alt} loading="lazy" /> : <span className="type-subheading">{title}</span>}
+            {image ? <img ref={showThumbnails && i === active ? activeImage : undefined} src={image.src} alt={image.alt} loading="lazy" /> : <span className="type-subheading">{title}</span>}
           </div>
         ))}
       </div>
       {images.length > 1 && <CarouselControls onPrevious={() => step(-1)} onNext={() => step(1)} item="image" />}
+      {showThumbnails && images.length > 1 && (
+        <div className="work-thumbnails" role="group" aria-label="Views of this artwork">
+          {images.map((image, index) => image && (
+            <button key={index} type="button" aria-current={index === active ? 'true' : undefined}
+              aria-label={'Show view ' + (index + 1) + ' of ' + images.length}
+              onClick={() => {
+                const el = viewport.current;
+                if (el) el.scrollTo({ left: index * el.clientWidth, behavior: 'instant' });
+              }}>
+              <img src={image.src} alt="" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

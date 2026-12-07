@@ -52,7 +52,7 @@ export function WorksGallery({ artworks }: ComponentProps<typeof Gallery>) {
           <p className="type-metadata">{work.description}</p>
         </div>
         <div className="work-media">
-          {open && <ScreenGallery key={work.id} title={work.title}
+          {open && <ScreenGallery key={work.id} title={work.title} showThumbnails
             images={views.map((src, i) => ({ src, alt: work.title + ' View ' + (i + 1) }))} />}
         </div>
         <nav className="branding-page-nav work-nav" aria-label="Artworks">
