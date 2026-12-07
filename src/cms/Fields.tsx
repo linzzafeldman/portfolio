@@ -75,10 +75,14 @@ export function Fields(props: Props) {
   const projectCover = (props.catalogPath === '/projects') && parent === 'items' && field === 'image';
   const fieldName = projectCover ? 'cover' : field;
   const label = names[fieldName] ? t(...names[fieldName]) : fieldName;
+  const projectCards = props.catalogPath === '/projects' && field === 'items';
   if (Array.isArray(value)) {
+    let addLabel = t('Добавить', 'Add');
+    if (projectCards) addLabel = t('Добавить проект', 'Add project');
+    if (props.catalogPath === '/exhibitions' && field === 'items') addLabel = t('Добавить выставку', 'Add exhibition');
     const replace = (i: number, item: unknown) => update(value.map((v, j) => (j === i ? item : v)));
     return (
-      <fieldset className={(props.catalogPath === '/projects') && field === 'items' ? 'project-cards' : undefined}>
+      <fieldset className={projectCards ? 'project-cards' : undefined}>
         <legend>
           {label} · {value.length}
         </legend>
@@ -107,15 +111,13 @@ export function Fields(props: Props) {
           </details>
         ))}
         <button type="button" onClick={() => update([...value, arrayItem(field, parent)])}>
-          + {props.catalogPath === '/exhibitions' && field === 'items'
-            ? t('Добавить выставку', 'Add exhibition')
-            : t('Добавить', 'Add')}
+          + {addLabel}
         </button>
       </fieldset>
     );
   }
   if (value !== null && typeof value === 'object') {
-    const isProject = value.kind === 'project' || ((props.catalogPath === '/projects') && field === 'items');
+    const isProject = value.kind === 'project' || projectCards;
     const fields = isProject && typeof value.metadata === 'string' ? splitDetails(value) : value;
     return (
       <>
