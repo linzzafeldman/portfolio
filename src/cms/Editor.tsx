@@ -45,7 +45,7 @@ export function Editor({ token, initial, logout }: Props) {
     [site, setSite] = useState(initial.site);
   const [path, setPath] = useState('/'),
     [kind, setKind] = useState<Section['kind']>('text');
-  const [artOpen, setArtOpen] = useState(false);
+  const [artOpen, setArtOpen] = useState(true);
   const [adding, setAdding] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -253,10 +253,7 @@ export function Editor({ token, initial, logout }: Props) {
               className={address === '/portfolio' ? 'nav-section' : 'nav-system'}
               aria-current={!adding && path === address ? 'page' : undefined}
               disabled={busy}
-              onClick={() => {
-                selectPage(address);
-                setArtOpen(false);
-              }}
+              onClick={() => selectPage(address)}
             >
               {label}
             </button>
