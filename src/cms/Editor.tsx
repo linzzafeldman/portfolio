@@ -20,6 +20,25 @@ const kinds: Section['kind'][] = [
 ];
 type Props = { token: string; initial: Snapshot; logout: () => void };
 
+function artNavigation(pages: SitePage[]) {
+  const children = new Map<string, SitePage[]>();
+  for (const path of ['/projects', '/exhibitions']) {
+    const catalog = pages.find(page => page.path === path);
+    if (!catalog) continue;
+    const detailPages = pages.filter(page => page.path.startsWith(path + '/'));
+    const byPath = new Map(detailPages.map(page => [page.path, page]));
+    const links = catalog.sections.flatMap(section =>
+      section.kind === 'index' ? section.items.map(item => item.href) : [],
+    );
+    // Match the published catalogue order and include pages without a card.
+    const orderedPaths = new Set([...links, ...byPath.keys()]);
+    children.set(path, Array.from(orderedPaths).flatMap(href => byPath.get(href) ?? []));
+  }
+  const nested = new Set(Array.from(children.values()).flat());
+  return pages.filter(page => !nested.has(page) && page.path !== '/portfolio' && page.path !== '/design-system')
+    .map(page => ({ page, children: children.get(page.path) ?? [] }));
+}
+
 export function Editor({ token, initial, logout }: Props) {
   const t = useT();
   const [base, setBase] = useState(initial),
@@ -53,6 +72,18 @@ export function Editor({ token, initial, logout }: Props) {
     setPath(address);
     setAdding(false);
     setError('');
+  }
+  function pageButton(item: SitePage) {
+    return (
+      <button
+        aria-current={!adding && item.path === path ? 'page' : undefined}
+        disabled={busy}
+        onClick={() => selectPage(item.path)}
+      >
+        {item.label}
+        <small>{item.path}</small>
+      </button>
+    );
   }
   function change(next: Site) {
     setSite(next);
@@ -200,17 +231,18 @@ export function Editor({ token, initial, logout }: Props) {
             >
               + {t('Новая страница', 'New page')}
             </button>
-            {site.pages.filter(p => p.path !== '/portfolio' && p.path !== '/design-system').map(p => (
-              <button
-                key={p.path}
-                aria-current={!adding && p === page ? 'page' : undefined}
-                disabled={busy}
-                onClick={() => selectPage(p.path)}
-              >
-                {p.label}
-                <small>{p.path}</small>
-              </button>
-            ))}
+            <ul className="art-page-list">
+              {artNavigation(site.pages).map(({ page: item, children }) => (
+                <li key={item.path}>
+                  {pageButton(item)}
+                  {children.length > 0 && (
+                    <ul className="catalog-pages" aria-label={item.label}>
+                      {children.map(child => <li key={child.path}>{pageButton(child)}</li>)}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
           {[
             { address: '/portfolio', label: 'Design Portfolio' },

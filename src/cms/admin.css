@@ -233,6 +233,20 @@ aside nav button {
   max-height: 45vh;
   overflow-y: auto;
 }
+.art-page-list,
+.catalog-pages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.art-page-list button {
+  width: 100%;
+}
+.catalog-pages {
+  margin: 0 0 0.5rem 0.7rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid #cfd2cc;
+}
 aside nav button[aria-current='page'] {
   background: #e0e7dc;
 }
