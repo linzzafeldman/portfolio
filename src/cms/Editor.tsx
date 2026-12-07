@@ -73,14 +73,17 @@ export function Editor({ token, initial, logout }: Props) {
     setAdding(false);
     setError('');
   }
-  function pageButton(item: SitePage) {
+  function pageButton(item: SitePage, nested = false) {
+    const label = nested
+      ? item.label.toLowerCase().replace(/\p{L}/u, letter => letter.toUpperCase())
+      : item.label.toUpperCase();
     return (
       <button
         aria-current={!adding && item.path === path ? 'page' : undefined}
         disabled={busy}
         onClick={() => selectPage(item.path)}
       >
-        {item.label}
+        {label}
         <small>{item.path}</small>
       </button>
     );
@@ -237,7 +240,7 @@ export function Editor({ token, initial, logout }: Props) {
                   {pageButton(item)}
                   {children.length > 0 && (
                     <ul className="catalog-pages" aria-label={item.label}>
-                      {children.map(child => <li key={child.path}>{pageButton(child)}</li>)}
+                      {children.map(child => <li key={child.path}>{pageButton(child, true)}</li>)}
                     </ul>
                   )}
                 </li>
