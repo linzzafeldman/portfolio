@@ -1,3 +1,5 @@
+@import '../styles/menu-type.css';
+
 @font-face {
   font-family: Inter;
   src: url('/fonts/inter-latin.woff2') format('woff2');
@@ -108,8 +110,7 @@ small,
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-weight: 650;
-  font-size: 1.12rem;
+  color: #000;
   text-decoration: none;
 }
 .top img {

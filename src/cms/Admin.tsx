@@ -164,9 +164,9 @@ function Admin() {
   return (
     <LanguageContext.Provider value={lang}>
       <header className="top">
-        <a href="/" aria-label="Olga Feldman">
+        <a href="/" className="type-menu">
           <img src={logo} alt="" />
-          Olga Feldman
+          OLGA FELDMAN
         </a>
         <div role="group" aria-label={lang === 'ru' ? 'Язык интерфейса' : 'Interface language'}>
           {(['ru', 'en'] as const).map((code) => (

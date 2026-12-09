@@ -1,0 +1,25 @@
+@font-face {
+  font-family: 'Geologica';
+  src: url('/fonts/geologica-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root { --text-base: 1rem; }
+
+@media (min-width: 48em) {
+  :root { --text-base: 1.0625rem; }
+}
+@media (min-width: 64em) {
+  :root { --text-base: 1.125rem; }
+}
+@media (min-width: 120em) {
+  :root { --text-base: 1.25rem; }
+}
+
+.type-menu, .type-menu-small, .type-menu-large {
+  font: var(--font-weight-normal, 200) var(--menu-size, var(--text-base))/1.5 var(--font-heading, 'Geologica', 'Inter', system-ui, sans-serif);
+  letter-spacing: var(--type-tracking, .05em);
+  text-transform: uppercase;
+}

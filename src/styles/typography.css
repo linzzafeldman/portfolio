@@ -1,3 +1,5 @@
+@import './menu-type.css';
+
 /* Public type roles. The specimens use the same classes as the site. */
 :root {
   --font-heading: 'Geologica', var(--font-sans);
@@ -29,11 +31,6 @@ body, .type-body, .type-metadata, .type-cv {
 .type-cv { line-height: 1.45; }
 .type-cv strong { font-weight: 700; }
 
-.type-menu, .type-menu-small, .type-menu-large {
-  font: var(--font-weight-normal) var(--menu-size, var(--text-base))/1.5 var(--font-heading);
-  letter-spacing: var(--type-tracking);
-  text-transform: uppercase;
-}
 .type-menu-small { font-size: var(--caption-size); }
 .type-menu-large, .mobile-menu-stack { --menu-size: var(--text-xl); }
 

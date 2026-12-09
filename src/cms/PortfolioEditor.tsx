@@ -50,7 +50,7 @@ export function PortfolioMenu({ sections, selection, select, busy, expanded, dis
                   <li key={j}>
                     <button disabled={busy} aria-current={active && selection.item === j ? 'page' : undefined}
                       onClick={() => select(i, j)}>
-                      {itemName(item, j, t)}
+                      {section.kind === 'logos' ? String(j + 1).padStart(3, '0') : itemName(item, j, t)}
                     </button>
                   </li>
                 ))}

@@ -9,7 +9,6 @@
   --grid-gap: clamp(.75rem, 1.6vw, 2rem);
   --header-height: 4rem;
   --display-size: clamp(2.75rem, 1.55rem + 4.6vw, 8rem);
-  --text-base: 1rem;
   --text-lg: calc(var(--text-base) * 1.125);
   --text-xl: calc(var(--text-base) * 1.375);
   --text-2xl: calc(var(--text-base) * 1.75);
@@ -26,7 +25,6 @@
     --layout-mode: "Tablet";
     --gutter: 2rem;
     --header-height: 4.5rem;
-    --text-base: 1.0625rem;
     --intro-columns: minmax(0, 1.8fr) minmax(0, 1fr);
     --portrait-width: 100%;
     --project-columns: 2;
@@ -40,7 +38,6 @@
     --layout-mode: "Laptop";
     --gutter: clamp(2rem, 3vw, 3.5rem);
     --header-height: 5rem;
-    --text-base: 1.125rem;
     --intro-columns: minmax(0, 56fr) minmax(0, 44fr);
     --workflow-columns: 3;
     --logo-columns: 4;
@@ -54,7 +51,6 @@
     --site-width: 106rem;
     --detail-width: 76rem;
     --header-height: 6rem;
-    --text-base: 1.25rem;
     --intro-columns: minmax(0, 1.7fr) minmax(0, 1fr);
     --logo-columns: 6;
   }
