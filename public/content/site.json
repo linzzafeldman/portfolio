@@ -307,6 +307,148 @@
           "title": "Branding projects",
           "projects": [
             {
+              "name": "Panda Trading Systems",
+              "number": "004",
+              "tone": "dark",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "Panda Trading Systems"
+                },
+                {
+                  "label": "brand",
+                  "text": "Panda Trading Systems"
+                }
+              ],
+              "showArtworkPreviews": true,
+              "cover": [
+                {
+                  "src": "/portfolio/branding/panda/embroidered-shirt.webp",
+                  "alt": "Blue panda emblem embroidered on a black T-shirt"
+                }
+              ],
+              "sections": [
+                {
+                  "title": "Challenge and solution",
+                  "text": "Panda Trading Systems builds technology for brokers. The faceted panda head identifies the company, while illustrations taken from its trading interfaces show what the products do.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/panda/faceted-panda.webp",
+                      "alt": "Panda head built from coloured facets, with outline and single-colour variants"
+                    },
+                    {
+                      "src": "/portfolio/branding/panda/interface-illustrations.webp",
+                      "alt": "Trading interface illustrations with price charts, order panels and account screens"
+                    }
+                  ]
+                },
+                {
+                  "title": "Identity",
+                  "text": "The panda head changes scale across the merchandise. A single outline fills the canvas bag, while rows of small coloured silhouettes wrap around the coffee cups.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/panda/canvas-tote.webp",
+                      "alt": "Black canvas tote with a large white panda emblem"
+                    },
+                    {
+                      "src": "/portfolio/branding/panda/patterned-cups.webp",
+                      "alt": "Dark paper cups patterned with blue, green and coral panda silhouettes"
+                    }
+                  ]
+                },
+                {
+                  "title": "Brandbook",
+                  "text": "A square unit sets the spacing between the panda head and the wordmark. The colour guide specifies the blues, greens and coral reds used in the mark and its applications.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/panda/diagonal-overview.webp",
+                      "alt": "Diagonal arrangement of Panda Trading Systems guideline pages showing the faceted panda, colour system and applications"
+                    },
+                    {
+                      "src": "/portfolio/branding/panda/logo-construction.webp",
+                      "alt": "Panda Trading Systems logo on its construction and clear-space grid"
+                    },
+                    {
+                      "src": "/portfolio/branding/panda/brand-colours.webp",
+                      "alt": "Panda blue, green and red colour specifications with tints and shades"
+                    }
+                  ]
+                }
+              ],
+              "coverPosition": "center"
+            },
+            {
+              "name": "CONNECTISH",
+              "number": "003",
+              "tone": "dark",
+              "credits": [
+                {
+                  "label": "client",
+                  "text": "Connectish"
+                },
+                {
+                  "label": "brand",
+                  "text": "Connectish"
+                }
+              ],
+              "showArtworkPreviews": true,
+              "cover": [
+                {
+                  "src": "/portfolio/branding/connectish/notebooks.webp",
+                  "alt": "Connectish spiral notebooks with turquoise and orange geometric covers"
+                }
+              ],
+              "sections": [
+                {
+                  "title": "Challenge and solution",
+                  "text": "Connectish is a software development company. To give collaboration a visual form, small geometric pieces join on an isometric grid. The pieces can stand alone as symbols or grow into a larger illustration.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/connectish/collaborative.webp",
+                      "alt": "Connectish’s Collaborative composition with interlocking turquoise shapes"
+                    },
+                    {
+                      "src": "/portfolio/branding/connectish/isometric-illustration.webp",
+                      "alt": "Orange and turquoise shapes assembled into an isometric illustration"
+                    }
+                  ]
+                },
+                {
+                  "title": "Identity",
+                  "text": "On the tote bags, each colourway carries a different graphic. At exhibition scale, the same geometric vocabulary connects the backdrop, side panels and welcome desk.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/connectish/tote-bags.webp",
+                      "alt": "Blue, orange and black Connectish tote bags"
+                    },
+                    {
+                      "src": "/portfolio/branding/connectish/exhibition-booth.webp",
+                      "alt": "Connectish exhibition stand with illustrated panels and a branded counter"
+                    }
+                  ]
+                },
+                {
+                  "title": "Brandbook",
+                  "text": "The guidelines set out the wordmark’s proportions and clear space, then show how the repeating pattern works in the blue and orange palettes.",
+                  "images": [
+                    {
+                      "src": "/portfolio/branding/connectish/diagonal-overview.webp",
+                      "alt": "Diagonal arrangement of Connectish guideline pages showing the wordmark, geometric patterns, colours and stationery"
+                    },
+                    {
+                      "src": "/portfolio/branding/connectish/wordmark-grid.webp",
+                      "alt": "Connectish wordmark construction and clear-space diagram"
+                    },
+                    {
+                      "src": "/portfolio/branding/connectish/pattern-colours.webp",
+                      "alt": "Two colourways of the Connectish pattern with their component swatches"
+                    }
+                  ]
+                }
+              ],
+              "coverPosition": "center"
+            },
+            {
               "name": "GET IT",
               "credits": [
                 {
@@ -448,148 +590,6 @@
                     {
                       "src": "/portfolio/branding/notix/palette.webp",
                       "alt": "NOTIX colour specifications and diagrams of the colour proportions"
-                    }
-                  ]
-                }
-              ],
-              "coverPosition": "center"
-            },
-            {
-              "name": "CONNECTISH",
-              "number": "003",
-              "tone": "dark",
-              "credits": [
-                {
-                  "label": "client",
-                  "text": "Connectish"
-                },
-                {
-                  "label": "brand",
-                  "text": "Connectish"
-                }
-              ],
-              "showArtworkPreviews": true,
-              "cover": [
-                {
-                  "src": "/portfolio/branding/connectish/notebooks.webp",
-                  "alt": "Connectish spiral notebooks with turquoise and orange geometric covers"
-                }
-              ],
-              "sections": [
-                {
-                  "title": "Challenge and solution",
-                  "text": "Connectish is a software development company. To give collaboration a visual form, small geometric pieces join on an isometric grid. The pieces can stand alone as symbols or grow into a larger illustration.",
-                  "images": [
-                    {
-                      "src": "/portfolio/branding/connectish/collaborative.webp",
-                      "alt": "Connectish’s Collaborative composition with interlocking turquoise shapes"
-                    },
-                    {
-                      "src": "/portfolio/branding/connectish/isometric-illustration.webp",
-                      "alt": "Orange and turquoise shapes assembled into an isometric illustration"
-                    }
-                  ]
-                },
-                {
-                  "title": "Identity",
-                  "text": "On the tote bags, each colourway carries a different graphic. At exhibition scale, the same geometric vocabulary connects the backdrop, side panels and welcome desk.",
-                  "images": [
-                    {
-                      "src": "/portfolio/branding/connectish/tote-bags.webp",
-                      "alt": "Blue, orange and black Connectish tote bags"
-                    },
-                    {
-                      "src": "/portfolio/branding/connectish/exhibition-booth.webp",
-                      "alt": "Connectish exhibition stand with illustrated panels and a branded counter"
-                    }
-                  ]
-                },
-                {
-                  "title": "Brandbook",
-                  "text": "The guidelines set out the wordmark’s proportions and clear space, then show how the repeating pattern works in the blue and orange palettes.",
-                  "images": [
-                    {
-                      "src": "/portfolio/branding/connectish/diagonal-overview.webp",
-                      "alt": "Diagonal arrangement of Connectish guideline pages showing the wordmark, geometric patterns, colours and stationery"
-                    },
-                    {
-                      "src": "/portfolio/branding/connectish/wordmark-grid.webp",
-                      "alt": "Connectish wordmark construction and clear-space diagram"
-                    },
-                    {
-                      "src": "/portfolio/branding/connectish/pattern-colours.webp",
-                      "alt": "Two colourways of the Connectish pattern with their component swatches"
-                    }
-                  ]
-                }
-              ],
-              "coverPosition": "center"
-            },
-            {
-              "name": "Panda Trading Systems",
-              "number": "004",
-              "tone": "dark",
-              "credits": [
-                {
-                  "label": "client",
-                  "text": "Panda Trading Systems"
-                },
-                {
-                  "label": "brand",
-                  "text": "Panda Trading Systems"
-                }
-              ],
-              "showArtworkPreviews": true,
-              "cover": [
-                {
-                  "src": "/portfolio/branding/panda/embroidered-shirt.webp",
-                  "alt": "Blue panda emblem embroidered on a black T-shirt"
-                }
-              ],
-              "sections": [
-                {
-                  "title": "Challenge and solution",
-                  "text": "Panda Trading Systems builds technology for brokers. The faceted panda head identifies the company, while illustrations taken from its trading interfaces show what the products do.",
-                  "images": [
-                    {
-                      "src": "/portfolio/branding/panda/faceted-panda.webp",
-                      "alt": "Panda head built from coloured facets, with outline and single-colour variants"
-                    },
-                    {
-                      "src": "/portfolio/branding/panda/interface-illustrations.webp",
-                      "alt": "Trading interface illustrations with price charts, order panels and account screens"
-                    }
-                  ]
-                },
-                {
-                  "title": "Identity",
-                  "text": "The panda head changes scale across the merchandise. A single outline fills the canvas bag, while rows of small coloured silhouettes wrap around the coffee cups.",
-                  "images": [
-                    {
-                      "src": "/portfolio/branding/panda/canvas-tote.webp",
-                      "alt": "Black canvas tote with a large white panda emblem"
-                    },
-                    {
-                      "src": "/portfolio/branding/panda/patterned-cups.webp",
-                      "alt": "Dark paper cups patterned with blue, green and coral panda silhouettes"
-                    }
-                  ]
-                },
-                {
-                  "title": "Brandbook",
-                  "text": "A square unit sets the spacing between the panda head and the wordmark. The colour guide specifies the blues, greens and coral reds used in the mark and its applications.",
-                  "images": [
-                    {
-                      "src": "/portfolio/branding/panda/diagonal-overview.webp",
-                      "alt": "Diagonal arrangement of Panda Trading Systems guideline pages showing the faceted panda, colour system and applications"
-                    },
-                    {
-                      "src": "/portfolio/branding/panda/logo-construction.webp",
-                      "alt": "Panda Trading Systems logo on its construction and clear-space grid"
-                    },
-                    {
-                      "src": "/portfolio/branding/panda/brand-colours.webp",
-                      "alt": "Panda blue, green and red colour specifications with tints and shades"
                     }
                   ]
                 }
