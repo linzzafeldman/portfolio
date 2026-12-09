@@ -1019,7 +1019,7 @@
               "id": "001",
               "description": "Food wordmark with an illustrated takeaway carton",
               "image": "/portfolio/logos/001.webp",
-              "brand": "",
+              "brand": "Wok Food",
               "studio": "",
               "client": "",
               "mockups": [],
@@ -1033,13 +1033,13 @@
               "description": "Three interlocking loops inside a circle",
               "image": "/portfolio/logos/002.webp",
               "brand": "",
-              "studio": "",
+              "studio": "Dezzza",
               "client": "",
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "004",
@@ -1056,16 +1056,16 @@
             },
             {
               "id": "005",
-              "client": "Indivo",
+              "client": "Project 111",
               "description": "Indivo wordmark on a tilted label",
               "image": "/portfolio/logos/005.webp",
-              "brand": "",
-              "studio": "",
+              "brand": "Indivo Gifts",
+              "studio": "Dezzza",
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "006",
@@ -1156,7 +1156,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "020",
@@ -1333,12 +1333,12 @@
               "image": "/portfolio/logos/041.webp",
               "brand": "",
               "studio": "",
-              "client": "",
+              "client": "PropellerAds",
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "043",
@@ -1481,7 +1481,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-i-02",
@@ -1514,13 +1514,13 @@
               "client": "Yuta",
               "description": "Yuta machinery emblem",
               "image": "/portfolio/logos/behance-i-04.webp",
-              "brand": "",
+              "brand": "Yuta",
               "studio": "",
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-i-05",
@@ -1533,7 +1533,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-i-06",
@@ -1546,7 +1546,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-i-09",
@@ -1559,7 +1559,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-i-10",
@@ -1572,7 +1572,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-ii-01",
@@ -1585,7 +1585,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-ii-02",
@@ -1598,7 +1598,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-ii-03",
@@ -1611,7 +1611,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-ii-04",
@@ -1624,24 +1624,24 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-ii-05",
               "client": "Reunity",
               "description": "Curved ribbons in warm colours form an open emblem.",
               "image": "/portfolio/logos/behance-ii-05.webp",
-              "brand": "",
-              "studio": "",
+              "brand": "Reunity",
+              "studio": "Dezzza",
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-iii-01",
-              "client": "Greatiful.com",
+              "client": "Greatiful",
               "description": "A small crown tilts above an italic wordmark.",
               "image": "/portfolio/logos/behance-iii-01.webp",
               "brand": "",
@@ -1650,7 +1650,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-iii-02",
@@ -1671,12 +1671,12 @@
               "description": "A rounded wordmark with twin dots above the central letter.",
               "image": "/portfolio/logos/behance-iii-03.webp",
               "brand": "",
-              "studio": "",
+              "studio": "Dezzza",
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-iii-06",
@@ -1684,12 +1684,12 @@
               "description": "Angular lettering sits inside a rounded rectangular stamp.",
               "image": "/portfolio/logos/behance-iii-06.webp",
               "brand": "",
-              "studio": "",
+              "studio": "Dezzza",
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-iii-08",
@@ -1702,7 +1702,7 @@
               "blackSrc": "",
               "whiteSrc": "",
               "tone": "dark",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-iv-02",
@@ -1711,11 +1711,11 @@
               "tone": "light",
               "image": "/portfolio/logos/behance-iv-02.webp",
               "brand": "",
-              "studio": "",
+              "studio": "Dezzza",
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-iv-04",
@@ -1728,7 +1728,7 @@
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-iv-06",
@@ -1741,7 +1741,7 @@
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-iv-07",
@@ -1754,7 +1754,7 @@
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-iv-08",
@@ -1767,7 +1767,7 @@
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
-              "showBuyButton": true
+              "showBuyButton": false
             },
             {
               "id": "behance-iv-09",
@@ -1793,7 +1793,7 @@
               "mockups": [],
               "blackSrc": "",
               "whiteSrc": "",
-              "showBuyButton": true
+              "showBuyButton": false
             }
           ]
         }
