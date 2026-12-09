@@ -228,8 +228,9 @@ export function Content({ section: s, position }: { section: Section; position: 
             {!!s.projects.length && (
               <ProjectGallery
                 section={s.label}
-                projects={s.projects.map((p) => ({
+                projects={s.projects.map((p, index) => ({
                   ...p,
+                  number: String(index + 1).padStart(3, '0'),
                   credits: p.credits.map((c) => [c.label, c.text]),
                 }))}
               />

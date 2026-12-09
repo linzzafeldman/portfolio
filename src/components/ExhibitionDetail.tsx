@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import '../styles/exhibition-detail.css';
 
@@ -30,6 +30,40 @@ function previewWidths(ratios: number[], width: number, target: number, gap: num
   return widths;
 }
 
+function ExhibitionLightbox({ dialog, label, src, alt, step, position }: {
+  dialog: RefObject<HTMLDialogElement>;
+  label: string;
+  src: string;
+  alt: string;
+  step?: (direction: number) => void;
+  position?: string;
+}) {
+  useEffect(() => {
+    const element = dialog.current;
+    return () => element?.close();
+  }, [dialog]);
+  return (
+    <dialog ref={dialog} className="exhibition-lightbox" aria-label={label}
+      onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
+      onKeyDown={event => {
+        if (step && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+          event.preventDefault();
+          step(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      }}>
+      <button type="button" className="exhibition-close" aria-label="Close photo" onClick={() => dialog.current?.close()}><X /></button>
+      <div className="exhibition-photo">
+        <img src={src} alt={alt} />
+        {step && <>
+          <button type="button" className="exhibition-prev" aria-label="Previous photo" onClick={() => step(-1)}><ChevronLeft /></button>
+          <button type="button" className="exhibition-next" aria-label="Next photo" onClick={() => step(1)}><ChevronRight /></button>
+        </>}
+      </div>
+      {position && <span className="exhibition-position type-number" aria-live="polite">{position}</span>}
+    </dialog>
+  );
+}
+
 function ExhibitionGallery({ gallery, photoLabel, photoCredit }: {
   gallery: string[];
   photoLabel: string;
@@ -56,11 +90,6 @@ function ExhibitionGallery({ gallery, photoLabel, photoCredit }: {
   const dialog = useRef<HTMLDialogElement>(null);
   const step = (direction: number) => setActive(index => (index + direction + gallery.length) % gallery.length);
 
-  useEffect(() => {
-    const element = dialog.current;
-    return () => element?.close();
-  }, []);
-
   return (
     <section className="exhibition-gallery" aria-label="Exhibition photographs">
       {photoCredit && <p className="type-caption">{photoCredit}</p>}
@@ -86,24 +115,8 @@ function ExhibitionGallery({ gallery, photoLabel, photoCredit }: {
           </button>
         ))}
       </div>
-      <dialog ref={dialog} className="exhibition-lightbox" aria-label="Photo viewer"
-        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
-        onKeyDown={event => {
-          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-            event.preventDefault();
-            step(event.key === 'ArrowLeft' ? -1 : 1);
-          }
-        }}>
-        <button type="button" className="exhibition-close" aria-label="Close photo" onClick={() => dialog.current?.close()}><X /></button>
-        <div className="exhibition-photo">
-          <img src={gallery[active]} alt={photoLabel + ' ' + (active + 1)} />
-          {gallery.length > 1 && <>
-            <button type="button" className="exhibition-prev" aria-label="Previous photo" onClick={() => step(-1)}><ChevronLeft /></button>
-            <button type="button" className="exhibition-next" aria-label="Next photo" onClick={() => step(1)}><ChevronRight /></button>
-          </>}
-        </div>
-        <span className="exhibition-position type-number" aria-live="polite">{active + 1} / {gallery.length}</span>
-      </dialog>
+      <ExhibitionLightbox dialog={dialog} label="Photo viewer" src={gallery[active]} alt={photoLabel + ' ' + (active + 1)}
+        step={gallery.length > 1 ? step : undefined} position={`${active + 1} / ${gallery.length}`} />
     </section>
   );
 }
@@ -126,6 +139,8 @@ export function ExhibitionDetail({
   title, dates, location, curator, cover, coverAlt, gallery,
   photoLabel = 'Exhibition photograph', photoCredit, children, back = '← BACK TO EXHIBITIONS',
 }: ExhibitionDetailProps) {
+  const coverDialog = useRef<HTMLDialogElement>(null);
+  const posterAlt = coverAlt || title + ' exhibition poster';
   return (
     <article className="site-frame">
       <a href="/exhibitions" className="inline-block mb-12 type-menu-small hover:opacity-50 transition-opacity text-black">
@@ -137,9 +152,19 @@ export function ExhibitionDetail({
         {curator && <p className="mt-6 type-caption">Curated by {curator}</p>}
       </header>
       <div className="exhibition-intro">
-        {cover && <img src={cover} alt={coverAlt || title + ' exhibition poster'} />}
+        {cover && (
+          <button type="button" className="exhibition-cover" aria-haspopup="dialog"
+            aria-label={'Enlarge exhibition poster: ' + title}
+            onClick={event => {
+              event.currentTarget.focus({ preventScroll: true });
+              coverDialog.current?.showModal();
+            }}>
+            <img src={cover} alt={posterAlt} />
+          </button>
+        )}
         <div>{children}</div>
       </div>
+      {cover && <ExhibitionLightbox dialog={coverDialog} label={title + ' exhibition poster'} src={cover} alt={posterAlt} />}
       {gallery.length > 0 && <ExhibitionGallery key={gallery.join('|')} gallery={gallery} photoLabel={photoLabel} photoCredit={photoCredit} />}
     </article>
   );

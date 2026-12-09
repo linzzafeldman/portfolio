@@ -4,10 +4,17 @@
   gap: clamp(1.5rem, 4vw, 4rem);
   margin-block: var(--section-space);
 }
-.exhibition-intro > img {
+.exhibition-cover {
+  width: 50%;
+  justify-self: start;
+  cursor: zoom-in;
+  border-radius: var(--radius);
+}
+.exhibition-cover img {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
+  border-radius: inherit;
 }
 .exhibition-intro p + p { margin-top: 1.25rem; }
 .exhibition-intro p { max-width: var(--reading-width); }
@@ -35,7 +42,8 @@
 
 @media (min-width: 48em) {
   .exhibition-gallery-grid { --row-height: 176px; }
-  .exhibition-intro { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); }
+  .exhibition-intro:has(.exhibition-cover) { grid-template-columns: minmax(0, 3fr) minmax(0, 11fr); }
+  .exhibition-cover { width: 100%; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .exhibition-tile img { transition: transform 320ms ease; }

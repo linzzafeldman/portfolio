@@ -20,6 +20,8 @@ type Props = {
 const mediaFields = ['image', 'cover', 'cardCover', 'mobileCardCover', 'src', 'mobile', 'blackSrc', 'whiteSrc', 'gallery', 'images'];
 
 const addLabels: Record<string, [string, string]> = {
+  gallery: ['Добавить фотографию', 'Add photograph'],
+  works: ['Добавить работу', 'Add artwork'],
   cv: ['Добавить место работы', 'Add work experience'],
   credits: ['Добавить участника', 'Add credit'],
   cover: ['Добавить изображение или видео', 'Add image or video'],
@@ -29,6 +31,26 @@ const addLabels: Record<string, [string, string]> = {
   projects: ['Добавить дизайн-проект', 'Add design project'],
   logos: ['Добавить логотип', 'Add logo'],
 };
+
+function imageSizeHint(field: string, parent: string, squareDesktopCover: boolean, t: ReturnType<typeof useT>) {
+  const size = (width: number, height: number, ratio: string) =>
+    t('Рекомендуем', 'Recommended') + ` ${width} × ${height} ` + t('пикселей', 'px') + ` (${ratio}).`;
+  if (field === 'mobileCardCover')
+    return size(1600, 1600, '1:1') + ' ' + t('Без отдельного файла используется основная обложка.', 'Leave empty to use the main cover.');
+  if (field === 'cardCover') return squareDesktopCover ? size(1600, 1600, '1:1') : size(2400, 1000, '12:5');
+  if (field === 'image' && parent === 'items') return size(1600, 800, '2:1');
+  if (field === 'image' && parent === 'intro') return size(1024, 1024, '1:1') + ' ' + t('Портрет обрезается по кругу.', 'The portrait is cropped to a circle.');
+  if (field === 'mobile') return size(1080, 1920, '9:16');
+  if (field === 'src' && parent === 'slides') return size(1920, 1080, '16:9');
+  if (field === 'image' && parent === 'guide-header') return size(1600, 600, '8:3');
+  if (field === 'image' && parent === 'logos') return size(960, 720, '4:3');
+  if (field === 'blackSrc' || field === 'whiteSrc' || (field === 'src' && parent === 'mockups'))
+    return size(1600, 1600, '1:1');
+  return t(
+    'Рекомендуем 2400 пикселей по длинной стороне. Сохраняйте исходные пропорции, например 2400 × 1600 (3:2).',
+    'Recommended long edge: 2400 px. Keep the original aspect ratio, for example 2400 × 1600 (3:2).',
+  );
+}
 
 export function RowActions({
   index,
@@ -87,8 +109,9 @@ export function Fields(props: Props) {
   const t = useT();
   const hintId = useId();
   const fileInput = useRef<HTMLInputElement>(null);
-  const projectCover = (props.catalogPath === '/projects') && parent === 'items' && field === 'image';
-  const fieldName = projectCover ? 'cover' : field === 'cover' && Array.isArray(value) ? 'introMedia' : field;
+  const artCatalog = props.catalogPath === '/projects' || props.catalogPath === '/exhibitions';
+  const catalogCover = artCatalog && parent === 'items' && field === 'image';
+  const fieldName = catalogCover ? 'cover' : field === 'cover' && Array.isArray(value) ? 'introMedia' : field;
   const label = names[fieldName] ? t(...names[fieldName]) : fieldName;
   const projectCards = props.catalogPath === '/projects' && field === 'items';
   if (Array.isArray(value)) {
@@ -135,26 +158,49 @@ export function Fields(props: Props) {
   if (value !== null && typeof value === 'object') {
     const isProject = value.kind === 'project' || projectCards;
     const fields = isProject && typeof value.metadata === 'string' ? splitDetails(value) : value;
+    const entries = Object.entries(value.kind === 'intro' ? { dotAnimation: 'Cloud', ...fields } : fields)
+      .filter(([k]) => k !== 'kind' && k !== 'id' && k !== 'variant' && !(field === 'projects' && k === 'number'));
+    const renderField = ([key, current]: [string, unknown]) => (
+      <Fields {...props} key={key} field={key} value={current} parent={value.kind === 'guide' && value.variant === 'header' && key === 'image' ? 'guide-header' : field}
+        update={next => update({
+          ...fields,
+          [key]: next,
+          ...(key === 'src' && 'alt' in value ? { video: /\.mp4$/i.test(next) } : {}),
+        })}
+      />
+    );
+    // Group existing fields for display while retaining any additional fields from the document.
+    let groups: [string, string[]][] = [];
+    if (artCatalog && field === 'items') {
+      groups = [
+        [t('Текст карточки', 'Card text'), ['title', 'year', 'medium', 'metadata', 'description']],
+        [t('Обложка карточки', 'Card cover'), ['image']],
+        [t('Ссылка', 'Link'), ['href']],
+      ];
+    } else if (value.kind === 'project' || value.kind === 'exhibition') {
+      groups = [
+        [value.kind === 'project' ? t('Сведения о проекте', 'Project details') : t('Сведения о выставке', 'Exhibition details'),
+          ['title', 'year', 'medium', 'metadata', 'dates', 'location', 'curator']],
+        [t('Обложка выставки', 'Exhibition cover'), ['cover', 'alt']],
+        [t('Описание', 'Description'), ['body']],
+        [t('Галерея выставки', 'Exhibition gallery'), ['gallery', 'credit']],
+        [t('Навигация', 'Navigation'), ['back']],
+      ];
+    }
+    if (!groups.length) return <>{entries.map(renderField)}</>;
+    const remaining = new Map(entries);
     return (
       <>
-        {Object.entries(value.kind === 'intro' ? { dotAnimation: 'Cloud', ...fields } : fields)
-          .filter(([k]) => k !== 'kind' && k !== 'id' && k !== 'variant')
-          .map(([k, v]) => (
-            <Fields
-              {...props}
-              key={k}
-              field={k}
-              value={v}
-              parent={field}
-              update={(n) =>
-                update({
-                  ...fields,
-                  [k]: n,
-                  ...(k === 'src' && 'alt' in value ? { video: /\.mp4$/i.test(n) } : {}),
-                })
-              }
-            />
-          ))}
+        {groups.map(([heading, keys]) => {
+          const visible = keys.filter(key => remaining.delete(key));
+          return visible.length > 0 && (
+            <section key={heading} className="art-field-group">
+              <h3>{heading}</h3>
+              {visible.map(key => renderField([key, fields[key]]))}
+            </section>
+          );
+        })}
+        {Array.from(remaining).map(renderField)}
       </>
     );
   }
@@ -204,7 +250,7 @@ export function Fields(props: Props) {
     );
   }
   if (mediaFields.includes(field)) {
-    const cardImage = field === 'cardCover' || field === 'mobileCardCover';
+    const cardImage = catalogCover || (field === 'cover' && parent === 'exhibition') || field === 'cardCover' || field === 'mobileCardCover';
     const source = value || props.fallbackCover;
     const upload = source && uploads.get(source);
     const url = source && (upload?.url || media(source));
@@ -219,7 +265,7 @@ export function Fields(props: Props) {
             type="file"
             ref={fileInput}
             hidden={cardImage}
-            aria-describedby={projectCover || field === 'cardCover' || field === 'mobileCardCover' ? hintId : undefined}
+            aria-describedby={hintId}
             accept={
               'image/jpeg,image/png,image/webp,image/avif,image/gif' + (allowVideo ? ',video/mp4' : '')
             }
@@ -264,33 +310,9 @@ export function Fields(props: Props) {
             </p>
           </>
         )}
-        {field === 'cardCover' && (
-          <small id={hintId}>
-            {props.squareDesktopCover ? t(
-              'Для компьютера рекомендуем 1600 × 1600 пикселей (1:1).',
-              'For desktop, use a 1600 × 1600 px image (1:1).',
-            ) : t(
-              'Для компьютера рекомендуем 2400 × 1000 пикселей (12:5).',
-              'For desktop, use a 2400 × 1000 px image (12:5).',
-            )}
-          </small>
-        )}
-        {field === 'mobileCardCover' && (
-          <small id={hintId}>
-            {t(
-              'Рекомендуем 1600 × 1600 пикселей (1:1). Если файл не выбран, используется основная обложка.',
-              'Use a 1600 × 1600 px image (1:1). Leave empty to use the main cover.',
-            )}
-          </small>
-        )}
-        {projectCover && (
-          <small id={hintId}>
-            {t(
-              'Рекомендуемый размер: 1600 × 800 пикселей. Соотношение сторон: 2:1.',
-              'Recommended size: 1600 × 800 pixels. Aspect ratio: 2:1.',
-            )}
-          </small>
-        )}
+        <small className="image-size-hint" id={hintId}>
+          {imageSizeHint(field, parent, props.squareDesktopCover === true, t)}
+        </small>
         {url && (
           <div>
             {isVideo ? (

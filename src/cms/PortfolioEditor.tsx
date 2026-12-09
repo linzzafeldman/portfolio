@@ -94,7 +94,6 @@ function DesignProjectEditor({ project, squareDesktopCover, update, uploads, err
       <section className="block inside">
         <h2>{t('Оформление карточки', 'Card appearance')}</h2>
         <div className="card-fields">
-          {field('number')}
           <label>
             {t('Заголовок', 'Title')}
             <input value={project.name} onChange={event => update({ ...project, name: event.target.value })} />

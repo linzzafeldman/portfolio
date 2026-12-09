@@ -4,7 +4,6 @@ const picture = { src: '', alt: '', video: false };
 export function newDesignProject(): SiteCase {
   return {
     name: '',
-    number: '001',
     tone: 'dark',
     showArtworkPreviews: true,
     darkenCard: false,

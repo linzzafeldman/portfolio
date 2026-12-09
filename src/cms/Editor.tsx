@@ -56,6 +56,8 @@ export function Editor({ token, initial, logout }: Props) {
     [sent, setSent] = useState(false);
   const uploads = useRef<Uploads>(new Map());
   const page = site.pages.find((p) => p.path === path)!;
+  const catalogPath = path.match(/^\/(projects|exhibitions)\//)?.[1];
+  const catalog = catalogPath && site.pages.find(p => p.path === '/' + catalogPath);
   const dirty = site !== base.site;
   useEffect(() => {
     if (!dirty) return;
@@ -117,8 +119,8 @@ export function Editor({ token, initial, logout }: Props) {
     setSent(false);
     setError('');
   }
-  function edit(patch: Partial<SitePage>) {
-    change({ ...site, pages: site.pages.map((p) => (p === page ? { ...p, ...patch } : p)) });
+  function edit(patch: Partial<SitePage>, target = page) {
+    change({ ...site, pages: site.pages.map((p) => (p === target ? { ...p, ...patch } : p)) });
   }
   const updateSection = (index: number, s: Section) =>
     edit({ sections: page.sections.map((v, i) => (i === index ? s : v)) });
@@ -453,14 +455,30 @@ export function Editor({ token, initial, logout }: Props) {
                   )}
                 </div>
               </details>
-              <h2>{t('Разделы страницы', 'Page sections')}</h2>
+              {catalog && catalog.sections.map((section, sectionIndex) => section.kind === 'index' &&
+                section.items.map(({ href, ...card }, cardIndex) => href === path && (
+                  <details className="block" key={sectionIndex + '/' + cardIndex}>
+                    <summary>{t('Карточка в каталоге', 'Catalogue card')} <small>{card.title}</small></summary>
+                    <div className="inside">
+                      <Fields field="items" value={card} catalogPath={catalog.path}
+                        uploads={uploads.current} error={setError}
+                        update={next => edit({ sections: catalog.sections.map((s, i) => i === sectionIndex
+                          ? { ...section, items: section.items.map((item, j) => j === cardIndex ? { ...next, href } : item) }
+                          : s) }, catalog)}
+                      />
+                    </div>
+                  </details>
+                )))}
+              <h2>{catalogPath === 'projects' ? t('Контент проекта', 'Project content')
+                : catalogPath === 'exhibitions' ? t('Контент выставки', 'Exhibition content')
+                : t('Разделы страницы', 'Page sections')}</h2>
               {page.sections.map((s, i) => page === portfolio ? (
                 <div className="portfolio-section-row block" key={i}>
                   <button onClick={() => selectPortfolio(i)}>{sectionName(s, t)}</button>
                   {sectionActions(s, i)}
                 </div>
               ) : (
-                <details className="block" key={i} open={page.path === '/projects' && s.kind === 'index'}>
+                <details className="block" key={i} open={['/projects', '/exhibitions'].includes(page.path) && s.kind === 'index'}>
                   <summary>
                     <span>{('title' in s && s.title) || t(...names[s.kind])}</span>
                     <small>{t(...names[s.kind])}</small>

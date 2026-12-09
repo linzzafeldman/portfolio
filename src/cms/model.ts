@@ -4,7 +4,7 @@ import type { PortfolioProject } from '../portfolioProject';
 import type { Logo } from '../portfolioLogos';
 
 export type Picture = { src: string; alt: string; video?: boolean };
-export type SiteCase = Omit<PortfolioProject, 'credits'> & {
+export type SiteCase = Omit<PortfolioProject, 'credits' | 'number'> & {
   credits: { label: string; text: string }[];
 };
 export type SiteLogo = Logo & { image: string };
