@@ -191,10 +191,10 @@
             },
             {
               "title": "HIKLI",
-              "href": "/exhibitions/hikli",
               "image": "/src/images/exhibitions/hikli/hikli_poster.jpg",
               "metadata": "2012 | Russia",
-              "description": "A group exhibition examining transitional spaces and moments of transformation."
+              "description": "The group exhibition brings together a distinctive blend of abstract and geometric forms.",
+              "href": "/exhibitions/hikli"
             }
           ]
         }
@@ -1965,7 +1965,7 @@
       "path": "/exhibitions/hikli",
       "label": "HIKLI",
       "title": "Hikli | Olga Feldman",
-      "description": "Visual series 'Hikli' by Olga Feldman.",
+      "description": "Group exhibition 'Hikli' in Russia, 2012.",
       "menu": false,
       "dark": false,
       "sections": [
