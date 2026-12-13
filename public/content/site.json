@@ -202,6 +202,13 @@
               "image": "",
               "metadata": "2026 | Israel",
               "description": "Group exhibition"
+            },
+            {
+              "title": "Abstract of Creation",
+              "href": "/exhibitions/abstract-of-creation",
+              "image": "",
+              "metadata": "",
+              "description": ""
             }
           ]
         }
@@ -2777,6 +2784,29 @@
         }
       ],
       "jumpLabel": "Motion studies ↓"
+    },
+    {
+      "path": "/exhibitions/abstract-of-creation",
+      "label": "Abstract of Creation",
+      "title": "Abstract of Creation",
+      "description": "",
+      "menu": false,
+      "dark": false,
+      "sections": [
+        {
+          "kind": "exhibition",
+          "title": "Abstract of Creation",
+          "back": "← BACK TO EXHIBITIONS",
+          "dates": "15.12.2026",
+          "location": "Jerusalem",
+          "curator": "Anatoly Baratinsky",
+          "cover": "",
+          "alt": "",
+          "body": "",
+          "gallery": [],
+          "credit": ""
+        }
+      ]
     }
   ]
 }
