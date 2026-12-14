@@ -197,11 +197,11 @@
               "href": "/exhibitions/hikli"
             },
             {
-              "title": "ABSTRACT OF CREATION",
-              "href": "/exhibitions/abstract-of-creation",
+              "title": "ABSTRACTION OF CREATION",
               "image": "",
               "metadata": "2026 | Israel",
-              "description": "Group exhibition"
+              "description": "Group exhibition",
+              "href": "/exhibitions/abstract-of-creation"
             }
           ]
         }
@@ -2788,11 +2788,11 @@
       "sections": [
         {
           "kind": "exhibition",
-          "title": "Abstract of Creation",
+          "title": "Abstraction of Creation",
           "back": "← BACK TO EXHIBITIONS",
           "dates": "15.12.2026",
           "location": "Jerusalem",
-          "curator": "Anatoly Baratinsky",
+          "curator": "Anatoly Baratynsky",
           "cover": "",
           "alt": "",
           "body": "",
