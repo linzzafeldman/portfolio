@@ -169,6 +169,13 @@
           "title": "EXHIBITIONS",
           "items": [
             {
+              "title": "ABSTRACTION OF CREATION",
+              "image": "",
+              "metadata": "2026 | Israel",
+              "description": "Group exhibition",
+              "href": "/exhibitions/abstract-of-creation"
+            },
+            {
               "title": "ART OF BEING ALONE",
               "href": "/exhibitions/art-of-being-alone",
               "image": "/src/images/exhibitions/art-of-being-alone/cover.png",
@@ -195,13 +202,6 @@
               "metadata": "2012 | Russia",
               "description": "The group exhibition brings together a distinctive blend of abstract and geometric forms.",
               "href": "/exhibitions/hikli"
-            },
-            {
-              "title": "ABSTRACTION OF CREATION",
-              "image": "",
-              "metadata": "2026 | Israel",
-              "description": "Group exhibition",
-              "href": "/exhibitions/abstract-of-creation"
             }
           ]
         }
