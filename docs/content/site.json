@@ -68,7 +68,7 @@
         {
           "kind": "text",
           "title": "SELECTED EXHIBITIONS",
-          "body": "2026 | [\"Abstraction of Creation\"](/exhibitions/abstract-of-creation) group exhibition, Harmonia, Israel.\n\n2026 | [\"Art of Being Alone\"](/exhibitions/art-of-being-alone) solo exhibition, TaLis Gallery, Israel.\n\n2026 | [\"Bridge Inside Out\"](https://www.anvbiennale.com/en/future-events)  group exhibition, ArtNeuroVerse Bienalle, Israel.\n\n2026 | [\"The Cat Show: The Artist's Mews\"](https://thebakeryartgallery.com/pages/the-cat-show-the-artist-mews)  group exhibition, \"The Bakery\" gallery, UK.\n\n2025 | \"Art Rave #3\", group exhibition, \"Kooool\" gallery, Israel.\n\n2025 | \"Twisters\", solo exhibition, \"Kofevar\" gallery,  Georgia.\n\n2024 | \"Parting: Stories of Grief and Letting Go\", group exhibition, Israel.\n\n2024 | [\"Shelter\"](https://www.israelculture.info/ubezhishhe-peredvizhnaya-vystavka-v-publichnom-prostranstve-stanciya-2-akko/)  group exhibition, Israel.\n\n2012 | \"Hikli\", group exhibition, Russia.",
+          "body": "2026 | [\"Abstraction of Creation\"](/exhibitions/abstraction-of-creation) group exhibition, Harmonia, Israel.\n\n2026 | [\"Art of Being Alone\"](/exhibitions/art-of-being-alone) solo exhibition, TaLis Gallery, Israel.\n\n2026 | [\"Bridge Inside Out\"](https://www.anvbiennale.com/en/future-events)  group exhibition, ArtNeuroVerse Bienalle, Israel.\n\n2026 | [\"The Cat Show: The Artist's Mews\"](https://thebakeryartgallery.com/pages/the-cat-show-the-artist-mews)  group exhibition, \"The Bakery\" gallery, UK.\n\n2025 | \"Art Rave #3\", group exhibition, \"Kooool\" gallery, Israel.\n\n2025 | \"Twisters\", solo exhibition, \"Kofevar\" gallery,  Georgia.\n\n2024 | \"Parting: Stories of Grief and Letting Go\", group exhibition, Israel.\n\n2024 | [\"Shelter\"](https://www.israelculture.info/ubezhishhe-peredvizhnaya-vystavka-v-publichnom-prostranstve-stanciya-2-akko/)  group exhibition, Israel.\n\n2012 | \"Hikli\", group exhibition, Russia.",
           "layout": "columns"
         },
         {
@@ -173,7 +173,7 @@
               "image": "",
               "metadata": "2026 | Israel",
               "description": "Group exhibition",
-              "href": "/exhibitions/abstract-of-creation"
+              "href": "/exhibitions/abstraction-of-creation"
             },
             {
               "title": "ART OF BEING ALONE",
@@ -2779,7 +2779,7 @@
       "jumpLabel": "Motion studies ↓"
     },
     {
-      "path": "/exhibitions/abstract-of-creation",
+      "path": "/exhibitions/abstraction-of-creation",
       "label": "Abstraction of Creation",
       "title": "Abstraction of Creation",
       "description": "",
