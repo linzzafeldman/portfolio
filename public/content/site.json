@@ -2518,6 +2518,10 @@
             {
               "label": "Portfolio text",
               "colour": "#DEDEDE"
+            },
+            {
+              "label": "Error",
+              "colour": "#995355"
             }
           ]
         },

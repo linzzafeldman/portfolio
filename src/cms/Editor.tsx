@@ -1,24 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import { Fields, RowActions, type Uploads } from './Fields';
-import { type Site, type SitePage, type Section, newPagePath } from './model';
+import { type Site, type SitePage, type Section, isArtCatalogue, newPagePath, duplicateCardLinks, withCatalogueCard } from './model';
 import { publish, openSite, type Snapshot } from './github';
 import { sectionTemplate } from './Templates';
 import { PortfolioMenu, PortfolioSectionEditor, sectionName, type PortfolioSelection } from './PortfolioEditor';
 import { errors, names, useT } from './i18n';
+import { PageForm, renamePage, SearchResults } from './PageTools';
+import { changedPages, Preview, PublishReview } from './DraftTools';
 
-const kinds: Section['kind'][] = [
-  'text',
-  'image',
-  'works',
-  'project',
-  'exhibition',
-  'index',
-  'slideshow',
-  'contact',
-  'intro',
-  'cases',
-  'logos',
-];
+type Revision = { site: Site; path: string; selection?: PortfolioSelection; renamed: Map<string, string> };
+
+function sectionOptions(page: SitePage): Section['kind'][] {
+  const has = (kind: Section['kind']) => page.sections.some(section => section.kind === kind);
+  const options: Section['kind'][] = ['text', 'image'];
+  if (page.path === '/design-system') return ['text', 'image', 'guide'];
+  if (page.path === '/portfolio') {
+    if (!has('intro')) options.push('intro');
+    options.push('cases', 'logos');
+    return options;
+  }
+  if (page.path.startsWith('/projects/') && !has('project')) options.push('project');
+  if (page.path.startsWith('/exhibitions/') && !has('exhibition')) options.push('exhibition');
+  if (page.path.startsWith('/pages/') ||
+      (isArtCatalogue(page.path) && !has('index'))) options.push('index');
+  options.push('works', 'slideshow', 'contact');
+  return options;
+}
+
 type Props = { token: string; initial: Snapshot; logout: () => void };
 
 function artNavigation(pages: SitePage[]) {
@@ -54,11 +62,36 @@ export function Editor({ token, initial, logout }: Props) {
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
     [sent, setSent] = useState(false);
+  const [query, setQuery] = useState('');
+  const [renaming, setRenaming] = useState(false);
+  const [renamed, setRenamed] = useState(() => new Map<string, string>());
+  const [panel, setPanel] = useState<'preview' | 'review'>();
+  const past = useRef<Revision[]>([]);
+  const future = useRef<Revision[]>([]);
+  const editing = useRef<Element | null>(null);
+  const main = useRef<HTMLElement>(null);
+  const alert = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (error) alert.current?.scrollIntoView({ block: 'center' });
+  }, [error]);
   const uploads = useRef<Uploads>(new Map());
   const page = site.pages.find((p) => p.path === path)!;
   const catalogPath = path.match(/^\/(projects|exhibitions)\//)?.[1];
   const catalog = catalogPath && site.pages.find(p => p.path === '/' + catalogPath);
-  const dirty = site !== base.site;
+  const duplicates = isArtCatalogue(path) ? duplicateCardLinks(page) : undefined;
+  const listed = catalog && catalog.sections.some(s => s.kind === 'index' && s.items.some(card => card.href === path));
+  const artPage = page !== portfolio && path !== '/design-system';
+  const availableKinds = sectionOptions(page);
+  const sectionKind = availableKinds.includes(kind) ? kind : availableKinds[0];
+  const changes = changedPages(base.site, site, renamed);
+  const dirty = changes.length > 0;
+  const selectedSection = portfolioSelection && portfolio?.sections[portfolioSelection.section];
+  const anchor = selectedSection && 'anchor' in selectedSection ? selectedSection.anchor : undefined;
+  const defaultGroup = catalogPath || (isArtCatalogue(path) ? path.slice(1) : 'pages');
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 700px)').matches || window.scrollY > 100)
+      main.current?.scrollIntoView({ block: 'start' });
+  }, [path, adding, portfolioSelection]);
   useEffect(() => {
     if (!dirty) return;
     const warn = (event: BeforeUnloadEvent) => {
@@ -93,11 +126,35 @@ export function Editor({ token, initial, logout }: Props) {
     setPortfolioSelection({ section, item });
   }
   function selectPage(address: string) {
+    setQuery('');
+    setRenaming(false);
+    setPanel(undefined);
+    if (address !== '/portfolio' && address !== '/design-system') setArtOpen(true);
+    const parent = address.match(/^\/(projects|exhibitions)\//)?.[1];
+    if (parent) expand('/' + parent, true);
     setPortfolioSelection(undefined);
     expand(address, true);
     setPath(address);
     setAdding(false);
     setError('');
+  }
+  function fixIssue(address: string, section?: number) {
+    if (address === '/portfolio' && section !== undefined) {
+      selectPortfolio(section);
+      return;
+    }
+    selectPage(address);
+    requestAnimationFrame(() => {
+      const block = document.getElementById(section === undefined ? 'page-settings' : 'editor-section-' + section);
+      if (block instanceof HTMLDetailsElement) {
+        block.open = true;
+        block.scrollIntoView({ block: 'start' });
+        block.querySelector('summary')?.focus({ preventScroll: true });
+      }
+    });
+  }
+  function draftLabel(address: string) {
+    if (changes.some(change => change.page.path === address)) return <small>{t('Черновик', 'Draft')}</small>;
   }
   function pageButton(item: SitePage, nested = false) {
     const label = nested
@@ -111,13 +168,44 @@ export function Editor({ token, initial, logout }: Props) {
       >
         {label}
         <small>{item.path}</small>
+        {draftLabel(item.path)}
       </button>
     );
   }
+  function revision(): Revision {
+    return { site, path, selection: portfolioSelection, renamed };
+  }
   function change(next: Site) {
+    const focus = document.activeElement;
+    const textField = focus instanceof HTMLTextAreaElement ||
+      (focus instanceof HTMLInputElement && focus.type === 'text');
+    // A continuous edit in one text field is one undo step.
+    if (!textField || editing.current !== focus) {
+      past.current.push(revision());
+      if (past.current.length > 80) past.current.shift();
+    }
+    editing.current = textField ? focus : null;
+    future.current = [];
     setSite(next);
     setSent(false);
     setError('');
+  }
+  function restore(from: Revision[], to: Revision[]) {
+    const previous = from.pop();
+    if (!previous) return;
+    to.push(revision());
+    editing.current = null;
+    setSite(previous.site);
+    setRenamed(previous.renamed);
+    selectPage(previous.path);
+    setPortfolioSelection(previous.selection);
+    setSent(false);
+  }
+  function resetHistory() {
+    setRenamed(new Map());
+    past.current = [];
+    future.current = [];
+    editing.current = null;
   }
   function edit(patch: Partial<SitePage>, target = page) {
     change({ ...site, pages: site.pages.map((p) => (p === target ? { ...p, ...patch } : p)) });
@@ -137,6 +225,7 @@ export function Editor({ token, initial, logout }: Props) {
         site,
         new Map([...uploads.current].map(([k, v]) => [k, v.file])),
       );
+      resetHistory();
       setBase(next);
       setSite(next.site);
       setSent(true);
@@ -152,6 +241,7 @@ export function Editor({ token, initial, logout }: Props) {
     try {
       const next = await openSite(token);
       setSite(next.site);
+      resetHistory();
       setBase(next);
       selectPage('/');
       setError('');
@@ -162,54 +252,25 @@ export function Editor({ token, initial, logout }: Props) {
       setBusy(false);
     }
   }
-  function create(form: FormData) {
-    const group = String(form.get('group')),
-      slug = String(form.get('slug')).trim(),
-      label = String(form.get('label')).trim();
-    const address = '/' + group + '/' + slug;
-    if (!label || !newPagePath(address) || site.pages.some((p) => p.path === address)) {
-      setError('path');
-      return;
-    }
+  function create(group: string, address: string, label: string) {
     const first = sectionTemplate(
       group === 'projects' ? 'project' : group === 'exhibitions' ? 'exhibition' : 'text',
     );
     if ('title' in first) first.title = label;
     const sections = [first];
     if (group === 'projects') sections.push(sectionTemplate('works'));
-    const pages = site.pages.map((p) =>
-      p.path === '/' + group
-        ? {
-            ...p,
-            sections: p.sections.map((s) =>
-              s.kind === 'index'
-                ? {
-                    ...s,
-                    items: [
-                      ...s.items,
-                      { title: label, href: address, image: '', metadata: '', description: '' },
-                    ],
-                  }
-                : s,
-            ),
-          }
-        : p,
-    );
-    change({
-      ...site,
-      pages: [
-        ...pages,
-        {
-          path: address,
-          label,
-          title: label,
-          description: '',
-          menu: group === 'pages',
-          dark: false,
-          sections,
-        },
-      ],
-    });
+    const created: SitePage = {
+      path: address, label, title: label, description: '',
+      menu: group === 'pages', dark: false, sections,
+    };
+    const parentPath = '/' + group;
+    const parent = site.pages.find(p => p.path === parentPath);
+    if (isArtCatalogue(parentPath) && !parent) {
+      setError('missingCatalogue');
+      return;
+    }
+    const pages = site.pages.map(p => p === parent && isArtCatalogue(parentPath) ? withCatalogueCard(p, created) : p);
+    change({ ...site, pages: [...pages, created] });
     expand('/' + group, true);
     selectPage(address);
   }
@@ -234,9 +295,14 @@ export function Editor({ token, initial, logout }: Props) {
           ),
         })),
     });
-    setPath('/');
+    const remaining = new Map(renamed);
+    remaining.delete(path);
+    setRenamed(remaining);
+    selectPage(catalog ? catalog.path : '/');
   }
   function sectionActions(s: Section, i: number) {
+    const managed = artPage && (s.kind === 'project' || s.kind === 'exhibition' ||
+      (isArtCatalogue(path) && s.kind === 'index'));
     return (
       <RowActions
         index={i}
@@ -246,8 +312,9 @@ export function Editor({ token, initial, logout }: Props) {
           [list[i], list[i + d]] = [list[i + d], list[i]];
           edit({ sections: list });
         }}
-        remove={() => edit({ sections: page.sections.filter((_, j) => j !== i) })}
-        duplicate={() => {
+        remove={managed && page.sections.filter(section => section.kind === s.kind).length === 1
+          ? undefined : () => edit({ sections: page.sections.filter((_, j) => j !== i) })}
+        duplicate={managed ? undefined : () => {
           const copy = structuredClone(s);
           if ('anchor' in copy) copy.anchor += '-' + crypto.randomUUID().slice(0, 6);
           const list = page.sections.slice();
@@ -261,7 +328,17 @@ export function Editor({ token, initial, logout }: Props) {
     <div className="workspace">
       <aside>
         <h2>{t('Страницы', 'Pages')}</h2>
+        <input type="search" value={query} disabled={busy}
+          aria-label={t('Поиск по страницам и портфолио', 'Search pages and portfolio')}
+          placeholder={t('Страница, проект, логотип…', 'Page, project, logo…')}
+          onChange={event => setQuery(event.target.value)} />
         <nav className="page-navigation" aria-label={t('Страницы сайта', 'Site pages')}>
+          {query.trim() ? (
+            <SearchResults pages={site.pages} query={query} select={(address, selection) => {
+              if (selection) selectPortfolio(selection.section, selection.item);
+              else selectPage(address);
+            }} />
+          ) : <>
           <button
             className="nav-section"
             aria-expanded={artOpen}
@@ -275,6 +352,7 @@ export function Editor({ token, initial, logout }: Props) {
               className="add-page"
               disabled={busy}
               onClick={() => {
+                setRenaming(false);
                 setAdding(true);
                 setError('');
               }}
@@ -303,7 +381,7 @@ export function Editor({ token, initial, logout }: Props) {
                 <button className="nav-section" disabled={busy}
                   aria-current={!adding && path === portfolio.path && !portfolioSelection ? 'page' : undefined}
                   onClick={() => selectPage(portfolio.path)}>
-                  Design Portfolio
+                  Design Portfolio {draftLabel(portfolio.path)}
                 </button>
                 {disclosure(portfolio.path, 'Design Portfolio', 'portfolio-pages')}
               </div>
@@ -317,8 +395,9 @@ export function Editor({ token, initial, logout }: Props) {
           <button className="nav-system" disabled={busy}
             aria-current={!adding && path === '/design-system' ? 'page' : undefined}
             onClick={() => selectPage('/design-system')}>
-            Design System
+            Design System {draftLabel('/design-system')}
           </button>
+          </>}
         </nav>
         <button
           disabled={busy}
@@ -329,7 +408,7 @@ export function Editor({ token, initial, logout }: Props) {
           {t('Выйти', 'Sign out')}
         </button>
       </aside>
-      <main>
+      <main ref={main} onBlur={() => { editing.current = null; }}>
         <div className="publishbar">
           <span role="status">
             {busy
@@ -343,12 +422,23 @@ export function Editor({ token, initial, logout }: Props) {
                     )
                   : t('Опубликованная версия', 'Published version')}
           </span>
-          <button className="primary" disabled={busy || !dirty} onClick={save}>
-            {t('Опубликовать', 'Publish')}
-          </button>
+          <div className="draft-actions">
+            <button disabled={busy || adding || !past.current.length} onClick={() => restore(past.current, future.current)}
+              title={t('Отменить последнее изменение', 'Undo last change')}>↶ {t('Отменить', 'Undo')}</button>
+            <button disabled={busy || adding || !future.current.length} onClick={() => restore(future.current, past.current)}>
+              ↷ {t('Вернуть', 'Redo')}
+            </button>
+            <button disabled={busy || adding} onClick={() => setPanel('preview')}>{t('Предпросмотр', 'Preview')}</button>
+            <button className="primary" disabled={busy || adding || !dirty} onClick={() => setPanel('review')}>
+              {t('К публикации', 'Review changes')}{dirty && ' · ' + changes.length}
+            </button>
+          </div>
         </div>
+        {panel === 'preview' && <Preview site={site} path={path} anchor={anchor} uploads={uploads.current} close={() => setPanel(undefined)} />}
+        {panel === 'review' && <PublishReview site={site} changes={changes} close={() => setPanel(undefined)}
+          select={fixIssue} publish={() => { setPanel(undefined); save(); }} />}
         {error && (
-          <div role="alert" className="error">
+          <div ref={alert} role="alert" className="error">
             {t(...(errors[error] || errors.github))}{' '}
             {error === 'conflict' && (
               <button onClick={reload}>{t('Загрузить версию GitHub', 'Reload GitHub version')}</button>
@@ -357,34 +447,8 @@ export function Editor({ token, initial, logout }: Props) {
         )}
         <fieldset disabled={busy} className="editor-body">
           {adding ? (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                create(new FormData(e.currentTarget));
-              }}
-            >
-              <h1>{t('Новая страница', 'New page')}</h1>
-              <label>
-                {t('Название', 'Name')}
-                <input name="label" required autoFocus />
-              </label>
-              <label>
-                {t('Тип страницы', 'Page type')}
-                <select name="group">
-                  <option value="pages">{t('Страница в меню', 'Menu page')}</option>
-                  <option value="projects">{t('Арт-проект', 'Art project')}</option>
-                  <option value="exhibitions">{t('Выставка', 'Exhibition')}</option>
-                </select>
-              </label>
-              <label>
-                {t('Адрес страницы', 'Page slug')}
-                <input name="slug" placeholder="my-new-page" required pattern="[a-z0-9]+(-[a-z0-9]+)*" />
-              </label>
-              <button className="primary">{t('Создать', 'Create')}</button>{' '}
-              <button type="button" onClick={() => setAdding(false)}>
-                {t('Отмена', 'Cancel')}
-              </button>
-            </form>
+            <PageForm pages={site.pages} group={defaultGroup} submit={create}
+              cancel={() => { setAdding(false); setError(''); }} />
           ) : page === portfolio && portfolioSelection ? (
             <PortfolioSectionEditor key={portfolioSelection.section + '/' + (portfolioSelection.item ?? '')}
               section={page.sections[portfolioSelection.section]} itemIndex={portfolioSelection.item}
@@ -393,9 +457,10 @@ export function Editor({ token, initial, logout }: Props) {
               uploads={uploads.current} error={setError} />
           ) : (
             <div key={path}>
+              {catalog && <button className="back-link" onClick={() => selectPage(catalog.path)}>← {catalog.label}</button>}
               <h1>{page.label}</h1>
               <p className="address">{page.path}</p>
-              <details className="block">
+              <details className="block" id="page-settings">
                 <summary>{t('Настройки страницы', 'Page settings')}</summary>
                 <div className="inside">
                   {(['label', 'title', 'description'] as const).map((key, i) => (
@@ -450,11 +515,30 @@ export function Editor({ token, initial, logout }: Props) {
                         />
                       ),
                     )}
-                  {newPagePath(page.path) && (
-                    <button onClick={removePage}>{t('Удалить страницу', 'Delete page')}</button>
-                  )}
+                  {newPagePath(page.path) && (renaming ? (
+                    <PageForm current={page} pages={site.pages} group={defaultGroup}
+                      cancel={() => setRenaming(false)} submit={(_, address) => {
+                        const previous = new Map(renamed);
+                        const original = previous.get(path) ?? path;
+                        previous.delete(path);
+                        if (original !== address) previous.set(address, original);
+                        setRenamed(previous);
+                        change(renamePage(site, path, address));
+                        selectPage(address);
+                      }} />
+                  ) : (
+                    <div className="page-actions">
+                      <button onClick={() => setRenaming(true)}>{t('Изменить адрес', 'Change address')}</button>
+                      <button onClick={removePage}>{t('Удалить страницу', 'Delete page')}</button>
+                    </div>
+                  ))}
                 </div>
               </details>
+              {catalog && !listed && (
+                <button onClick={() => edit(withCatalogueCard(catalog, page), catalog)}>
+                  {t('Показать страницу в каталоге', 'List page in catalogue')}
+                </button>
+              )}
               {catalog && catalog.sections.map((section, sectionIndex) => section.kind === 'index' &&
                 section.items.map(({ href, ...card }, cardIndex) => href === path && (
                   <details className="block" key={sectionIndex + '/' + cardIndex}>
@@ -478,7 +562,8 @@ export function Editor({ token, initial, logout }: Props) {
                   {sectionActions(s, i)}
                 </div>
               ) : (
-                <details className="block" key={i} open={['/projects', '/exhibitions'].includes(page.path) && s.kind === 'index'}>
+                <details className="block" key={i} id={'editor-section-' + i} open={(isArtCatalogue(path) && s.kind === 'index') ||
+                  (page.sections.length === 1 && s.kind !== 'slideshow')}>
                   <summary>
                     <span>{('title' in s && s.title) || t(...names[s.kind])}</span>
                     <small>{t(...names[s.kind])}</small>
@@ -488,6 +573,11 @@ export function Editor({ token, initial, logout }: Props) {
                     <Fields
                       field={s.kind}
                       catalogPath={s.kind === 'index' ? page.path : undefined}
+                      duplicateLinks={duplicates}
+                      openCardPage={isArtCatalogue(path) ? href => {
+                        const target = site.pages.find(p => p.path === href && p.path.startsWith(path + '/'));
+                        return target ? () => selectPage(target.path) : undefined;
+                      } : undefined}
                       value={s}
                       update={(v) => updateSection(i, v)}
                       uploads={uploads.current}
@@ -499,15 +589,27 @@ export function Editor({ token, initial, logout }: Props) {
               <div className="add-section">
                 <label>
                   {t('Новый раздел', 'New section')}
-                  <select value={kind} onChange={(e) => setKind(e.target.value as Section['kind'])}>
-                    {kinds.map((k) => (
+                  <select value={sectionKind} onChange={(e) => setKind(e.target.value as Section['kind'])}>
+                    {availableKinds.map((k) => (
                       <option key={k} value={k}>
                         {t(...names[k])}
                       </option>
                     ))}
                   </select>
                 </label>
-                <button onClick={() => edit({ sections: [...page.sections, sectionTemplate(kind)] })}>
+                <button onClick={event => {
+                  const container = event.currentTarget.closest('.add-section')!;
+                  edit({ sections: [...page.sections, sectionTemplate(sectionKind)] });
+                  if (page === portfolio) selectPortfolio(page.sections.length);
+                  else requestAnimationFrame(() => {
+                    const block = container.previousElementSibling;
+                    if (block instanceof HTMLDetailsElement) {
+                      block.open = true;
+                      block.scrollIntoView({ block: 'start' });
+                      block.querySelector<HTMLElement>('input:not([hidden]), textarea')?.focus({ preventScroll: true });
+                    }
+                  });
+                }}>
                   + {t('Добавить раздел', 'Add section')}
                 </button>
               </div>

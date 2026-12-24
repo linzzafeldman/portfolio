@@ -51,4 +51,27 @@ async function start() {
     );
   }
 }
-void start();
+// The editor sends a single in-memory snapshot to its same-origin preview frame.
+if (window.parent !== window && location.search === '?cms-preview') {
+  window.addEventListener('message', event => {
+    if (event.source !== window.parent || event.origin !== location.origin || event.data?.type !== 'cms-preview') return;
+    const site: Site = event.data.site;
+    function show(path: string) {
+      const page = site.pages.find(p => p.path === path);
+      if (!page) return;
+      document.documentElement.classList.toggle('portfolio-page', path === '/portfolio');
+      root.render(<App key={path} site={site} page={page} />);
+      window.scrollTo(0, 0);
+    }
+    if (event.data.anchor) history.replaceState(null, '', '#' + event.data.anchor);
+    show(event.data.path);
+    document.addEventListener('click', event => {
+      const link = event.target instanceof Element && event.target.closest('a');
+      if (!link || link.getAttribute('href')?.startsWith('#') || event.defaultPrevented) return;
+      event.preventDefault();
+      if (link.origin === location.origin) show(link.pathname.replace(/\/$/, '') || '/');
+    });
+  });
+} else {
+  void start();
+}

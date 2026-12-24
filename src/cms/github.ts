@@ -1,5 +1,5 @@
 import { pageHead } from './pageHead';
-import { newPagePath, validate, type Site } from './model';
+import { newPagePath, validate, duplicateCardLinks, isArtCatalogue, type Site } from './model';
 
 const api = 'https://api.github.com';
 const repo = '/repos/linzzafeldman/portfolio';
@@ -59,6 +59,8 @@ export async function publish(
   files: Map<string, File>,
 ): Promise<Snapshot> {
   validate(site);
+  if (site.pages.some(p => isArtCatalogue(p.path) && duplicateCardLinks(p).size > 0))
+    throw new CmsError('duplicateCard');
   const current = await request(token, repo + '/git/ref/heads/' + branch);
   if (current.object.sha !== base.head) throw new CmsError('conflict');
   type Entry = { path: string; mode: '100644'; type: 'blob'; sha: string | null };

@@ -61,6 +61,7 @@ export type Section =
       back: string;
       title: string;
       dates: string;
+      dateRange?: { start: string; end: string };
       location: string;
       curator: string;
       cover: string;
@@ -120,6 +121,36 @@ export interface Site {
   pages: SitePage[];
 }
 
+export function isArtCatalogue(path: string) {
+  return path === '/projects' || path === '/exhibitions';
+}
+
+export function withCatalogueCard(catalogue: SitePage, page: SitePage): SitePage {
+  const indexes = catalogue.sections.filter(section => section.kind === 'index');
+  if (indexes.some(index => index.items.some(card => card.href === page.path))) return catalogue;
+
+  const card = { title: page.label, href: page.path, image: '', metadata: '', description: '' };
+  const first = indexes[0];
+  const sections: Section[] = first
+    ? catalogue.sections.map(section => section === first ? { ...first, items: [...first.items, card] } : section)
+    : [...catalogue.sections, { kind: 'index', title: catalogue.label, items: [card] }];
+  return { ...catalogue, sections };
+}
+
+export function duplicateCardLinks(catalogue: SitePage) {
+  const seen = new Set<string>();
+  const duplicates = new Set<string>();
+  for (const section of catalogue.sections) {
+    if (section.kind !== 'index') continue;
+    for (const card of section.items) {
+      const href = card.href.trim().replace(/\/$/, '');
+      if (seen.has(href)) duplicates.add(href);
+      seen.add(href);
+    }
+  }
+  return duplicates;
+}
+
 export function safeHref(value: string) {
   if (/^(?:\/(?![\/\\])|#|https?:\/\/|mailto:|tel:)/i.test(value) && !/[\u0000-\u001f\\]/.test(value))
     return value;
@@ -130,24 +161,30 @@ export function validate(site: Site) {
   const paths = new Set<string>();
   if (site.version !== 1 || !site.pages.some((p) => p.path === '/')) throw Error('page');
   for (const p of site.pages) {
-    if (paths.has(p.path) || !p.label.trim() || !p.title.trim()) throw Error('page');
+    if (paths.has(p.path)) throw Error('page');
     paths.add(p.path);
-    const anchors = new Set<string>();
-    for (const s of p.sections) {
-      if ('anchor' in s) {
-        if (!/^[a-z][a-z0-9-]*$/.test(s.anchor) || anchors.has(s.anchor) || s.anchor === 'intro')
-          throw Error('anchor');
-        anchors.add(s.anchor);
-      }
-      if (
-        s.kind === 'works' &&
-        s.works.some((w) => !w.title.trim() || !w.images.length || w.images.some((i) => !i))
-      )
-        throw Error('work');
-      if (s.kind === 'slideshow' && s.slides.some((slide) => !slide.src)) throw Error('slide');
-      if (s.kind === 'image' && !s.image) throw Error('image');
-      if (s.kind === 'index' && s.items.some((item) => !safeHref(item.href))) throw Error('link');
+    const issue = pageIssue(p);
+    if (issue) throw Error(issue.code);
+  }
+}
+
+export function pageIssue(p: SitePage): { code: string; section?: number } | undefined {
+  if (!p.label.trim() || !p.title.trim()) return { code: 'page' };
+  const anchors = new Set<string>();
+  for (const [section, s] of p.sections.entries()) {
+    if ('anchor' in s) {
+      if (!/^[a-z][a-z0-9-]*$/.test(s.anchor) || anchors.has(s.anchor) || s.anchor === 'intro')
+        return { code: 'anchor', section };
+      anchors.add(s.anchor);
     }
+    if (
+      s.kind === 'works' &&
+      s.works.some((w) => !w.title.trim() || !w.images.length || w.images.some((i) => !i))
+    )
+      return { code: 'work', section };
+    if (s.kind === 'slideshow' && s.slides.some((slide) => !slide.src)) return { code: 'slide', section };
+    if (s.kind === 'image' && !s.image) return { code: 'image', section };
+    if (s.kind === 'index' && s.items.some((item) => !safeHref(item.href))) return { code: 'link', section };
   }
 }
 

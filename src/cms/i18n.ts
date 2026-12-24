@@ -100,6 +100,14 @@ export const names: Record<string, [string, string]> = {
   id: ['Идентификатор', 'Identifier'],
 };
 export const errors: Record<string, [string, string]> = {
+  duplicateCard: [
+    'В каталоге несколько карточек с одной ссылкой. Удалите лишнюю карточку перед публикацией.',
+    'Multiple cards in a catalogue share a link. Remove the extra card before publishing.',
+  ],
+  missingCatalogue: [
+    'Для этой страницы отсутствует каталог.',
+    'The catalogue for this page is missing.',
+  ],
   textFile: [
     'Выберите текстовый файл .txt или .md до 512 КБ.',
     'Choose a .txt or .md file up to 512 KB.',

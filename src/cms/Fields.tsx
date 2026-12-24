@@ -1,6 +1,8 @@
 import { useId, useRef, type ReactNode } from 'react';
 import { useT, names } from './i18n';
 import { media } from './assets';
+import { isArtCatalogue } from './model';
+import { formatExhibitionDates, splitExhibitionDates } from './exhibitionDates';
 import { splitDetails } from './projectDetails';
 import { arrayItem } from './Templates';
 import { patternGroups } from '../design-system/dotPatterns';
@@ -13,8 +15,11 @@ type Props = {
   uploads: Uploads;
   parent?: string;
   catalogPath?: string;
+  duplicateLinks?: Set<string>;
+  openCardPage?: (href: string) => (() => void) | undefined;
   squareDesktopCover?: boolean;
   fallbackCover?: string;
+  removeMedia?: () => void;
   error: (code: string) => void;
 };
 const mediaFields = ['image', 'cover', 'cardCover', 'mobileCardCover', 'src', 'mobile', 'blackSrc', 'whiteSrc', 'gallery', 'images'];
@@ -52,28 +57,63 @@ function imageSizeHint(field: string, parent: string, squareDesktopCover: boolea
   );
 }
 
+const extensions: Record<string, string> = {
+  'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp',
+  'image/gif': 'gif', 'image/avif': 'avif', 'video/mp4': 'mp4',
+};
+
+function addFile(file: File, allowVideo: boolean, uploads: Uploads) {
+  const ext = extensions[file.type];
+  if (!ext || (ext === 'mp4' && !allowVideo) || !file.size || file.size > 25 * 1024 * 1024) return;
+  const path = '/uploads/' + crypto.randomUUID() + '.' + ext;
+  uploads.set(path, { file, url: URL.createObjectURL(file) });
+  return path;
+}
+
+function openRow(row: Element | null) {
+  if (!(row instanceof HTMLDetailsElement)) return;
+  row.open = true;
+  row.scrollIntoView({ block: 'nearest' });
+  row.querySelector('summary')?.focus({ preventScroll: true });
+}
+
 export function RowActions({
   index,
   length,
   move,
   remove,
   duplicate,
+  removeLabel,
+  removeQuestion,
 }: {
   index: number;
   length: number;
   move: (offset: number) => void;
-  remove: () => void;
+  remove?: () => void;
   duplicate?: () => void;
+  removeLabel?: string;
+  removeQuestion?: string;
 }) {
   const t = useT();
+  const actions = useRef<HTMLDivElement>(null);
+  function moveRow(offset: number) {
+    const row = actions.current?.closest('details');
+    const target = offset < 0 ? row?.previousElementSibling : row?.nextElementSibling;
+    move(offset);
+    if (row && target instanceof HTMLDetailsElement) {
+      row.open = false;
+      requestAnimationFrame(() => openRow(target));
+    }
+  }
+  if (length === 1 && !remove && !duplicate) return null;
   return (
-    <div className="row-actions">
+    <div className="row-actions" ref={actions}>
       <button
         type="button"
         disabled={!index}
         aria-label={t('Поднять', 'Move up')}
         title={t('Поднять', 'Move up')}
-        onClick={() => move(-1)}
+        onClick={() => moveRow(-1)}
       >
         ↑
       </button>
@@ -82,7 +122,7 @@ export function RowActions({
         disabled={index + 1 === length}
         aria-label={t('Опустить', 'Move down')}
         title={t('Опустить', 'Move down')}
-        onClick={() => move(1)}
+        onClick={() => moveRow(1)}
       >
         ↓
       </button>
@@ -91,15 +131,15 @@ export function RowActions({
           {t('Копировать', 'Duplicate')}
         </button>
       )}
-      <button
+      {remove && <button
         type="button"
         onClick={() => {
-          if (confirm(t('Удалить этот элемент из черновика?', 'Remove this item from the draft?')))
+          if (confirm(removeQuestion ?? t('Удалить этот элемент из черновика?', 'Remove this item from the draft?')))
             remove();
         }}
       >
-        {t('Удалить', 'Remove')}
-      </button>
+        {removeLabel ?? t('Удалить', 'Remove')}
+      </button>}
     </div>
   );
 }
@@ -109,49 +149,113 @@ export function Fields(props: Props) {
   const t = useT();
   const hintId = useId();
   const fileInput = useRef<HTMLInputElement>(null);
-  const artCatalog = props.catalogPath === '/projects' || props.catalogPath === '/exhibitions';
+  const artCatalog = isArtCatalogue(props.catalogPath ?? '');
   const catalogCover = artCatalog && parent === 'items' && field === 'image';
   const fieldName = catalogCover ? 'cover' : field === 'cover' && Array.isArray(value) ? 'introMedia' : field;
   const label = names[fieldName] ? t(...names[fieldName]) : fieldName;
   const projectCards = props.catalogPath === '/projects' && field === 'items';
   if (Array.isArray(value)) {
-    let addLabel = addLabels[field] ? t(...addLabels[field]) : t('Добавить', 'Add');
-    if (projectCards) addLabel = t('Добавить проект', 'Add project');
-    if (props.catalogPath === '/exhibitions' && field === 'items') addLabel = t('Добавить выставку', 'Add exhibition');
+    const batch = field === 'gallery' || field === 'images' || field === 'cover' || field === 'mockups';
+    const batchVideo = field === 'images' || field === 'cover';
+    const catalogueCards = artCatalog && field === 'items';
+    const addLabel = addLabels[field] ? t(...addLabels[field]) : t('Добавить', 'Add');
     const replace = (i: number, item: unknown) => update(value.map((v, j) => (j === i ? item : v)));
     return (
       <fieldset>
         <legend>
           {label} <small>· {value.length}</small>
         </legend>
-        {value.map((item, i) => (
-          <details key={i} className="nested">
-            <summary>
-              {item?.title ||
-                item?.name ||
-                item?.label ||
-                item?.description ||
-                item?.alt ||
-                (typeof item === 'string' && item.split('/').pop()) ||
-                label}{' '}
-              <small>{i + 1}</small>
-            </summary>
-            <RowActions
-              index={i}
-              length={value.length}
-              move={(d) => {
-                const next = value.slice();
-                [next[i], next[i + d]] = [next[i + d], next[i]];
-                update(next);
-              }}
-              remove={() => update(value.filter((_, j) => i !== j))}
-            />
-            <Fields {...props} value={item} update={(v) => replace(i, v)} parent={field} />
-          </details>
-        ))}
-        <button type="button" onClick={() => update([...value, arrayItem(field, parent)])}>
-          + {addLabel}
-        </button>
+        {value.map((item, i) => {
+          const src = typeof item === 'string' ? item : item?.src || item?.image || item?.images?.[0];
+          const thumbnail = typeof src === 'string' && src && !/\.mp4$/i.test(src)
+            ? uploads.get(src)?.url || media(src) : undefined;
+          const fileRow = (field === 'gallery' || field === 'images' || field === 'cover' || field === 'mockups') &&
+            (typeof item === 'string' || item?.src !== undefined);
+          const removeItem = () => update(value.filter((_, j) => i !== j));
+          const openPage = catalogueCards && props.openCardPage?.(item.href);
+          const duplicate = catalogueCards && props.duplicateLinks?.has(item.href.trim().replace(/\/$/, ''));
+          return (
+            <details key={i} className="nested" open={duplicate || undefined}>
+              <summary>
+                {thumbnail && <img className="row-thumbnail" src={thumbnail} alt="" loading="lazy" />}
+                {item?.title ||
+                  item?.name ||
+                  item?.label ||
+                  item?.description ||
+                  item?.alt ||
+                  (typeof src === 'string' && (uploads.get(src)?.file.name || src.split('/').pop())) ||
+                  label}{' '}
+                <small>{i + 1}</small>
+                {duplicate && <strong className="duplicate-card-note">{t('Повтор ссылки', 'Duplicate link')}</strong>}
+              </summary>
+              {duplicate && <p className="address">{item.href}</p>}
+              <RowActions
+                removeLabel={catalogueCards ? t('Удалить карточку', 'Remove card') : undefined}
+                removeQuestion={catalogueCards ? t(
+                  'Удалить карточку «' + item.title + '» из каталога? Страница сохранится.',
+                  'Remove the card “' + item.title + '” from the catalogue? The page will be kept.',
+                ) : undefined}
+                index={i}
+                length={value.length}
+                move={(d) => {
+                  const next = value.slice();
+                  [next[i], next[i + d]] = [next[i + d], next[i]];
+                  update(next);
+                }}
+                remove={fileRow && src ? undefined : removeItem}
+              />
+              {openPage && !duplicate ? (
+                <button type="button" onClick={openPage}>{t('Открыть страницу', 'Open page')}</button>
+              ) : (
+                <Fields {...props} value={item} update={(v) => replace(i, v)} parent={field}
+                  removeMedia={fileRow ? removeItem : undefined} />
+              )}
+            </details>
+          );
+        })}
+        {catalogueCards ? (
+          <small>{t('Новую страницу и её карточку создайте через «Art → Новая страница».',
+            'Create a page and its card together under Art → New page.')}</small>
+        ) : (
+          <div className="array-add">
+            <button type="button" onClick={event => {
+              const actions = event.currentTarget.parentElement!;
+              update([...value, arrayItem(field, parent)]);
+              requestAnimationFrame(() => openRow(actions.previousElementSibling));
+            }}>+ {addLabel}</button>
+            {batch && <>
+              <button type="button" aria-describedby={hintId} onClick={() => fileInput.current?.click()}>
+                {t('Загрузить несколько файлов', 'Upload multiple files')}
+              </button>
+              <small className="image-size-hint" id={hintId}>
+                {imageSizeHint('src', field, false, t)}
+              </small>
+              <input ref={fileInput} type="file" multiple hidden
+                accept={Object.keys(extensions).filter(key => batchVideo || key !== 'video/mp4').join(',')}
+                onChange={event => {
+                  const files = Array.from(event.target.files ?? []);
+                  event.target.value = '';
+                  if (!files.length) return;
+                  const paths: string[] = [];
+                  for (const file of files) {
+                    const path = addFile(file, batchVideo, uploads);
+                    if (!path) {
+                      for (const added of paths) {
+                        URL.revokeObjectURL(uploads.get(added)!.url);
+                        uploads.delete(added);
+                      }
+                      error('file');
+                      return;
+                    }
+                    paths.push(path);
+                  }
+                  const pictures = paths.map(src => field === 'gallery' || parent === 'works'
+                    ? src : { src, alt: '', video: src.endsWith('.mp4') });
+                  update([...value, ...pictures]);
+                }} />
+            </>}
+          </div>
+        )}
       </fieldset>
     );
   }
@@ -159,16 +263,35 @@ export function Fields(props: Props) {
     const isProject = value.kind === 'project' || projectCards;
     const fields = isProject && typeof value.metadata === 'string' ? splitDetails(value) : value;
     const entries = Object.entries(value.kind === 'intro' ? { dotAnimation: 'Cloud', ...fields } : fields)
-      .filter(([k]) => k !== 'kind' && k !== 'id' && k !== 'variant' && !(field === 'projects' && k === 'number'));
-    const renderField = ([key, current]: [string, unknown]) => (
-      <Fields {...props} key={key} field={key} value={current} parent={value.kind === 'guide' && value.variant === 'header' && key === 'image' ? 'guide-header' : field}
+      .filter(([k]) => k !== 'dateRange' && k !== 'kind' && k !== 'id' && k !== 'variant' && !(field === 'projects' && k === 'number'));
+    const renderField = ([key, current]: [string, unknown]) => {
+      if (value.kind === 'exhibition' && key === 'dates') {
+        const range = value.dateRange ?? splitExhibitionDates(value.dates);
+        const changeDate = (part: 'start' | 'end', text: string) => {
+          const dateRange = { ...range, [part]: text };
+          // Keep the combined string for already deployed versions of the site.
+          update({ ...value, dateRange, dates: formatExhibitionDates(dateRange.start, dateRange.end) });
+        };
+        return (
+          <div className="exhibition-dates" key={key}>
+            <label>{t('Дата начала', 'Start date')}
+              <input value={range.start} placeholder="15.12.2026" onChange={event => changeDate('start', event.target.value)} />
+            </label>
+            <label>{t('Дата окончания', 'End date')}
+              <input value={range.end} placeholder="20.01.2027" onChange={event => changeDate('end', event.target.value)} />
+            </label>
+            <output>{formatExhibitionDates(range.start, range.end)}</output>
+          </div>
+        );
+      }
+      return <Fields {...props} key={key} field={key} value={current} parent={value.kind === 'guide' && value.variant === 'header' && key === 'image' ? 'guide-header' : field}
         update={next => update({
           ...fields,
           [key]: next,
           ...(key === 'src' && 'alt' in value ? { video: /\.mp4$/i.test(next) } : {}),
         })}
-      />
-    );
+      />;
+    };
     // Group existing fields for display while retaining any additional fields from the document.
     let groups: [string, string[]][] = [];
     if (artCatalog && field === 'items') {
@@ -250,21 +373,20 @@ export function Fields(props: Props) {
     );
   }
   if (mediaFields.includes(field)) {
-    const cardImage = catalogCover || (field === 'cover' && parent === 'exhibition') || field === 'cardCover' || field === 'mobileCardCover';
     const source = value || props.fallbackCover;
     const upload = source && uploads.get(source);
     const url = source && (upload?.url || media(source));
     const filename = source && (upload?.file.name || source.split('/').pop());
     const allowVideo = field === 'src' || field === 'images';
-    const isVideo = /\.mp4$/i.test(value);
+    const isVideo = /\.mp4$/i.test(source);
     return (
-      <div className="media-field" role={cardImage ? 'group' : undefined} aria-label={cardImage ? label : undefined}>
+      <div className="media-field" role="group" aria-label={label}>
         <label>
           {label}
           <input
             type="file"
             ref={fileInput}
-            hidden={cardImage}
+            hidden
             aria-describedby={hintId}
             accept={
               'image/jpeg,image/png,image/webp,image/avif,image/gif' + (allowVideo ? ',video/mp4' : '')
@@ -272,59 +394,38 @@ export function Fields(props: Props) {
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (!file) return;
-              if (cardImage) e.currentTarget.value = '';
-              const ext = (
-                {
-                  'image/jpeg': 'jpg',
-                  'image/png': 'png',
-                  'image/webp': 'webp',
-                  'image/gif': 'gif',
-                  'image/avif': 'avif',
-                  'video/mp4': 'mp4',
-                } as Record<string, string>
-              )[file.type];
-              if (!ext || (ext === 'mp4' && !allowVideo) || !file.size || file.size > 25 * 1024 * 1024) {
-                error('file');
-                return;
-              }
-              const path = '/uploads/' + crypto.randomUUID() + '.' + ext;
-              uploads.set(path, { file, url: URL.createObjectURL(file) });
-              update(path);
+              e.currentTarget.value = '';
+              const path = addFile(file, allowVideo, uploads);
+              if (path) update(path);
+              else error('file');
             }}
           />
         </label>
-        {cardImage && (
-          <>
-            <div className="cover-actions">
+        {url ? (
+          <div className="media-preview">
+            {isVideo ? <video src={url} controls preload="metadata" /> : <img src={url} alt="" loading="lazy" />}
+            <div className="media-controls">
               <button type="button" aria-describedby={hintId} onClick={() => fileInput.current?.click()}>
-                {value ? t('Заменить файл', 'Replace file') : t('Загрузить файл', 'Upload file')}
+                {t('Изменить', 'Replace')}
               </button>
-              <button type="button" disabled={!value} onClick={() => update('')}>
-                {t('Удалить файл', 'Remove file')}
-              </button>
+              {value && (
+                <button type="button" onClick={() => props.removeMedia ? props.removeMedia() : update('')}>
+                  {t('Удалить', 'Remove')}
+                </button>
+              )}
             </div>
-            <p className="cover-status" aria-live="polite">
-              {value ? filename : source
-                ? t('Используется основная обложка', 'Using the main cover') + ' · ' + filename
-                : t('Обложка не загружена', 'No cover uploaded')}
-            </p>
-          </>
+          </div>
+        ) : (
+          <button type="button" aria-describedby={hintId} onClick={() => fileInput.current?.click()}>
+            {t('Загрузить файл', 'Upload file')}
+          </button>
         )}
+        {filename && <p className="cover-status" aria-live="polite">
+          {!value && t('Используется основная обложка · ', 'Using the main cover · ')}{filename}
+        </p>}
         <small className="image-size-hint" id={hintId}>
           {imageSizeHint(field, parent, props.squareDesktopCover === true, t)}
         </small>
-        {url && (
-          <div>
-            {isVideo ? (
-              <video src={url} controls preload="metadata" />
-            ) : (
-              <img src={url} alt="" loading="lazy" />
-            )}
-            {!cardImage && <button type="button" onClick={() => update('')}>
-              {t('Убрать файл', 'Clear file')}
-            </button>}
-          </div>
-        )}
       </div>
     );
   }

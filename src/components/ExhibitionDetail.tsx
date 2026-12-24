@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import '../styles/exhibition-detail.css';
+import { formatExhibitionDates, splitExhibitionDates } from '../cms/exhibitionDates';
 
 // Choose row breaks that keep justified rows close to the target thumbnail height.
 function previewWidths(ratios: number[], width: number, target: number, gap: number) {
@@ -140,6 +141,7 @@ export function ExhibitionDetail({
   photoLabel = 'Exhibition photograph', photoCredit, children, back = '← BACK TO EXHIBITIONS',
 }: ExhibitionDetailProps) {
   const coverDialog = useRef<HTMLDialogElement>(null);
+  const { start, end } = splitExhibitionDates(dates);
   const posterAlt = coverAlt || title + ' exhibition poster';
   return (
     <article className="site-frame">
@@ -148,7 +150,9 @@ export function ExhibitionDetail({
       </a>
       <header>
         <h2 className="mb-2 type-page">{title}</h2>
-        <p className="type-metadata">{dates} | {location}</p>
+        {(dates || location) && (
+          <p className="type-metadata">{[formatExhibitionDates(start, end), location].filter(Boolean).join(' | ')}</p>
+        )}
         {curator && <p className="mt-6 type-caption">Curated by {curator}</p>}
       </header>
       <div className="exhibition-intro">

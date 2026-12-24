@@ -270,6 +270,9 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 
 .portfolio-dialog {
   --reader-inset: clamp(1rem, 3vw, 3rem);
+  --bar-top: clamp(1rem, 2vw, 2rem);
+  --bar-bottom: .75rem;
+  --close-size: 2.75rem;
   position: fixed;
   inset: 0;
   box-sizing: border-box;
@@ -281,7 +284,7 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  scroll-padding-block-start: 4.5rem;
+  scroll-padding-block-start: calc(var(--bar-top) + var(--close-size) + var(--bar-bottom) + 1rem);
   border: 0;
   background: #ebebeb;
   color: #181818;
@@ -296,16 +299,20 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: .25rem .5rem .25rem var(--reader-inset);
+  padding: var(--bar-top) .5rem var(--bar-bottom) var(--reader-inset);
   border-bottom: 1px solid #bbb;
   background: #ebebeb;
+}
+.portfolio-dialog-bar h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 .portfolio-dialog-bar button {
   flex: none;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--close-size);
+  height: var(--close-size);
   cursor: pointer;
 }
 .portfolio-dialog-bar svg { width: 1.25rem; height: 1.25rem; }
