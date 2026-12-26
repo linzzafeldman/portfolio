@@ -84,7 +84,9 @@ function PortfolioIntro({ s }: { s: Extract<Section, { kind: 'intro' }> }) {
   );
 }
 
-export function Content({ section: s, position }: { section: Section; position: number }) {
+export function Content({ section: s, position, galleryLabel }: {
+  section: Section; position: number; galleryLabel?: string;
+}) {
   switch (s.kind) {
     case 'guide':
       return null; // DesignSystem renders its interactive chapters.
@@ -121,6 +123,7 @@ export function Content({ section: s, position }: { section: Section; position: 
           {s.title && <h2 className="type-page">{s.title}</h2>}
           {s.works.length > 0 && (
             <WorksGallery
+              galleryLabel={galleryLabel || s.title}
               artworks={s.works.map((work, i) => ({
                 ...work,
                 id: String(i),

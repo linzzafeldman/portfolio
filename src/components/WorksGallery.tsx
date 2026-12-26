@@ -15,7 +15,7 @@ function mediaOf(art: Artwork) {
   }));
 }
 
-export function WorksGallery({ artworks }: { artworks: Artwork[] }) {
+export function WorksGallery({ artworks, galleryLabel }: { artworks: Artwork[]; galleryLabel?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const catalog = useRef<HTMLElement>(null);
   const [workIndex, setWorkIndex] = useState(0);
@@ -63,10 +63,13 @@ export function WorksGallery({ artworks }: { artworks: Artwork[] }) {
       }}>
       <div className="work-panel">
         <header className="work-header">
-          <h3 id="work-title" className="type-artwork" aria-live="polite">{work.title}</h3>
+          <span className="type-label">{galleryLabel || 'Projects'}</span>
           <button type="button" className="logo-close" aria-label="Close" onClick={() => dialog.current?.close()}><X /></button>
         </header>
-        {work.description && <p key={work.id} className="work-copy type-metadata">{work.description}</p>}
+        <div className="work-copy" key={work.id}>
+          <h3 id="work-title" className="type-artwork" aria-live="polite">{work.title}</h3>
+          {work.description?.trim() && <p className="type-metadata">{work.description}</p>}
+        </div>
         <div className="work-media">
           {open && <ScreenGallery key={work.id} title={work.title} showThumbnails images={work.views} />}
         </div>

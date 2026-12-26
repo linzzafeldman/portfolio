@@ -25,7 +25,13 @@ export default function App({ site, page }: { site: Site; page: SitePage }) {
       ? [{ id: s.anchor, href: '#' + s.anchor, label: s.label.toUpperCase() }]
       : [],
   );
-  const content = page.sections.map((section, i) => <Content key={i} position={i} section={section} />);
+  const project = page.sections.find(s => s.kind === 'project');
+  const galleryLabel = page.path.startsWith('/projects/')
+    ? [links.find(link => link.href === '/projects')?.label || 'Projects', project?.title || page.label].join(' | ')
+    : page.label;
+  const content = page.sections.map((section, i) => (
+    <Content key={i} position={i} section={section} galleryLabel={galleryLabel} />
+  ));
   useLayoutEffect(() => {
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, [page.path]);
