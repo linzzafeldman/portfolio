@@ -6,7 +6,7 @@
 }
 .work-catalog button { display: flex; flex-direction: column; align-items: start; gap: .35rem; text-align: left; cursor: zoom-in; }
 .work-catalog :is(img, video) { width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: .6rem; }
-.work-catalog .type-metadata, .work-copy .type-metadata { white-space: pre-line; }
+.work-catalog .type-metadata, .work-copy { white-space: pre-line; }
 .work-catalog .type-caption { border-bottom: 1px solid; }
 html:has(.work-viewer[open]) { overflow: hidden; }
 .work-viewer {
@@ -24,23 +24,39 @@ html:has(.work-viewer[open]) { overflow: hidden; }
 }
 .work-viewer::backdrop { background: rgb(0 0 0 / 90%); }
 .work-panel {
-  position: relative;
   display: grid;
-  grid-template: "rule rule" 1px "copy media" minmax(0, 1fr) "nav nav" auto / minmax(0, 1fr) minmax(0, 2fr);
+  grid-template: "header" auto "media" minmax(0, 1fr) "nav" auto / minmax(0, 1fr);
   align-items: start;
-  gap: .75rem clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(3.25rem, 5vw, 4.5rem) clamp(1rem, 3.5vw, 3rem) 1.75rem;
+  gap: .75rem;
+  padding: 0 clamp(1rem, 3.5vw, 3rem) 1.75rem;
 }
-.work-panel::before { content: ""; grid-area: rule; border-top: 1px solid #aaa; }
-.work-copy { grid-area: copy; }
-.work-copy h3 { overflow-wrap: anywhere; }
-.work-copy p { margin-top: .875rem; max-width: 36ch; }
+.work-header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: calc(3.25rem + 1px);
+  padding-block: .75rem;
+  border-bottom: 1px solid #aaa;
+}
+.work-header h3 { overflow-wrap: anywhere; }
+.work-header .logo-close {
+  position: static;
+  flex: none;
+  margin-block: -.75rem;
+  /* Align the visible cross with the rule while retaining the full hit area. */
+  margin-right: calc(.375rem - var(--control-size) / 2);
+}
+.work-panel .work-copy { grid-area: copy; max-width: 36ch; }
 .work-media { grid-area: media; min-width: 0; min-height: 0; height: min(61dvh, 35rem); }
 .work-media .branding-images { height: 100%; }
 .work-media .branding-images:has(.work-thumbnails) {
+  --thumb-width: clamp(2.75rem, 6vw, 6rem);
+  --thumb-gap: 18px;
   display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(2.75rem, 6vw, 6rem);
-  column-gap: 18px;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) var(--thumb-width);
+  column-gap: var(--thumb-gap);
 }
 .work-media .branding-image-strip, .work-media .logo-gallery-controls { grid-area: 1 / 1; }
 .work-media .logo-gallery-controls {
@@ -76,24 +92,33 @@ html:has(.work-viewer[open]) { overflow: hidden; }
 .work-nav { grid-area: nav; }
 .work-nav .type-number { white-space: nowrap; }
 @media (min-width: 64em) {
-  .work-viewer { width: min(104rem, calc(100% - 2rem)); }
-  .work-panel {
-    height: min(92dvh, 66rem);
-    grid-template-columns: minmax(14rem, 1fr) minmax(0, 3fr);
-    padding-block: 3.25rem 1.5rem;
-  }
+  .work-panel { height: min(92dvh, 66rem); padding-bottom: 1.5rem; }
   .work-media { height: auto; align-self: stretch; }
   .work-copy { max-height: 100%; overflow-y: auto; }
+}
+@media (width > 64em) and ((hover: hover) or (pointer: fine) or (width > 85.5em)) {
+  .work-viewer {
+    width: max-content;
+    max-width: min(104rem, calc(100% - 2rem));
+  }
+  .work-panel:has(.work-copy) {
+    grid-template: "header header" auto "copy media" minmax(0, 1fr) "nav nav" auto / auto minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .work-panel .work-copy { width: max-content; max-width: min(36ch, 30vw); }
+  .work-media .branding-images {
+    width: calc(var(--work-image-width, 50dvh) + var(--thumb-gap, 0px) + var(--thumb-width, 0px));
+    max-width: 100%;
+  }
 }
 @media (max-width: 47.999em) {
   .work-catalog { grid-template-columns: 1fr; }
   .work-nav { gap: .375rem; }
 }
 @media (width <= 64em), (hover: none) and (pointer: coarse) and (width <= 85.5em) {
-  .work-panel {
-    height: auto;
-    grid-template: "rule" 1px "media" auto "copy" auto "nav" auto / minmax(0, 1fr);
-    gap: .75rem;
+  .work-panel { height: auto; }
+  .work-panel:has(.work-copy) {
+    grid-template: "header" auto "media" auto "copy" auto "nav" auto / minmax(0, 1fr);
   }
   .work-media { height: auto; }
   .work-media .branding-images { height: auto; }

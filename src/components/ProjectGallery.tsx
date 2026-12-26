@@ -21,14 +21,29 @@ export function ScreenGallery({ images, title, showThumbnails = false }: {
   const [active, setActive] = useState(0);
   const dragStart = useRef<number | null>(null);
   useLayoutEffect(() => {
-    const image = viewport.current?.children[active]?.querySelector('img, video');
-    const gallery = viewport.current?.parentElement;
-    if (!image || !gallery || !showThumbnails || images.length < 2) return;
-    const update = () => gallery.style.setProperty('--work-image-width', image.getBoundingClientRect().width + 'px');
+    const strip = viewport.current;
+    const image = strip?.children[active]?.querySelector<HTMLImageElement | HTMLVideoElement>('img, video');
+    const gallery = strip?.parentElement;
+    if (!image || !strip || !gallery || !showThumbnails) return;
+    const update = () => {
+      // Size the dialog from the available height, even when its current width limits the image.
+      const [width, height] = image instanceof HTMLVideoElement
+        ? [image.videoWidth, image.videoHeight]
+        : [image.naturalWidth, image.naturalHeight];
+      if (width && height) {
+        const ideal = width * Math.min(1, strip.getBoundingClientRect().height / height);
+        gallery.style.setProperty('--work-image-width', Math.ceil(ideal) + 'px');
+      }
+    };
     update();
+    const ready = image instanceof HTMLVideoElement ? 'loadedmetadata' : 'load';
+    image.addEventListener(ready, update);
     const observer = new ResizeObserver(update);
-    observer.observe(image);
-    return () => observer.disconnect();
+    observer.observe(strip);
+    return () => {
+      observer.disconnect();
+      image.removeEventListener(ready, update);
+    };
   }, [active, images.length, showThumbnails]);
   function step(direction: number) {
     const el = viewport.current;

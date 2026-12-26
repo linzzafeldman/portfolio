@@ -62,11 +62,11 @@ export function WorksGallery({ artworks }: { artworks: Artwork[] }) {
         }
       }}>
       <div className="work-panel">
-        <button type="button" className="logo-close" aria-label="Close" onClick={() => dialog.current?.close()}><X /></button>
-        <div className="work-copy" aria-live="polite">
-          <h3 id="work-title" className="type-artwork">{work.title}</h3>
-          {work.description && <p className="type-metadata">{work.description}</p>}
-        </div>
+        <header className="work-header">
+          <h3 id="work-title" className="type-artwork" aria-live="polite">{work.title}</h3>
+          <button type="button" className="logo-close" aria-label="Close" onClick={() => dialog.current?.close()}><X /></button>
+        </header>
+        {work.description && <p key={work.id} className="work-copy type-metadata">{work.description}</p>}
         <div className="work-media">
           {open && <ScreenGallery key={work.id} title={work.title} showThumbnails images={work.views} />}
         </div>
