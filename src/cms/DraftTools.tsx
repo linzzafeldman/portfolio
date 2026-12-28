@@ -59,7 +59,9 @@ export function Preview({ site, path, anchor, uploads, close }: {
         onLoad={event => {
           const frame = event.currentTarget.contentWindow;
           if (!frame || frame.location.search !== '?cms-preview') return;
-          const draft = JSON.parse(JSON.stringify(site), (_, value) => {
+          const draft = JSON.parse(JSON.stringify(site), (key, value) => {
+            // Download links are inert in the preview. Keep the same path as the published page.
+            if (key === 'cvHref') return value;
             const file = uploads.get(value);
             return file ? file.url + '#' + value : value;
           });

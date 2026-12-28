@@ -88,7 +88,11 @@ export type Section =
       dotAnimation?: Pattern | 'off';
       title: string;
       summary: string;
+      body: string;
+      location: string;
       cvTitle: string;
+      cvHref: string;
+      contactLabel: string;
       cv: { dates: string; role: string; company: string }[];
       toolsTitle: string;
       tools: string;

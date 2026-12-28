@@ -1,7 +1,7 @@
 import { useId, useRef, type ReactNode } from 'react';
 import { useT, names } from './i18n';
 import { media } from './assets';
-import { isArtCatalogue } from './model';
+import { isArtCatalogue, safeHref } from './model';
 import { formatExhibitionDates, splitExhibitionDates } from './exhibitionDates';
 import { splitDetails } from './projectDetails';
 import { arrayItem } from './Templates';
@@ -65,6 +65,10 @@ const extensions: Record<string, string> = {
 function addFile(file: File, allowVideo: boolean, uploads: Uploads) {
   const ext = extensions[file.type];
   if (!ext || (ext === 'mp4' && !allowVideo) || !file.size || file.size > 25 * 1024 * 1024) return;
+  return storeUpload(file, ext, uploads);
+}
+
+function storeUpload(file: File, ext: string, uploads: Uploads) {
   const path = '/uploads/' + crypto.randomUUID() + '.' + ext;
   uploads.set(path, { file, url: URL.createObjectURL(file) });
   return path;
@@ -152,7 +156,15 @@ export function Fields(props: Props) {
   const artCatalog = isArtCatalogue(props.catalogPath ?? '');
   const catalogCover = artCatalog && parent === 'items' && field === 'image';
   const fieldName = catalogCover ? 'cover' : field === 'cover' && Array.isArray(value) ? 'introMedia' : field;
-  const label = names[fieldName] ? t(...names[fieldName]) : fieldName;
+  const introLabels: Record<string, string> = parent === 'intro' ? {
+    title: t('Имя', 'Name'),
+    summary: t('Должность', 'Job title'),
+    location: t('Город и страна', 'City and country'),
+    cvTitle: t('Текст кнопки резюме', 'CV button text'),
+    contactTitle: t('Заголовок внизу страницы', 'Footer heading'),
+    href: t('Ссылка на WhatsApp', 'WhatsApp link'),
+  } : {};
+  const label = introLabels[field] ?? (names[fieldName] ? t(...names[fieldName]) : fieldName);
   const projectCards = props.catalogPath === '/projects' && field === 'items';
   if (Array.isArray(value)) {
     const batch = field === 'gallery' || field === 'images' || field === 'cover' || field === 'mockups';
@@ -294,7 +306,15 @@ export function Fields(props: Props) {
     };
     // Group existing fields for display while retaining any additional fields from the document.
     let groups: [string, string[]][] = [];
-    if (artCatalog && field === 'items') {
+    if (value.kind === 'intro') {
+      groups = [
+        [t('О себе', 'Profile'), ['title', 'summary', 'body', 'location']],
+        [t('Кнопки', 'Actions'), ['cvTitle', 'cvHref', 'contactLabel']],
+        [t('Контакты на первом экране и внизу страницы', 'Intro and footer contacts'), ['contactTitle', 'email', 'phone', 'href', 'note']],
+        [t('Портрет и фон', 'Portrait and background'), ['image', 'alt', 'dotAnimation']],
+        [t('Материалы для резюме', 'CV materials'), ['cv', 'toolsTitle', 'tools']],
+      ];
+    } else if (artCatalog && field === 'items') {
       groups = [
         [t('Текст карточки', 'Card text'), ['title', 'year', 'medium', 'metadata', 'description']],
         [t('Обложка карточки', 'Card cover'), ['image']],
@@ -316,6 +336,14 @@ export function Fields(props: Props) {
       <>
         {groups.map(([heading, keys]) => {
           const visible = keys.filter(key => remaining.delete(key));
+          if (value.kind === 'intro' && keys.includes('cv')) return (
+            <details key={heading} className="art-field-group">
+              <summary>{heading}</summary>
+              <small>{t('Эти данные остаются в открытых файлах сайта, но на странице их не видно. PDF загружается отдельно.',
+                'These details remain in the public site files but are hidden on the page. Upload the PDF separately.')}</small>
+              {visible.map(key => renderField([key, fields[key]]))}
+            </details>
+          );
           return visible.length > 0 && (
             <section key={heading} className="art-field-group">
               <h3>{heading}</h3>
@@ -370,6 +398,42 @@ export function Fields(props: Props) {
           ))}
         </select>
       </label>
+    );
+  }
+  if (field === 'cvHref') {
+    const upload = uploads.get(value);
+    const url = upload?.url ?? safeHref(value);
+    return (
+      <div className="media-field" role="group" aria-label={label}>
+        <label>
+          {label}
+          <input type="file" ref={fileInput} hidden accept="application/pdf,.pdf"
+            onChange={async event => {
+              const file = event.target.files?.[0];
+              event.currentTarget.value = '';
+              if (!file) return;
+              if (file.size > 25 * 1024 * 1024 || !/\.pdf$/i.test(file.name) ||
+                  await file.slice(0, 5).text().catch(() => '') !== '%PDF-') {
+                error('cvFile');
+                return;
+              }
+              update(storeUpload(file, 'pdf', uploads));
+            }} />
+        </label>
+        <div className="cv-file-actions">
+          <button type="button" aria-describedby={hintId} onClick={() => fileInput.current?.click()}>
+            {url ? t('Заменить PDF', 'Replace PDF') : t('Загрузить PDF', 'Upload PDF')}
+          </button>
+          {url && <>
+            <a href={url} download="Olga-Feldman-CV.pdf">{upload?.file.name || 'Olga-Feldman-CV.pdf'}</a>
+            <button type="button" onClick={() => update('')}>{t('Убрать с сайта', 'Unlink PDF')}</button>
+          </>}
+        </div>
+        <small className="image-size-hint" id={hintId}>
+          {url ? t('После публикации файл будет доступен всем.', 'The file will be public once published.')
+            : t('До 25 МБ. Без файла кнопка скачивания неактивна.', 'Up to 25 MB. Download is disabled until a file is added.')}
+        </small>
+      </div>
     );
   }
   if (mediaFields.includes(field)) {
@@ -430,7 +494,7 @@ export function Fields(props: Props) {
     );
   }
   let input: ReactNode;
-  if (['description', 'body', 'text', 'summary', 'tools', 'caption'].includes(field))
+  if (['description', 'body', 'text', 'tools', 'caption'].includes(field) || (field === 'summary' && parent !== 'intro'))
     input = (
       <textarea
         rows={field === 'body' ? 7 : 3}

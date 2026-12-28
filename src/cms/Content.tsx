@@ -1,5 +1,5 @@
 import { displayDetails } from './projectDetails';
-import { Fragment, useRef } from 'react';
+import { useRef } from 'react';
 import { Home } from '../components/Home';
 import { WorksGallery } from '../components/WorksGallery';
 import { ExhibitionDetail } from '../components/ExhibitionDetail';
@@ -32,7 +32,35 @@ function Paragraphs({ body, lead = false }: { body: string; lead?: boolean }) {
     });
 }
 
-function PortfolioIntro({ s }: { s: Extract<Section, { kind: 'intro' }> }) {
+type Intro = Extract<Section, { kind: 'intro' }>;
+
+function PortfolioContacts({ s }: { s: Intro }) {
+  return (
+    <div className="portfolio-contact">
+      {s.email && <a className="portfolio-email" href={'mailto:' + s.email}>{s.email}</a>}
+      {s.phone && (
+        <p className="portfolio-phone">
+          <a href={safeHref(s.href)}>{s.phone}</a> <span>{s.note}</span>
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function PortfolioFooter({ s }: { s: Intro }) {
+  if (!s.email && !s.phone) return null;
+  return (
+    <footer className="site-frame portfolio-footer">
+      <div className="portfolio-section">
+        <h2 className="type-page">{s.contactTitle}</h2>
+        <PortfolioContacts s={s} />
+      </div>
+    </footer>
+  );
+}
+
+function PortfolioIntro({ s }: { s: Intro }) {
+  const cvHref = safeHref(s.cvHref?.trim() ?? '');
   const bio = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLElement>(null);
   const mode = s.dotAnimation ?? 'Cloud';
@@ -45,36 +73,22 @@ function PortfolioIntro({ s }: { s: Extract<Section, { kind: 'intro' }> }) {
         <div ref={bio} className="portfolio-bio">
           <h1 className="type-display">{s.title}</h1>
           <p className="portfolio-summary type-lead">{s.summary}</p>
-          <h2 className="portfolio-label type-label">{s.cvTitle}</h2>
-          <dl className="portfolio-cv type-cv">
-            {s.cv.map((c, i) => (
-              <Fragment key={i}>
-                <dt>{c.dates}</dt>
-                <dd>
-                  <strong>{c.role}</strong> {c.company}
-                </dd>
-              </Fragment>
-            ))}
-          </dl>
-          <h2 className="portfolio-label type-label">{s.toolsTitle}</h2>
-          <p className="portfolio-tools type-cv" style={{ whiteSpace: 'pre-line' }}>
-            {s.tools}
-          </p>
-          <div className="portfolio-contact">
-            <h2 className="portfolio-label type-label">{s.contactTitle}</h2>
-            <a className="portfolio-email" href={'mailto:' + s.email}>
-              {s.email.split('@')[0]}
-              {s.email.includes('@') && (
-                <>
-                  @<wbr />
-                  {s.email.split('@').slice(1).join('@')}
-                </>
-              )}
-            </a>
-            <p className="portfolio-phone">
-              <a href={safeHref(s.href)}>{s.phone}</a> <span>{s.note}</span>
-            </p>
+          <div className="portfolio-description">
+            <Paragraphs body={s.body ?? ''} />
           </div>
+          <p className="portfolio-location">{s.location}</p>
+          <div className="portfolio-actions">
+            <a className="portfolio-art-link type-menu-small" href={cvHref} download="Olga-Feldman-CV.pdf"
+              aria-disabled={!cvHref || undefined} role={cvHref ? undefined : 'link'}>
+              {s.cvTitle} <span aria-hidden="true">↓</span>
+            </a>
+            {s.email && (
+              <a className="type-menu-small" href={'mailto:' + s.email}>
+                {s.contactLabel} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+          <PortfolioContacts s={s} />
         </div>
         <div className="portfolio-portrait">
           {s.image && <img src={media(s.image)} alt={s.alt} width={1024} height={1024} />}
@@ -231,11 +245,20 @@ export function Content({ section: s, position, galleryLabel }: {
             {!!s.projects.length && (
               <ProjectGallery
                 section={s.label}
-                projects={s.projects.map((p, index) => ({
-                  ...p,
-                  number: String(index + 1).padStart(3, '0'),
-                  credits: p.credits.map((c) => [c.label, c.text]),
-                }))}
+                projects={s.projects.map((p, index) => {
+                  const workflow = s.anchor === 'ai-workflow';
+                  const sections = workflow
+                    ? p.sections.filter(item => item.text.trim() || item.images.some(image => image?.src))
+                    : p.sections;
+                  const credits = workflow ? p.credits.filter(c => c.text.trim()) : p.credits;
+                  return {
+                    ...p,
+                    number: String(index + 1).padStart(3, '0'),
+                    credits: credits.map(c => [c.label, c.text] as [string, string]),
+                    sections,
+                    cardOnly: workflow && !sections.length,
+                  };
+                })}
               />
             )}
           </section>

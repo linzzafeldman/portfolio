@@ -50,7 +50,7 @@
   filter: invert(87%);
 }
 
-.portfolio {
+.portfolio:not(:has(+ .portfolio-footer)) {
   padding-bottom: 5rem;
 }
 
@@ -80,13 +80,30 @@
   padding-bottom: var(--section-space);
 }
 
-.portfolio .portfolio-label {
-  margin-bottom: .7rem;
+.portfolio-bio {
+  --bio-gap: clamp(1.25rem, 3svh, 2.25rem);
+  display: grid;
+  gap: var(--bio-gap);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.portfolio .portfolio-summary {
-  margin-block: clamp(1.5rem, 2vw, 2rem) var(--bio-section-gap, clamp(2rem, 4vw, 3.5rem));
+.portfolio-bio :is(.portfolio-summary, .portfolio-location) { font-weight: 500; text-wrap: balance; }
+.portfolio-description { max-width: var(--reading-width); text-wrap: pretty; }
+.portfolio-description p + p { margin-top: .85em; }
+
+.portfolio-actions, .portfolio-contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem clamp(1rem, 2vw, 2rem);
 }
+
+.portfolio-actions a { white-space: nowrap; }
+.portfolio-actions [aria-disabled] { opacity: .65; pointer-events: none; }
+.portfolio-email { border-bottom: 1px solid; overflow-wrap: anywhere; }
+.portfolio-phone a, .portfolio-phone span { white-space: nowrap; }
+.portfolio-phone span { margin-left: .4rem; color: var(--portfolio-muted); }
 
 .portfolio-cv {
   display: grid;
@@ -96,10 +113,6 @@
 }
 
 .portfolio-cv dt { color: var(--portfolio-muted); }
-.portfolio .portfolio-tools { margin-bottom: var(--bio-section-gap, 2rem); }
-.portfolio-email { border-bottom: 1px solid; }
-.portfolio-phone { margin-top: .6rem; }
-.portfolio-phone span { margin-left: .4rem; color: var(--portfolio-muted); }
 
 @media (64em <= width < 120em) {
   .portfolio-hero {
@@ -107,27 +120,17 @@
   }
 
   .portfolio-bio {
-    --bio-section-gap: clamp(1.5rem, 14svh - 4.75rem, 3rem);
-    align-self: start;
     container-type: inline-size;
     --display-fit: min(var(--display-size), 15.5cqi);
   }
-
-  .portfolio-bio .portfolio-cv {
-    row-gap: clamp(.25rem, .65svh, .5rem);
-    margin-bottom: var(--bio-section-gap);
-  }
-
-  .portfolio-tools.type-cv { font-size: clamp(1rem, 3.4cqi, var(--text-base)); }
 }
 
 @media (64em <= width < 120em) and (max-height: 44em) {
   .portfolio-bio {
     --text-base: 1rem;
     --display-fit: min(var(--display-size), 15.5cqi, 11svh);
+    --bio-gap: 1rem;
   }
-  .portfolio .portfolio-label { margin-bottom: .375rem; }
-  .portfolio-phone { margin-top: .25rem; }
 }
 
 .portfolio-placeholder {
@@ -158,24 +161,31 @@
 
 @media (width < 48em) {
   .portfolio-intro { --portrait-width: clamp(4.75rem, 24vw, 9rem); }
+  .portfolio-bio { --bio-gap: clamp(1rem, 2.5svh, 1.5rem); }
 
   /* The portrait shares the bottom of the bio with the contact details. */
   .portfolio-bio, .portfolio-portrait { grid-area: 1 / 1; }
 
-  .portfolio-contact {
+  .portfolio-bio .portfolio-contact {
     min-height: var(--portrait-width);
     padding-inline-start: calc(var(--portrait-width) + var(--grid-gap));
-    display: flex;
     flex-direction: column;
+    flex-wrap: nowrap;
     justify-content: center;
     align-items: flex-start;
     overflow-wrap: anywhere;
   }
 
-  .portfolio-phone span { display: block; margin-left: 0; }
+  .portfolio-bio .portfolio-phone span { display: block; margin-left: 0; }
 
   .portfolio-portrait { align-self: end; justify-self: start; }
   .portfolio-portrait img { transform: scale(2.6); transform-origin: 52% 0; }
+}
+
+@media (width < 22em) {
+  .portfolio-actions { column-gap: .625rem; }
+  .portfolio-actions .type-menu-small { font-size: .75rem; }
+  .portfolio-bio .portfolio-contact { font-size: .9375rem; }
 }
 
 .portfolio-section {
@@ -504,7 +514,13 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 @media (width <= 64em), (hover: none) and (pointer: coarse) and (width <= 85.5em) {
   .branding-card { height: auto; aspect-ratio: 1; }
 }
-#ai-workflow .branding-card .type-page { font-size: clamp(1rem, 8cqi, 2.5rem); }
+#ai-workflow .branding-card:disabled { cursor: default; opacity: 1; }
+#ai-workflow .branding-card .type-page {
+  padding-inline: 5%;
+  font-size: clamp(1rem, 7.5cqi, 2.5rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
 .branding-card:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 
 .branding-images .logo-control {

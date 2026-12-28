@@ -1,6 +1,7 @@
 import { Fields, RowActions, type Uploads } from './Fields';
 import { useId, type ReactNode } from 'react';
 import { cardCoverSource } from '../portfolioProject';
+import { newWorkflowProject } from '../portfolioAiWorkflow';
 import { names, useT } from './i18n';
 import type { Section, SiteCase, SiteLogo } from './model';
 import { newDesignProject, newLogo } from './Templates';
@@ -9,7 +10,7 @@ export type PortfolioSelection = { section: number; item?: number };
 type Translate = ReturnType<typeof useT>;
 
 export function sectionName(section: Section, t: Translate) {
-  if (section.kind === 'intro') return 'HERO + CV';
+  if (section.kind === 'intro') return t(...names.intro);
   if ('label' in section && section.label) return section.label;
   return ('title' in section && section.title) || t(...names[section.kind]);
 }
@@ -121,6 +122,10 @@ function DesignProjectEditor({ project, squareDesktopCover, update, uploads, err
       </section>
       <section className="block inside">
         <h2>{t('Контент проекта', 'Project content')}</h2>
+        {squareDesktopCover && <p>{t(
+          'Добавьте текст, изображения или видео в разделы кейса. Пока в них нет материалов, на сайте видна только карточка. Пустые разделы не показываются.',
+          'Add text, images or video to the case study sections. Until then, only the card is visible. Empty sections stay hidden.',
+        )}</p>}
         {field('credits')}
         {field('cover')}
         {field('sections')}
@@ -195,7 +200,7 @@ export function PortfolioSectionEditor({ section, itemIndex, selectItem, update,
   }
   if (section.kind === 'cases') {
     return collection('projects', section.projects, projects => update({ ...section, projects }),
-      newDesignProject, addProjectLabel(section.anchor, t),
+      section.anchor === 'ai-workflow' ? newWorkflowProject : newDesignProject, addProjectLabel(section.anchor, t),
       (project, updateProject) => (
         <DesignProjectEditor project={project} squareDesktopCover={section.anchor === 'ai-workflow'}
           update={updateProject} uploads={uploads} error={error} />

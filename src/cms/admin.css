@@ -404,6 +404,13 @@ summary small {
   gap: 0.4rem;
   flex-wrap: wrap;
 }
+.cv-file-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  overflow-wrap: anywhere;
+}
 .row-actions button {
   font-size: 0.8rem;
   border: 0;

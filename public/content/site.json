@@ -262,8 +262,12 @@
         {
           "kind": "intro",
           "title": "Olga Feldman",
-          "summary": "brand designer, art director, AI workflow",
-          "cvTitle": "Selected CV",
+          "summary": "Senior Brand Designer & Art Director",
+          "body": "I’m a multidisciplinary designer with over 15 years of experience in branding, visual identity, packaging and digital design.\n\nMy background spans creative agencies, independent practice and in-house brand development in fintech. I combine traditional graphic design expertise with AI-assisted workflows, from visual exploration and art direction to the implementation of digital brand systems.",
+          "location": "Haifa, Israel",
+          "cvTitle": "Download full CV",
+          "cvHref": "",
+          "contactLabel": "Get in touch",
           "cv": [
             {
               "dates": "2023–present",
@@ -744,113 +748,164 @@
         {
           "kind": "cases",
           "anchor": "ai-workflow",
-          "label": "AI workflow",
-          "title": "AI workflow",
+          "label": "AI Workflow",
+          "title": "AI Workflow",
           "projects": [
             {
-              "name": "Exploration",
-              "number": "001",
+              "name": "AI-assisted brand development",
               "tone": "dark",
+              "showArtworkPreviews": true,
+              "darkenCard": false,
+              "coverPosition": "center",
               "credits": [
                 {
-                  "label": "stage",
-                  "text": "Exploration"
+                  "label": "Project",
+                  "text": ""
                 },
                 {
-                  "label": "focus",
-                  "text": "Visual direction"
+                  "label": "Role",
+                  "text": ""
+                },
+                {
+                  "label": "Tools",
+                  "text": ""
                 }
               ],
               "cover": [],
               "sections": [
                 {
-                  "title": "References",
-                  "text": "Which qualities in a reference are worth carrying forward? Look at the framing, the light and the relationship between colours.",
+                  "title": "Source materials",
+                  "text": "",
                   "images": []
                 },
                 {
-                  "title": "Prompt studies",
-                  "text": "Keep the subject fixed and change one part of the prompt at a time. Compare what happens to the composition.",
+                  "title": "Iterations",
+                  "text": "",
                   "images": []
                 },
                 {
-                  "title": "Selection",
-                  "text": "Compare the studies against the brief and pick a direction to develop.",
+                  "title": "Result",
+                  "text": "",
                   "images": []
                 }
-              ],
-              "showArtworkPreviews": false,
-              "coverPosition": "center"
+              ]
             },
             {
-              "name": "Development",
-              "number": "002",
+              "name": "Generative imagery & art direction",
               "tone": "light",
+              "showArtworkPreviews": true,
+              "darkenCard": false,
+              "coverPosition": "center",
               "credits": [
                 {
-                  "label": "stage",
-                  "text": "Development"
+                  "label": "Project",
+                  "text": ""
                 },
                 {
-                  "label": "focus",
-                  "text": "Image refinement"
+                  "label": "Role",
+                  "text": ""
+                },
+                {
+                  "label": "Tools",
+                  "text": ""
                 }
               ],
               "cover": [],
               "sections": [
                 {
-                  "title": "Variations",
-                  "text": "Explore alternate compositions within the selected direction.",
+                  "title": "Source materials",
+                  "text": "",
                   "images": []
                 },
                 {
-                  "title": "Refinement",
-                  "text": "Adjust the details that draw attention away from the subject.",
+                  "title": "Iterations",
+                  "text": "",
                   "images": []
                 },
                 {
-                  "title": "Sequence",
-                  "text": "View the images together to check how light, colour and framing carry across the set.",
+                  "title": "Result",
+                  "text": "",
                   "images": []
                 }
-              ],
-              "showArtworkPreviews": false,
-              "coverPosition": "center"
+              ]
             },
             {
-              "name": "Output",
-              "number": "003",
+              "name": "Design-to-code with Claude",
               "tone": "dark",
+              "showArtworkPreviews": true,
+              "darkenCard": false,
+              "coverPosition": "center",
               "credits": [
                 {
-                  "label": "stage",
-                  "text": "Output"
+                  "label": "Project",
+                  "text": ""
                 },
                 {
-                  "label": "focus",
-                  "text": "Final delivery"
+                  "label": "Role",
+                  "text": ""
+                },
+                {
+                  "label": "Tools",
+                  "text": ""
                 }
               ],
               "cover": [],
               "sections": [
                 {
-                  "title": "Final selection",
-                  "text": "Bring together the images chosen for delivery.",
+                  "title": "Source materials",
+                  "text": "",
                   "images": []
                 },
                 {
-                  "title": "Formats",
-                  "text": "Check each crop at its intended size, paying attention to the subject and the space around it.",
+                  "title": "Iterations",
+                  "text": "",
                   "images": []
                 },
                 {
-                  "title": "Delivery",
-                  "text": "Review the final exports alongside one another before handoff.",
+                  "title": "Result",
+                  "text": "",
                   "images": []
                 }
+              ]
+            },
+            {
+              "name": "Digital brand guidelines",
+              "tone": "light",
+              "showArtworkPreviews": true,
+              "darkenCard": false,
+              "coverPosition": "center",
+              "credits": [
+                {
+                  "label": "Project",
+                  "text": ""
+                },
+                {
+                  "label": "Role",
+                  "text": ""
+                },
+                {
+                  "label": "Tools",
+                  "text": ""
+                }
               ],
-              "showArtworkPreviews": false,
-              "coverPosition": "center"
+              "cover": [],
+              "sections": [
+                {
+                  "title": "Source materials",
+                  "text": "",
+                  "images": []
+                },
+                {
+                  "title": "Iterations",
+                  "text": "",
+                  "images": []
+                },
+                {
+                  "title": "Result",
+                  "text": "",
+                  "images": []
+                }
+              ]
             }
           ]
         },

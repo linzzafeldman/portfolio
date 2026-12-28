@@ -175,7 +175,9 @@ export function ProjectGallery({ section, projects }: { section: string; project
                   <button
                     type="button" className="branding-card" data-tone={card.tone}
                     data-dimmed={card.darkenCard ?? !!card.showArtworkPreviews}
-                    aria-haspopup="dialog" aria-label={`Open ${card.name}, project ${card.number}`}
+                    disabled={card.cardOnly}
+                    aria-haspopup={card.cardOnly ? undefined : 'dialog'}
+                    aria-label={card.cardOnly ? card.name : `Open ${card.name}, project ${card.number}`}
                     tabIndex={i === active ? 0 : -1}
                     onClick={event => {
                       event.currentTarget.focus({ preventScroll: true });

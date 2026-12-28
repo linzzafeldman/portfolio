@@ -1,12 +1,13 @@
 import { lazy, Suspense, useLayoutEffect } from 'react';
 import { Navigation } from './components/Navigation';
-import { Content } from './cms/Content';
+import { Content, PortfolioFooter } from './cms/Content';
 import { type Site, type SitePage } from './cms/model';
 
 const DesignSystem = lazy(() => import('./design-system/Guide'));
 
 export default function App({ site, page }: { site: Site; page: SitePage }) {
   const portfolio = page.path === '/portfolio';
+  const intro = portfolio && page.sections.find(s => s.kind === 'intro');
   const links = site.pages
     .filter((p) => p.menu)
     .map((p) => ({ id: p.path, href: p.path, label: p.label }));
@@ -69,6 +70,7 @@ export default function App({ site, page }: { site: Site; page: SitePage }) {
           content
         )}
       </main>
+      {intro && <PortfolioFooter s={intro} />}
     </div>
   );
 }

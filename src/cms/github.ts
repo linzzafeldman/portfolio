@@ -75,7 +75,7 @@ export async function publish(
   add('public/content/site.json', contentSha);
   for (const [path, file] of files) {
     if (!json.includes(JSON.stringify(path))) continue;
-    if (!/^\/uploads\/[a-f0-9-]+\.(?:jpg|png|webp|gif|avif|mp4)$/.test(path)) throw new CmsError('file');
+    if (!/^\/uploads\/[a-f0-9-]+\.(?:jpg|png|webp|gif|avif|mp4|pdf)$/.test(path)) throw new CmsError('file');
     const sha = await blob(await fileBase64(file), 'base64');
     add('public' + path, sha);
     add('docs' + path, sha);
