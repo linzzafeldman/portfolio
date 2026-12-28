@@ -82,7 +82,7 @@ function PortfolioIntro({ s }: { s: Intro }) {
           </div>
           {s.tools?.trim() && (
             <div className="portfolio-tools">
-              {s.toolsTitle && <h2 className="type-label">{s.toolsTitle}</h2>}
+              {s.toolsTitle && <h2>{s.toolsTitle}</h2>}
               <p className="type-cv">{s.tools}</p>
             </div>
           )}
