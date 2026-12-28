@@ -89,6 +89,7 @@
 }
 
 .portfolio-bio :is(.portfolio-summary, .portfolio-location) { font-weight: 500; text-wrap: balance; }
+.portfolio-specialties { margin-top: .25em; color: var(--portfolio-muted); text-wrap: balance; }
 .portfolio-description { max-width: var(--reading-width); text-wrap: pretty; }
 .portfolio-description p + p { margin-top: .85em; }
 .portfolio-tools .type-label { margin-bottom: .5rem; }
@@ -168,6 +169,7 @@
 @media (width < 48em) {
   .portfolio-intro { --portrait-width: clamp(4.75rem, 24vw, 9rem); }
   .portfolio-bio { --bio-gap: clamp(1rem, 2.5svh, 1.5rem); }
+  .portfolio-bio .portfolio-specialties { font-size: clamp(.8125rem, 4.25vw, 1rem); }
 
   /* The portrait shares the bottom of the bio with the contact details. */
   .portfolio-bio, .portfolio-portrait { grid-area: 1 / 1; }

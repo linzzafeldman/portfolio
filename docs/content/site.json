@@ -253,7 +253,7 @@
       "path": "/portfolio",
       "label": "Design portfolio",
       "title": "Design Portfolio | Olga Feldman",
-      "description": "Olga Feldman’s graphic design portfolio. Branding, AI workflow, packaging and logos.",
+      "description": "Olga Feldman, Senior Visual Designer & Art Director. Brand systems, digital design, packaging and AI workflows.",
       "menu": false,
       "dark": true,
       "brand": "DESIGN PORTFOLIO",
@@ -262,8 +262,9 @@
         {
           "kind": "intro",
           "title": "Olga Feldman",
-          "summary": "Senior Brand Designer & Art Director",
-          "body": "15+ years of experience in visual identity, brand systems, packaging and communication design. Background in creative agencies, independent practice and in-house brand development in fintech.\n\nCurrently exploring the intersection of design, generative AI and creative development — from visual exploration and art direction to the implementation of digital brand systems.",
+          "summary": "Senior Visual Designer & Art Director",
+          "specialties": "Brand Systems · Digital Design · AI Workflows",
+          "body": "15+ years of experience in visual identity, packaging and communication design across creative agencies, independent practice and in-house roles in fintech.\n\nCombining brand design and art direction with generative AI and creative development, from concept sketches to responsive websites and digital brand guidelines.",
           "location": "Haifa, Israel",
           "cvTitle": "View full CV",
           "cvHref": "/portfolio/Olga-Feldman-CV.pdf",
@@ -271,7 +272,7 @@
           "cv": [
             {
               "dates": "2023–present",
-              "role": "Senior Brand Designer",
+              "role": "Marketing Designer, Brand & Digital Design",
               "company": "Panda Trading Systems"
             },
             {
@@ -2634,7 +2635,7 @@
                   "label": "Introduction",
                   "usage": "Professional line below the portfolio name. Geologica at 1.125 × body, with 24–32 px of space above.",
                   "dark": false,
-                  "sample": "brand designer, art director, AI workflow"
+                  "sample": "Senior Visual Designer & Art Director"
                 },
                 {
                   "role": "body",
@@ -2656,7 +2657,7 @@
                   "usage": "Dates and employers use weight 200, roles use 700. Uses a 16 px base on short laptops.",
                   "dark": true,
                   "sample": "2023–present",
-                  "job": "Senior Brand Designer",
+                  "job": "Marketing Designer",
                   "company": "Panda Trading Systems"
                 }
               ]
@@ -2821,7 +2822,7 @@
           "caption": "50 cm. Acrylic on canvas. 2017.",
           "cvTitle": "Selected CV",
           "dates": "2023–present",
-          "job": "Senior Brand Designer",
+          "job": "Marketing Designer",
           "company": "Panda Trading Systems"
         },
         {

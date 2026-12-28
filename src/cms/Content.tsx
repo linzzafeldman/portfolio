@@ -73,7 +73,10 @@ function PortfolioIntro({ s }: { s: Intro }) {
       <div className="portfolio-intro site-frame">
         <div ref={bio} className="portfolio-bio">
           <h1 className="type-display">{s.title}</h1>
-          <p className="portfolio-summary type-lead">{s.summary}</p>
+          <div>
+            <p className="portfolio-summary type-lead">{s.summary}</p>
+            {s.specialties?.trim() && <p className="portfolio-specialties type-cv">{s.specialties}</p>}
+          </div>
           <div className="portfolio-description">
             <Paragraphs body={s.body ?? ''} />
           </div>

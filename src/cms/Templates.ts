@@ -114,6 +114,7 @@ export function sectionTemplate(kind: Section['kind']): Section {
         kind,
         title: '',
         summary: '',
+        specialties: '',
         body: '',
         location: '',
         cvTitle: 'View full CV',

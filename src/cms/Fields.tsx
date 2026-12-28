@@ -159,6 +159,7 @@ export function Fields(props: Props) {
   const introLabels: Record<string, string> = parent === 'intro' ? {
     title: t('Имя', 'Name'),
     summary: t('Должность', 'Job title'),
+    specialties: t('Ключевые компетенции', 'Core skills'),
     location: t('Город и страна', 'City and country'),
     cvTitle: t('Текст кнопки резюме', 'CV button text'),
     contactTitle: t('Заголовок внизу страницы', 'Footer heading'),
@@ -308,7 +309,7 @@ export function Fields(props: Props) {
     let groups: [string, string[]][] = [];
     if (value.kind === 'intro') {
       groups = [
-        [t('О себе', 'Profile'), ['title', 'summary', 'body', 'toolsTitle', 'tools', 'location']],
+        [t('О себе', 'Profile'), ['title', 'summary', 'specialties', 'body', 'toolsTitle', 'tools', 'location']],
         [t('Кнопки', 'Actions'), ['cvTitle', 'cvHref', 'contactLabel']],
         [t('Контакты на первом экране и внизу страницы', 'Intro and footer contacts'), ['contactTitle', 'email', 'phone', 'href', 'note']],
         [t('Портрет и фон', 'Portrait and background'), ['image', 'alt', 'dotAnimation']],
