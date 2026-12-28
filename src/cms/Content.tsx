@@ -35,9 +35,15 @@ function Paragraphs({ body, lead = false }: { body: string; lead?: boolean }) {
 
 type Intro = Extract<Section, { kind: 'intro' }>;
 
-function PortfolioContacts({ s }: { s: Intro }) {
+function PortfolioContacts({ s, showLocation = false }: { s: Intro; showLocation?: boolean }) {
   return (
     <div className="portfolio-contact">
+      {showLocation && s.location?.trim() && (
+        <p className="portfolio-location">
+          <MapPin aria-hidden="true" size="1.1em" strokeWidth={1.75} />
+          {s.location}
+        </p>
+      )}
       {s.email && <a className="portfolio-email" href={'mailto:' + s.email}>{s.email}</a>}
       {s.phone && (
         <p className="portfolio-phone">
@@ -72,26 +78,23 @@ function PortfolioIntro({ s }: { s: Intro }) {
         mode !== 'off' && <DotPatternCanvas mode={mode} />}
       <div className="portfolio-intro site-frame">
         <div ref={bio} className="portfolio-bio">
-          <h1 className="type-display">{s.title}</h1>
-          <div>
-            <p className="portfolio-summary type-lead">{s.summary}</p>
-            {s.specialties?.trim() && <p className="portfolio-specialties type-cv">{s.specialties}</p>}
-          </div>
-          <div className="portfolio-description">
-            <Paragraphs body={s.body ?? ''} />
-          </div>
-          {s.tools?.trim() && (
-            <div className="portfolio-tools">
-              {s.toolsTitle && <h2>{s.toolsTitle}</h2>}
-              <p className="type-cv">{s.tools}</p>
+          <div className="portfolio-profile">
+            <h1 className="type-display">{s.title}</h1>
+            <div>
+              <p className="portfolio-summary type-lead">{s.summary}</p>
+              {s.specialties?.trim() && <p className="portfolio-specialties type-cv">{s.specialties}</p>}
             </div>
-          )}
-          {s.location?.trim() && (
-            <p className="portfolio-location">
-              <MapPin aria-hidden="true" size="1.1em" strokeWidth={1.75} />
-              {s.location}
-            </p>
-          )}
+            <div className="portfolio-description">
+              <Paragraphs body={s.body ?? ''} />
+            </div>
+            {s.tools?.trim() && (
+              <div className="portfolio-tools">
+                {s.toolsTitle && <h2>{s.toolsTitle}</h2>}
+                <p className="type-cv">{s.tools}</p>
+              </div>
+            )}
+          </div>
+          <PortfolioContacts s={s} showLocation />
           <div className="portfolio-actions">
             <a className="portfolio-art-link type-menu-small" href={cvHref} target="_blank" rel="noopener noreferrer"
               aria-disabled={!cvHref || undefined} role={cvHref ? undefined : 'link'}>
@@ -103,7 +106,6 @@ function PortfolioIntro({ s }: { s: Intro }) {
               </a>
             )}
           </div>
-          <PortfolioContacts s={s} />
         </div>
         <div className="portfolio-portrait">
           {s.image && <img src={media(s.image)} alt={s.alt} width={1024} height={1024} />}
