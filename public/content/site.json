@@ -306,7 +306,7 @@
           "email": "linzza.feldman@gmail.com",
           "phone": "+972 53 481 9449",
           "href": "https://wa.me/972534819449",
-          "note": "WhatsApp only",
+          "note": "Text only",
           "image": "/portfolio/olga-feldman.webp",
           "alt": "Olga Feldman AI avatar",
           "dotAnimation": "Grid lens"
@@ -830,7 +830,7 @@
               ]
             },
             {
-              "name": "Design-to-code with Claude",
+              "name": "Design to Code",
               "tone": "dark",
               "showArtworkPreviews": true,
               "darkenCard": false,
