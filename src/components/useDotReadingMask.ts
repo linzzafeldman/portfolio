@@ -8,10 +8,10 @@ export function useDotReadingMask(stage: RefObject<HTMLElement>, copy: RefObject
     const measure = () => {
       const area = host.getBoundingClientRect();
       const box = text.getBoundingClientRect();
-      host.style.setProperty('--copy-left', box.left - area.left + 'px');
-      host.style.setProperty('--copy-right', box.right - area.left + 'px');
-      host.style.setProperty('--copy-top', box.top - area.top + 'px');
-      host.style.setProperty('--copy-bottom', box.bottom - area.top + 'px');
+      host.style.setProperty('--copy-x', box.left - area.left + box.width / 2 + 'px');
+      host.style.setProperty('--copy-y', box.top - area.top + box.height / 2 + 'px');
+      host.style.setProperty('--copy-width', box.width + 'px');
+      host.style.setProperty('--copy-height', box.height + 'px');
     };
     measure();
     const observer = new ResizeObserver(measure);
