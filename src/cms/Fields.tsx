@@ -431,7 +431,7 @@ export function Fields(props: Props) {
         </div>
         <small className="image-size-hint" id={hintId}>
           {url ? t('После публикации файл будет доступен всем.', 'The file will be public once published.')
-            : t('До 25 МБ. Без файла кнопка скачивания неактивна.', 'Up to 25 MB. Download is disabled until a file is added.')}
+            : t('До 25 МБ. Без файла ссылка на резюме неактивна.', 'Up to 25 MB. The CV link is disabled until a file is added.')}
         </small>
       </div>
     );

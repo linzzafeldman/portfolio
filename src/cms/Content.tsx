@@ -90,9 +90,9 @@ function PortfolioIntro({ s }: { s: Intro }) {
             </p>
           )}
           <div className="portfolio-actions">
-            <a className="portfolio-art-link type-menu-small" href={cvHref} download="Olga-Feldman-CV.pdf"
+            <a className="portfolio-art-link type-menu-small" href={cvHref} target="_blank" rel="noopener noreferrer"
               aria-disabled={!cvHref || undefined} role={cvHref ? undefined : 'link'}>
-              {s.cvTitle} <span aria-hidden="true">↓</span>
+              {s.cvTitle} <span aria-hidden="true">↗</span>
             </a>
             {s.email && (
               <a className="type-menu-small" href={'mailto:' + s.email}>

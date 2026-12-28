@@ -116,7 +116,7 @@ export function sectionTemplate(kind: Section['kind']): Section {
         summary: '',
         body: '',
         location: '',
-        cvTitle: 'Download full CV',
+        cvTitle: 'View full CV',
         cvHref: '',
         contactLabel: 'Get in touch',
         cv: [],
