@@ -308,11 +308,11 @@ export function Fields(props: Props) {
     let groups: [string, string[]][] = [];
     if (value.kind === 'intro') {
       groups = [
-        [t('О себе', 'Profile'), ['title', 'summary', 'body', 'location']],
+        [t('О себе', 'Profile'), ['title', 'summary', 'body', 'toolsTitle', 'tools', 'location']],
         [t('Кнопки', 'Actions'), ['cvTitle', 'cvHref', 'contactLabel']],
         [t('Контакты на первом экране и внизу страницы', 'Intro and footer contacts'), ['contactTitle', 'email', 'phone', 'href', 'note']],
         [t('Портрет и фон', 'Portrait and background'), ['image', 'alt', 'dotAnimation']],
-        [t('Материалы для резюме', 'CV materials'), ['cv', 'toolsTitle', 'tools']],
+        [t('Материалы для резюме', 'CV materials'), ['cv']],
       ];
     } else if (artCatalog && field === 'items') {
       groups = [

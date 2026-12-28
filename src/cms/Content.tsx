@@ -1,5 +1,6 @@
 import { displayDetails } from './projectDetails';
 import { useRef } from 'react';
+import { MapPin } from 'lucide-react';
 import { Home } from '../components/Home';
 import { WorksGallery } from '../components/WorksGallery';
 import { ExhibitionDetail } from '../components/ExhibitionDetail';
@@ -76,7 +77,18 @@ function PortfolioIntro({ s }: { s: Intro }) {
           <div className="portfolio-description">
             <Paragraphs body={s.body ?? ''} />
           </div>
-          <p className="portfolio-location">{s.location}</p>
+          {s.tools?.trim() && (
+            <div className="portfolio-tools">
+              {s.toolsTitle && <h2 className="type-label">{s.toolsTitle}</h2>}
+              <p className="type-cv">{s.tools}</p>
+            </div>
+          )}
+          {s.location?.trim() && (
+            <p className="portfolio-location">
+              <MapPin aria-hidden="true" size="1.1em" strokeWidth={1.75} />
+              {s.location}
+            </p>
+          )}
           <div className="portfolio-actions">
             <a className="portfolio-art-link type-menu-small" href={cvHref} download="Olga-Feldman-CV.pdf"
               aria-disabled={!cvHref || undefined} role={cvHref ? undefined : 'link'}>
