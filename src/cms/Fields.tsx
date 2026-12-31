@@ -18,6 +18,7 @@ type Props = {
   duplicateLinks?: Set<string>;
   openCardPage?: (href: string) => (() => void) | undefined;
   squareDesktopCover?: boolean;
+  captionedImages?: boolean;
   fallbackCover?: string;
   removeMedia?: () => void;
   error: (code: string) => void;
@@ -168,6 +169,7 @@ export function Fields(props: Props) {
   const label = introLabels[field] ?? (names[fieldName] ? t(...names[fieldName]) : fieldName);
   const projectCards = props.catalogPath === '/projects' && field === 'items';
   if (Array.isArray(value)) {
+    const captioned = props.captionedImages && field === 'images';
     const batch = field === 'gallery' || field === 'images' || field === 'cover' || field === 'mockups';
     const batchVideo = field === 'images' || field === 'cover';
     const catalogueCards = artCatalog && field === 'items';
@@ -182,7 +184,7 @@ export function Fields(props: Props) {
           const src = typeof item === 'string' ? item : item?.src || item?.image || item?.images?.[0];
           const thumbnail = typeof src === 'string' && src && !/\.mp4$/i.test(src)
             ? uploads.get(src)?.url || media(src) : undefined;
-          const fileRow = (field === 'gallery' || field === 'images' || field === 'cover' || field === 'mockups') &&
+          const fileRow = !captioned && (field === 'gallery' || field === 'images' || field === 'cover' || field === 'mockups') &&
             (typeof item === 'string' || item?.src !== undefined);
           const removeItem = () => update(value.filter((_, j) => i !== j));
           const openPage = catalogueCards && props.openCardPage?.(item.href);
@@ -195,6 +197,7 @@ export function Fields(props: Props) {
                   item?.name ||
                   item?.label ||
                   item?.description ||
+                  item?.caption ||
                   item?.alt ||
                   (typeof src === 'string' && (uploads.get(src)?.file.name || src.split('/').pop())) ||
                   label}{' '}
@@ -233,7 +236,7 @@ export function Fields(props: Props) {
           <div className="array-add">
             <button type="button" onClick={event => {
               const actions = event.currentTarget.parentElement!;
-              update([...value, arrayItem(field, parent)]);
+              update([...value, captioned ? { src: '', alt: '', caption: '' } : arrayItem(field, parent)]);
               requestAnimationFrame(() => openRow(actions.previousElementSibling));
             }}>+ {addLabel}</button>
             {batch && <>
@@ -263,7 +266,7 @@ export function Fields(props: Props) {
                     paths.push(path);
                   }
                   const pictures = paths.map(src => field === 'gallery' || parent === 'works'
-                    ? src : { src, alt: '', video: src.endsWith('.mp4') });
+                    ? src : { src, alt: '', video: src.endsWith('.mp4'), ...(captioned ? { caption: '' } : {}) });
                   update([...value, ...pictures]);
                 }} />
             </>}

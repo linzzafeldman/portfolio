@@ -85,6 +85,7 @@ function DesignProjectEditor({ project, squareDesktopCover, update, uploads, err
   const cardCover = cardCoverSource(project);
   function field(key: keyof SiteCase, value = project[key]) {
     return <Fields field={key} value={value} uploads={uploads} error={error}
+      captionedImages={squareDesktopCover && key === 'sections'}
       squareDesktopCover={key === 'cardCover' && squareDesktopCover}
       fallbackCover={key === 'mobileCardCover' ? cardCover : undefined} update={next =>
       update({ ...project, ...(key === 'cover' ? { cardCover } : {}), [key]: next })
@@ -123,8 +124,8 @@ function DesignProjectEditor({ project, squareDesktopCover, update, uploads, err
       <section className="block inside">
         <h2>{t('Контент проекта', 'Project content')}</h2>
         {squareDesktopCover && <p>{t(
-          'Добавьте текст, изображения или видео в разделы кейса. Пока в них нет материалов, на сайте видна только карточка. Пустые разделы не показываются.',
-          'Add text, images or video to the case study sections. Until then, only the card is visible. Empty sections stay hidden.',
+          'Загрузите файл в готовый блок, чтобы сохранить его подпись. В каждом разделе можно добавить ещё изображения или видео.',
+          'Upload a file into an existing entry to keep its caption. You can add more images or videos to each section.',
         )}</p>}
         {field('credits')}
         {field('cover')}

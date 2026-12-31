@@ -265,7 +265,7 @@ export function Content({ section: s, position, galleryLabel }: {
                 projects={s.projects.map((p, index) => {
                   const workflow = s.anchor === 'ai-workflow';
                   const sections = workflow
-                    ? p.sections.filter(item => item.text.trim() || item.images.some(image => image?.src))
+                    ? p.sections.filter(item => item.text.trim() || item.images.some(image => image?.src || image?.caption?.trim()))
                     : p.sections;
                   const credits = workflow ? p.credits.filter(c => c.text.trim()) : p.credits;
                   return {
@@ -273,7 +273,7 @@ export function Content({ section: s, position, galleryLabel }: {
                     number: String(index + 1).padStart(3, '0'),
                     credits: credits.map(c => [c.label, c.text] as [string, string]),
                     sections,
-                    cardOnly: workflow && !sections.length,
+                    cardOnly: workflow && !sections.length && !credits.length && !p.cover.some(image => image?.src),
                   };
                 })}
               />

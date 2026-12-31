@@ -373,6 +373,17 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .portfolio-dialog-section p { max-width: var(--reading-width); white-space: pre-line; }
 .portfolio-dialog-section p:last-child { padding-bottom: var(--reader-inset); }
 .portfolio-project-media { display: block; width: 100%; height: auto; }
+.portfolio-project-media.media-placeholder { background: #d9d9d9; aspect-ratio: 16 / 9; }
+.portfolio-dialog-body > .media-placeholder { max-height: 35svh; }
+.portfolio-dialog-section figcaption {
+  padding: .75rem var(--reader-inset) 1rem;
+  white-space: pre-line;
+  color: #555;
+}
+#ai-workflow .portfolio-dialog-credits { flex: 1 1 min(100%, 30rem); max-width: var(--reading-width); }
+#ai-workflow .portfolio-dialog-credits dt { font-weight: 700; }
+#ai-workflow .portfolio-dialog-credits dd { font: inherit; letter-spacing: normal; }
+.portfolio-dialog-credits ul { list-style: disc; padding-inline-start: 1.25em; }
 .portfolio-logo-view figcaption { padding: .5rem var(--reader-inset) 1rem; }
 .logo-dialog-copy {
   min-width: 0;

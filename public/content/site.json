@@ -760,73 +760,134 @@
               "coverPosition": "center",
               "credits": [
                 {
-                  "label": "Project",
-                  "text": ""
+                  "label": "The problem",
+                  "text": "The 150-page PandaTS brand book was over 200 MB as a PDF. We also needed separate storage for logo variants and design files for branded materials."
                 },
                 {
-                  "label": "Role",
-                  "text": ""
+                  "label": "The solution",
+                  "text": "I used Claude Code to turn the Figma file into a searchable HTML brand book with a built-in Banner Builder. The integrated Download Center brings all logo variants and design files together in one place."
                 },
                 {
-                  "label": "Tools",
-                  "text": ""
+                  "label": "My contribution",
+                  "text": "• Designed the PandaTS brand book around the existing logo.\n• Converted the Figma brand book into an online HTML guide.\n• Adapted the layout for four screen sizes — desktop, laptop, tablet and mobile.\n• Built Banner Builder for the marketing team.\n• Used the brand book to design our monthly internal presentation about life at PandaTS. I assemble each edition with Claude Code."
                 }
               ],
-              "cover": [],
+              "cover": [
+                {
+                  "src": "",
+                  "alt": ""
+                }
+              ],
               "sections": [
                 {
-                  "title": "Source materials",
+                  "title": "Online brand book",
                   "text": "",
-                  "images": []
+                  "images": [
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "The PandaTS brand book in Figma and the same spread adapted for the browser."
+                    },
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "The online guide brings brand rules, templates and downloadable assets together in one place."
+                    }
+                  ]
                 },
                 {
-                  "title": "Iterations",
+                  "title": "Banner Builder",
                   "text": "",
-                  "images": []
+                  "images": [
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "Banner Builder is the first tool in the brand book. It lets colleagues create banners in the PandaTS style."
+                    }
+                  ]
                 },
                 {
-                  "title": "Result",
+                  "title": "Monthly presentation",
                   "text": "",
-                  "images": []
+                  "images": [
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "Each month, Claude Code brings employee birthday greetings, company events and the support team’s achievements together in one branded presentation."
+                    }
+                  ]
                 }
               ]
             },
             {
-              "name": "Generative imagery & art direction",
+              "name": "Creative AI",
               "tone": "light",
               "showArtworkPreviews": true,
               "darkenCard": false,
               "coverPosition": "center",
               "credits": [
                 {
-                  "label": "Project",
-                  "text": ""
+                  "label": "The problem",
+                  "text": "PandaTS needed a mascot that people would recognise across campaigns, even as the setting, pose and expression changed."
                 },
                 {
-                  "label": "Role",
-                  "text": ""
+                  "label": "The solution",
+                  "text": "I used my hand-drawn sketches to guide the AI illustrations and keep the panda’s features consistent."
                 },
                 {
-                  "label": "Tools",
-                  "text": ""
+                  "label": "My contribution",
+                  "text": "I designed the character, selected and refined the generated artwork and adapted it for promotional campaigns. I plan to animate the panda next."
                 }
               ],
-              "cover": [],
+              "cover": [
+                {
+                  "src": "",
+                  "alt": ""
+                }
+              ],
               "sections": [
                 {
-                  "title": "Source materials",
+                  "title": "Mascot development",
                   "text": "",
-                  "images": []
+                  "images": [
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "My first sketches exploring the panda’s proportions, poses and expressions."
+                    },
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "Early AI variations. I compared the face and silhouette with my original drawings."
+                    },
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "The final PandaTS mascot, my reference for subsequent illustrations."
+                    }
+                  ]
                 },
                 {
-                  "title": "Iterations",
+                  "title": "Campaigns",
                   "text": "",
-                  "images": []
+                  "images": [
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "The panda in promotional campaigns and internal communications."
+                    }
+                  ]
                 },
                 {
-                  "title": "Result",
+                  "title": "Holiday banners",
                   "text": "",
-                  "images": []
+                  "images": [
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "For holiday campaigns, I used AI to develop seasonal imagery and designed the banners in the PandaTS style."
+                    }
+                  ]
                 }
               ]
             },
@@ -838,73 +899,62 @@
               "coverPosition": "center",
               "credits": [
                 {
-                  "label": "Project",
-                  "text": ""
+                  "label": "The problem",
+                  "text": "To try a design change on the PandaTS website, I had to draw it in Figma first, then recreate it in HTML."
                 },
                 {
-                  "label": "Role",
-                  "text": ""
+                  "label": "The solution",
+                  "text": "I rebuilt the existing HTML site in React with Claude Code. Now I can test ideas directly in the browser."
                 },
                 {
-                  "label": "Tools",
-                  "text": ""
+                  "label": "My contribution",
+                  "text": "I led the redesign, defined reusable components and directed the migration. I still use Figma to try out new illustrations and photos in the exact page layouts."
                 }
               ],
-              "cover": [],
-              "sections": [
+              "cover": [
                 {
-                  "title": "Source materials",
-                  "text": "",
-                  "images": []
-                },
-                {
-                  "title": "Iterations",
-                  "text": "",
-                  "images": []
-                },
-                {
-                  "title": "Result",
-                  "text": "",
-                  "images": []
-                }
-              ]
-            },
-            {
-              "name": "Digital brand guidelines",
-              "tone": "light",
-              "showArtworkPreviews": true,
-              "darkenCard": false,
-              "coverPosition": "center",
-              "credits": [
-                {
-                  "label": "Project",
-                  "text": ""
-                },
-                {
-                  "label": "Role",
-                  "text": ""
-                },
-                {
-                  "label": "Tools",
-                  "text": ""
+                  "src": "",
+                  "alt": ""
                 }
               ],
-              "cover": [],
               "sections": [
                 {
-                  "title": "Source materials",
+                  "title": "HTML to React",
                   "text": "",
-                  "images": []
+                  "images": [
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "The original PandaTS website in HTML and the same page rebuilt in React."
+                    }
+                  ]
                 },
                 {
-                  "title": "Iterations",
+                  "title": "Design changes",
                   "text": "",
-                  "images": []
+                  "images": [
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "At PandaTS, I changed how I make updates.\nBefore  ·  Idea → Figma → Code\nNow  ·  Idea → Claude Code → Code"
+                    }
+                  ]
                 },
                 {
-                  "title": "Result",
+                  "title": "Artwork in Figma",
                   "text": "",
-                  "images": []
+                  "images": [
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "I recommend keeping an editable Figma file. When the site comes first, I ask Claude Code to recreate the exact layouts and components in Figma from the finished pages."
+                    },
+                    {
+                      "src": "",
+                      "alt": "",
+                      "caption": "I place new photos or illustrations in those layouts to preview how they’ll look online. Claude Code then exports the assets from Figma at the exact dimensions the site needs."
+                    }
+                  ]
                 }
               ]
             }

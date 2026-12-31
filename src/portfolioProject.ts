@@ -1,4 +1,4 @@
-type ProjectImage = { src: string; alt: string; video?: boolean };
+type ProjectImage = { src: string; alt: string; video?: boolean; caption?: string };
 // A null entry reserves a frame until its artwork is available.
 type ImageSet = (ProjectImage | null)[];
 

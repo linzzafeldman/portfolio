@@ -7,10 +7,8 @@ export function newWorkflowProject(): SiteCase {
     showArtworkPreviews: true,
     darkenCard: false,
     coverPosition: 'center',
-    credits: ['Project', 'Role', 'Tools'].map(label => ({ label, text: '' })),
+    credits: ['The problem', 'The solution', 'My contribution'].map(label => ({ label, text: '' })),
     cover: [],
-    sections: ['Source materials', 'Iterations', 'Result'].map(title => ({
-      title, text: '', images: [],
-    })),
+    sections: [{ title: '', text: '', images: [] }],
   };
 }

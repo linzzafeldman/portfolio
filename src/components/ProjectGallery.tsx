@@ -108,11 +108,25 @@ export function ScreenGallery({ images, title, showThumbnails = false }: {
 }
 
 function ProjectImages({ images }: { images: PortfolioProject['cover'] }) {
-  return images.map((image, index) => image && (
-    image.video
+  return images.map((image, index) => {
+    const media = !image?.src
+      ? <div key={index} className="portfolio-project-media media-placeholder" aria-hidden="true" />
+      : image.video
       ? <video key={index} className="portfolio-project-media" src={image.src} aria-label={image.alt} controls playsInline preload="metadata" />
-      : <img key={index} className="portfolio-project-media" src={image.src} alt={image.alt} />
-  ));
+      : <img key={index} className="portfolio-project-media" src={image.src} alt={image.alt} />;
+    return image?.caption ? (
+      <figure key={index}>
+        {media}
+        <figcaption className="type-caption">{image.caption}</figcaption>
+      </figure>
+    ) : media;
+  });
+}
+
+function CreditText({ value }: { value: string }) {
+  const lines = value.split('\n').map(line => line.trim()).filter(Boolean);
+  if (!lines.length || !lines.every(line => line.startsWith('• '))) return value;
+  return <ul>{lines.map((line, i) => <li key={i}>{line.slice(2)}</li>)}</ul>;
 }
 
 function ProjectDialog({ section, project, onDismiss }: { section: string; project: PortfolioProject; onDismiss: () => void }) {
@@ -124,10 +138,13 @@ function ProjectDialog({ section, project, onDismiss }: { section: string; proje
       <div className="portfolio-project-intro">
         <dl className="portfolio-dialog-credits">
           {project.credits.map(([label, value]) => (
-            <div key={label} data-credit={label}><dt className="type-caption">{label}</dt><dd className="type-subheading">{value}</dd></div>
+            <div key={label} data-credit={label}>
+              <dt className="type-caption">{label}</dt>
+              <dd className="type-subheading"><CreditText value={value} /></dd>
+            </div>
           ))}
         </dl>
-        <nav className="portfolio-contents" aria-label="Project contents">
+        {!!project.sections.length && <nav className="portfolio-contents" aria-label="Project contents">
           <h3 className="type-label">Contents</h3>
           <ol>{project.sections.map((item, i) => (
             <li key={item.title}><button type="button" onClick={() => {
@@ -136,7 +153,7 @@ function ProjectDialog({ section, project, onDismiss }: { section: string; proje
               heading?.scrollIntoView({ block: 'start' });
             }}>{item.title}</button></li>
           ))}</ol>
-        </nav>
+        </nav>}
       </div>
       {project.sections.map((item, i) => (
         <section key={item.title} className="portfolio-dialog-section">
